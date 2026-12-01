@@ -26,7 +26,7 @@ describe('legal pages · all three', () => {
 	for (const k of Object.keys(PAGES) as (keyof typeof PAGES)[]) {
 		// All three amended 2026-11-17 (LEGAL-3) and again 2026-11-19 (LEGAL-4, operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
 		// SHIP-6 (DRAFT): Terms and Refunds re-dated 2026-11-21 for yearly plans; Privacy unchanged.
-		const dated = k === 'privacy' ? '2026-11-26' : '2026-11-21';
+		const dated = k === 'privacy' ? '2026-12-01' : '2026-11-21';
 		it(`${k}: dated ${dated}, says Starhold not Starhold Software`, () => {
 			expect(text(k)).toContain(`Last updated ${dated}`);
 			expect(raw(k)).not.toMatch(/Starhold Software/);
@@ -106,10 +106,10 @@ describe('privacy', () => {
 		expect(t()).toContain('Each product (Umbermark, Zenithmark, Heliostat and Solatype) has its own privacy notice');
 	});
 	it('names exactly the wired vendors; no unfilled placeholders remain (STAR-142 B3)', () => {
-		for (const v of ['Discord', 'Polar', 'Google', 'Porkbun', 'Patreon', 'Postmark', 'Cloudflare (Turnstile)', 'Cloudflare (R2)', 'Cloudflare (website delivery)', 'OVH']) expect(t()).toContain(v);
+		for (const v of ['Discord', 'Polar', 'Google', 'Porkbun', 'Patreon', 'Postmark', 'Anthropic', 'Cloudflare (Turnstile)', 'Cloudflare (R2)', 'Cloudflare (website delivery)', 'OVH']) expect(t()).toContain(v);
 		expect(t()).not.toMatch(/\[[^\]]*(lawyer|pending|POSTAL|transfer mechanism)[^\]]*\]/i);
-		// LEGAL-3 D6: Discord, Polar, Google, Patreon and Porkbun are independent controllers; the other four are processors.
-		expect(t().match(/standard contractual terms \(see section 5\)/g)?.length).toBe(5);
+		// LEGAL-3 D6: Discord, Polar, Google, Patreon and Porkbun are independent controllers; the other four are processors. STAR-315 (2026-12-01): Anthropic (support bot) is a sixth processor row.
+		expect(t().match(/standard contractual terms \(see section 5\)/g)?.length).toBe(6);
 		expect(t().match(/Its own controller, under its own privacy policy/g)?.length).toBe(5);
 		expect(t()).toContain(
 			'Transfers to our US processors rely on each processor\'s standard contractual terms; we are completing our transfer documentation with counsel.'
