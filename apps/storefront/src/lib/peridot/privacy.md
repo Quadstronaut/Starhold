@@ -1,6 +1,6 @@
 # Peridot privacy policy
 
-Last updated: 21 November 2026
+Last updated: 1 December 2026
 
 Peridot is a menstrual cycle tracking app for Android made by Starhold (COPPER JERKY LLC). This policy explains what happens to the information you put into Peridot.
 
@@ -31,6 +31,7 @@ The database is encrypted with SQLCipher. Its key is derived from a random secre
 - Nostr relays are servers that store and pass on these messages. Peridot uses Starhold's own relay, pnostr.starhold.app, and public relays run by independent third parties: nos.lol, relay.primal.net and nostr.mom. Every message is sent to all of them, so circles keep working when one is down. You can add relays, and remove relays you added, in Settings > Relay management.
 - Relays can see, and may store, technical information that is not encrypted: your Peridot public key, the random ID of each circle, the time, type and size of each event, the public keys of members an event is addressed to, approval votes, and the IP address your phone connects from.
 - Starhold's relay can see the same information as any relay, except your IP address: it keeps no access log and is not given your phone's network address. It cannot read circles: entries, circle names, display names and circle keys are encrypted on the phones, and Starhold has no key that opens them. The label that identifies each entry on a relay is a keyed hash that only your Recovery Key can produce, so it does not show which dates you logged, and entries are padded to the same size so their length does not show what kind of entry they are. The time of an event is when it was sent, not the date it describes.
+- Starhold's relay keeps a circle message until it is replaced by a newer one or deleted. If your key sends nothing to Starhold's relay for 13 months, everything the relay holds from your key is removed. Your phone keeps your records. Each public relay decides for itself how long it keeps messages.
 - The circle name, sent when a circle key is shared with a member, and your display name, sent when you ask to join a circle, are encrypted to the one person they are for. Relays cannot read them.
 - Each public relay's own privacy policy applies to what it stores; this policy applies to Starhold's relay. Peridot asks relays to delete your circle entries when you delete your data (see below), but cannot force a relay to comply.
 
