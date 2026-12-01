@@ -1,6 +1,5 @@
 <script lang="ts">
 	import {
-		PERIDOT_SUPPORTERS,
 		PERIDOT_DEDICATION,
 		PATREON_URL,
 		PATREON_LINK_TEXT,
@@ -40,14 +39,8 @@
 	{/if}
 
 	<h2>Thanks</h2>
-	<p>Thank you to the people who support Starhold on Patreon. Their support paid for the time to build this.</p>
-	{#if PERIDOT_SUPPORTERS.length}
-		<ul>
-			{#each PERIDOT_SUPPORTERS as name (name)}
-				<li>{name}</li>
-			{/each}
-		</ul>
-	{/if}
+	<!-- PERI-10 (owner, 2026-12-01): the thanks names no one. It thanks the patrons, nothing more. -->
+	<p>Thank you to the patrons. Their support paid for the time to build this.</p>
 	<p><a href={PATREON_URL}>{PATREON_LINK_TEXT}</a></p>
 	<p><em>{PERIDOT_DEDICATION}</em></p>
 

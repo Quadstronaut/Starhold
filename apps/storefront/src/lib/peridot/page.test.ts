@@ -7,7 +7,7 @@ import DeletePage from '../../routes/peridot/delete/+page.svelte';
 import TermsPage from '../../routes/peridot/terms/+page.svelte';
 import Footer from '../components/Footer.svelte';
 import { exists, read } from '../../acceptance/_helpers';
-import { PERIDOT_SUPPORTERS, PERIDOT_DEDICATION, PATREON_URL, PATREON_LINK_TEXT } from './page-content';
+import { PERIDOT_DEDICATION, PATREON_URL, PATREON_LINK_TEXT } from './page-content';
 
 const { body, head } = render(Page);
 const text = body.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
@@ -38,11 +38,12 @@ describe('STAR-301 /peridot', () => {
 		expect(text).not.toMatch(/[—!]/);
 	});
 
-	it('has the thanks sentence, the dedication from the constants file and no names yet', () => {
-		expect(text).toContain('Thank you to the people who support Starhold on Patreon. Their support paid for the time to build this.');
+	it('thanks the patrons and names no one; the dedication comes from the constants file (PERI-10)', () => {
+		expect(text).toContain('Thanks Thank you to the patrons. Their support paid for the time to build this.');
 		expect(text).toContain(PERIDOT_DEDICATION);
 		expect(PERIDOT_DEDICATION).toBe('For the friend who asked me to build this.');
-		expect(PERIDOT_SUPPORTERS).toEqual([]);
+		expect(text).not.toContain('people who support');
+		expect(read('src/lib/peridot/page-content.ts')).not.toMatch(/export const \w*SUPPORTERS/);
 		expect(body).not.toContain('<li>');
 	});
 
@@ -67,8 +68,8 @@ describe('STAR-301 /peridot', () => {
 		for (const f of ['src/lib/nav.ts', 'static/products.json', 'src/lib/products.ts']) expect(read(f).toLowerCase(), f).not.toContain('peridot');
 	});
 
-	it('keeps supporter names only in the constants file', () => {
-		expect(read('src/routes/peridot/+page.svelte')).toContain('PERIDOT_SUPPORTERS');
+	it('has no list of supporter names in the page source', () => {
+		expect(read('src/routes/peridot/+page.svelte')).not.toMatch(/SUPPORTERS|{#each/);
 	});
 });
 
