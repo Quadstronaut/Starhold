@@ -15,7 +15,7 @@
 	<meta name="description" content="Peridot is a free, private cycle tracker for Android. Your data stays on your phone." />
 </svelte:head>
 
-<!-- STAR-301: static page. No script, form, cookie or third-party request. One Patreon link, once (a thank you, never an ask). Not in the site nav or product lists until the app is on Google Play. -->
+<!-- STAR-301: static page. No script, form, cookie or third-party request. One Patreon link, once (a thank you, never an ask). Not in the site nav or product lists until the app is on Google Play. PERI-12: one plain link to the problem-report form at /peridot/feedback; the form itself is not on this page. -->
 <section class="section legal">
 	<h1>Peridot</h1>
 
@@ -54,6 +54,8 @@
 	<nav aria-label="Peridot pages">
 		<a href="/peridot/privacy">Peridot privacy policy</a> ·
 		<a href="/peridot/delete">Delete your Peridot data</a> ·
-		<a href="/peridot/terms">Peridot terms of use</a>
+		<a href="/peridot/terms">Peridot terms of use</a> ·
+		<!-- PERI-12: the form is served by the feedback collector, not by this app, so the link is a full page load. -->
+		<a href="/peridot/feedback" data-sveltekit-reload>Report a problem</a>
 	</nav>
 </section>

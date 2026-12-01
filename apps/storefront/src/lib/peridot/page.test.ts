@@ -55,9 +55,15 @@ describe('STAR-301 /peridot', () => {
 		expect(read('src/routes/peridot/delete/+page.svelte')).toContain('href="/peridot"');
 	});
 
-	it('is static, has no feedback link and is not in the nav or product lists', () => {
+	it('is static, links the problem-report form once and is not in the nav or product lists', () => {
 		expect(body).not.toMatch(/<(script|form|input|button|iframe|img|link|style)\b/i);
-		expect(body).not.toContain('feedback');
+		// PERI-12: one plain link to the form the collector serves; a full page load because it is not a route of this app.
+		const feedback = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => m[1].includes('feedback'));
+		expect(feedback).toHaveLength(1);
+		expect(feedback[0][1]).toContain('href="/peridot/feedback"');
+		expect(feedback[0][1]).toContain('data-sveltekit-reload');
+		expect(feedback[0][2].trim()).toBe('Report a problem');
+		expect(exists('src/routes/peridot/feedback/+page.svelte')).toBe(false);
 		for (const f of ['src/lib/nav.ts', 'static/products.json', 'src/lib/products.ts']) expect(read(f).toLowerCase(), f).not.toContain('peridot');
 	});
 

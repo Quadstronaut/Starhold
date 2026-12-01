@@ -26,6 +26,13 @@ export const SITE_URL = 'https://starhold.dev';
 
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: '2026-12-01',
+		product: 'Peridot',
+		title: 'The Peridot page links the problem-report form',
+		body: 'The Peridot page now has a "Report a problem" link to the form for telling me what went wrong. The form sets no cookies and asks for a contact address only if you want a reply.',
+		link: { href: '/peridot/feedback', label: 'Report a problem' }
+	},
+	{
 		date: '2026-11-21',
 		product: 'Starhold',
 		title: 'A security contact file for every Starhold site',
