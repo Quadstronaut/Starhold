@@ -103,7 +103,7 @@ describe('privacy', () => {
 		expect(t()).toContain(Q73);
 		expect(t()).toContain('Postal address: Copper Jerky LLC, 6917 W. Hedge Rose Dr, Tucson, AZ 85757, USA.');
 		expect(t()).toContain('Data is stored in the United States');
-		expect(t()).toContain('Each product (Umbermark, Zenithmark, Heliostat and Solatype) has its own privacy notice');
+		expect(t()).toContain('Each product (Umbermark, Zenithmark, Heliostat, Solatype, Lunascribe and Blackhole) has its own privacy notice');
 	});
 	it('names exactly the wired vendors; no unfilled placeholders remain (STAR-142 B3)', () => {
 		for (const v of ['Discord', 'Polar', 'Google', 'Porkbun', 'Patreon', 'Postmark', 'Anthropic', 'Cloudflare (Turnstile)', 'Cloudflare (R2)', 'Cloudflare (website delivery)', 'OVH']) expect(t()).toContain(v);

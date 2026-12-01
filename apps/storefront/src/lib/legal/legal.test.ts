@@ -44,6 +44,8 @@
 //               message text" replaced by what it really keeps (text typed into its commands and forms; Logging memory cache), plus the
 //               Feeds sentence (STARBOT-46). New rows: Nostr sign-in (SHIP-4), support bot and Anthropic as its AI provider
 //               (STAR-182), two retention rows. Previously approved privacy hash: 94503628656c6ac6e43d648e39cddbca5cd39d355a53788d31112d45c6ce7ed2.
+//               Amended 2026-12-01 (STAR-305, same standing rule; NOT YET PUBLISHED: needs the storefront deploy and the gate re-approval in one sitting): Privacy only. The sentence that lists the
+//               products with their own privacy notice now names Lunascribe and Blackhole too. Previously approved privacy hash: 3cef5856a2fcf7a426c98a1e074c32bb0744183965b2ebab4fba4f22b6ae0a51.
 //   both      : /legal/<name>.txt is the same document as the HTML page, deterministic, text/plain.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -74,7 +76,7 @@ const PRELAUNCH_SOURCE_SHA: Record<(typeof KEYS)[number], string> = {
 // that is the point. Re-approve, then update the hashes here and on production Starship (deploy/DEPLOY.md, Launch day).
 const APPROVED_LAUNCH_HASH: Record<(typeof KEYS)[number], string> = {
 	terms: '21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372',
-	privacy: '3cef5856a2fcf7a426c98a1e074c32bb0744183965b2ebab4fba4f22b6ae0a51',
+	privacy: '1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4',
 	refunds: '41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877'
 };
 
