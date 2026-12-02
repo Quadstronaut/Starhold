@@ -7,11 +7,11 @@
 | Commit described | `f6211588be05cb132e3ac8c3f561b26a594c7cd0` (origin/master) |
 | Date | 2026-12-01 |
 
-Describes the code as it is, not as planned.
+Describes the code as it is, not as planned. Verified line by line against the code at the commit above (second pass, 2026-12-01); statements that could not be confirmed from this repo carry UNVERIFIED.
 
 ## 1. Summary
 
-This repo holds the public Starhold websites. It is a read-only mirror: a bot copies `apps/` and `README.md` from a private source repo on every change (README.md:215; commit subjects "chore(mirror): sync apps/ and README from private source @ <sha>").
+This repo holds the public Starhold websites. It is a read-only mirror: a bot copies `apps/` and `README.md` from a private source repo on every change (README.md:216; commit subjects "chore(mirror): sync apps/ and README from private source @ <sha>").
 
 - **Storefront** (`apps/storefront`): starhold.dev. SvelteKit app (`@sveltejs/kit ^3.1.1`, Svelte 5) on `adapter-node`. Live. It sells nothing itself; it lists products, prices and legal text, and takes contact messages.
 - **Docs** (`apps/docs`): starhold.fyi. Astro Starlight static site. Live (per README).
@@ -54,7 +54,7 @@ flowchart LR
   OP[Operator npm scripts] --> DB
 ```
 
-- Storefront runtime: Node 22 container (`node build`), env read through `$app/env/private` (src/env.ts). Pages are server-rendered Svelte; one server hook; four server endpoints plus three legal text endpoints, a feed and a sitemap.
+- Storefront runtime: Node 22 container (`node build`), env read through `$app/env/private` (src/env.ts). Pages are server-rendered Svelte; one server hook; three API endpoints (`/api/intake`, `/api/dysonsphere`, and `/api/qnix` as an alias) plus three legal text endpoints, a feed and a sitemap (eight `+server.ts` files).
 - Content is code: copy, catalog, prices, labels, changelog and legal text live in `src/lib` as TypeScript and Svelte. Two constant switches change wording site-wide: `LAUNCHED` and `YEARLY_PLANS`, plus `STARBOT_AVAILABLE`.
 - Storage: one SQLite file, written by the server, never decrypted by it.
 - Docs: Astro build to static `dist/`. Status shell: hand-written static files.
@@ -77,7 +77,8 @@ flowchart LR
 | `apps/storefront/src/acceptance/` | Vitest "acceptance" suites A1-A6, P2, P3 (design, voice, evidence, IA, legal). |
 | `apps/storefront/e2e/` | Playwright specs (7 files) and a home-page screenshot baseline (win32 only). |
 | `apps/storefront/scripts/` | `contact-purge.ts`, `contact-export.ts`, `contact-close.ts`, `gen-stats.mjs`, `count-tests.mjs`. |
-| `apps/storefront/static/` | `products.json`, `robots.txt`, `.well-known/security.txt`, error-page art and manifests, hero art, fonts (IBM Plex, Michroma, OFL licences). |
+| `apps/storefront/static/` | `products.json`, `robots.txt`, `.well-known/security.txt`, error-page art and manifests (`errors/<code>/`), hero art (`heroes/dev/`: chatgpt and gemini AVIF/WebP plus `opus.svg`), fonts (IBM Plex, Michroma, OFL licences), favicons, `mark/` logo set, `work/` Shush screenshots. |
+| `apps/storefront/src/routes/pricing/golden/` | `pricing-switch-off.json`, the golden copy the pricing page must match while `YEARLY_PLANS` is off. |
 | `apps/storefront/Dockerfile` | Two-stage Node 22 Alpine image. |
 | `apps/docs/` | starhold.fyi Astro Starlight site; content under `src/content/docs/`; `_drafts/qnix/` is not built. |
 | `apps/docs/tests/fleet-docs.test.mjs` | Static checks over `dist/` (node:test). |
@@ -97,13 +98,17 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 - FR-SITE-06: While `YEARLY_PLANS = true`, `/pricing` appends a yearly-price sentence per product (ten months for twelve) and a Suite yearly suffix. `src/lib/yearly.ts:17,52`. [implemented]
 - FR-SITE-07: `/pricing` and `/for/teams` show a "What I don't do yet" list built from `NOT_YET`. `src/lib/content/catalog.ts:314`. [implemented]
 - FR-SITE-08: `/products` lists every product with status and address plus "Check it yourself" evidence links. `src/routes/products/+page.svelte`, `catalog.ts:335`. [implemented]
-- FR-SITE-09: The home hero has a GET form that opens `https://domainscanner.starhold.app/?domain=<typed>`; the storefront validates nothing and loads nothing from Zenithmark. `src/lib/content/copy.ts:98-106`. [implemented]
+- FR-SITE-09: The home hero has a plain GET form that opens `https://domainscanner.starhold.app/?domain=<typed>`; the browser checks only the shape (required, max 253 characters, one dot, no spaces); the storefront server validates nothing and loads nothing from Zenithmark. `src/lib/content/copy.ts:98-106`, `src/lib/components/HeroDomainCheck.svelte`. [implemented]
 - FR-SITE-10: The home page emits FAQPage JSON-LD built from the same `faq.items` array it renders as `<details>`. `src/routes/+page.svelte:33`, e2e `a5-presence.spec.ts:129`. [implemented]
 - FR-SITE-11: `/shush` renders the Shush page with no link to other Starhold products. `src/routes/shush/+page.svelte`, acceptance A6. [implemented]
 - FR-SITE-12: `/account` renders a static stub that points to the Starship URL; the header never links to the stub. `src/routes/account/+page.svelte`, acceptance A4.13. [implemented]
 - FR-SITE-13: `/dysonsphere` renders the interest page with the notify form. `src/routes/dysonsphere/+page.svelte`. [implemented]
 - FR-SITE-14: Open-source section lists Peridot and Circle with "source coming soon", no repo link and no ask. `catalog.ts:291-307`, e2e `features.spec.ts:105`. [implemented]
 - FR-SITE-15: Status labels come from one fixed vocabulary in `labels.ts`; `labelFor(id)` throws for an unknown product id. `src/lib/labels.ts:67`. [implemented]
+- FR-SITE-16: The same server-side hero pick (`loadHero`, `?hero=<id>` forces) runs on `/pricing`, `/products`, `/changelog` and `/for/<audience>`, not only `/`; client-side navigation re-asks the server, so each visit re-rolls. `src/lib/server/hero-load.ts`, each route's `+page.server.ts`. [implemented]
+- FR-SITE-17: The footer renders the header links plus Open source (`/#open-source`), Fleet status (status.starhold.fyi), Outage reader (starholdsoftware.github.io/status-reader), Changelog and Contact; a legal row (Terms, Privacy, Refunds); and one "Back the work" Patreon link. `src/lib/nav.ts:43-67`. [implemented]
+- FR-SITE-18: Every product shows one availability line from `AVAILABILITY` (launched values: Umbermark free scans, $5 report, Solo/Pro/Agency $5/$19/$49; Zenithmark free scorecard, monitoring $5 or $19; Solatype ("render") Hobby/Pro/Scale $5/$19/$49; Heliostat ("status") Private/MSP $5/$19; Echo free; Shush open; DysonSphere interest form only); `availabilityFor(id)` throws for an unknown id. A separate `SUITE_LINE` states the $49 Suite. `src/lib/availability.ts:17-47`. [implemented]
+- FR-SITE-19: `/contact?product=<id>` preselects a product only when the id is in `contact.products`; any other value is ignored. `src/routes/contact/+page.ts:19-21`. [implemented]
 
 ### Launch and feature switches (FR-SW)
 - FR-SW-01: `LAUNCHED` (`true`) picks launch wording everywhere through `pick(off, on)`: header shows "Create account" and "Sign in" to the Starship URL, CTA is "Get started", legal text is the `launched` set, labels and availability lines use launch values. `src/lib/launch.ts:16-21`, `nav.ts:28-40`. [implemented]
@@ -111,6 +116,8 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 - FR-SW-03: With `LAUNCHED`, `/api/intake` accepts only `kind = contact`; `invite` is refused with 400. `routes/api/intake/+server.ts:17`. [implemented]
 - FR-SW-04: `STARBOT_AVAILABLE = true` makes the Starbot card link to `https://dash.starhold.app` and reads "Open: free to add; Plus $5, Pro $19 a month, two servers each". `src/lib/starbot.ts:14-25`. [implemented]
 - FR-SW-05: The pre-launch variants (invite form page, `*.prelaunch.svelte` legal text, `LAUNCHED=false` strings) remain in the code and are exercised by tests. `src/lib/legal/index.ts:23`, `src/acceptance/p3-legal-prelaunch.test.ts`. [flag-off]
+- FR-SW-06: With `YEARLY_PLANS = false` the pricing page must render byte for byte as the committed golden copy `routes/pricing/golden/pricing-switch-off.json`; `noteWithYearly` and `suiteYearlySuffix` return the unchanged note and `""`. `src/routes/pricing/pricing.yearly.test.ts`, `yearly.ts:59-70`. [flag-off]
+- FR-SW-07: The status label vocabulary has five values before launch and five after (`Open · free`, `Open`, `Open · paid plans`, `In development`, `Retired`); with `LAUNCHED` the four paid products and Starbot read `Open · paid plans` and Starhold Account reads `Open`. `src/lib/labels.ts:17-65`. [implemented]
 
 ### Contact and interest intake (FR-INT)
 - FR-INT-01: `POST /api/intake` takes JSON `{kind,name,email,message,product,website}`. A non-empty `website` (honeypot) returns `{ok:true}` and stores nothing. `+server.ts:28-31`. [implemented]
@@ -123,14 +130,16 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 - FR-INT-08: `POST /api/qnix` is an alias that re-exports the DysonSphere handler. `routes/api/qnix/+server.ts:3`. [implemented]
 - FR-INT-09: Rate-limit state is in memory only; every check sweeps expired addresses and a unref'd timer sweeps when idle, so no address outlives 10 minutes. `rate-limit.ts:16-52`. [implemented]
 - FR-INT-10: The contact form works over `fetch` only; the page shows email, a voicemail number with a "not answered" note, and a Discord link. `routes/contact/+page.svelte`, `IntakeForm.svelte:35`. [implemented]
-- FR-INT-11: The contact form needs JavaScript to submit (no `<form action>`); the page itself renders without it. `IntakeForm.svelte:62`. [partial] UNVERIFIED for no-JS submit behaviour beyond the code read.
+- FR-INT-11: The contact and DysonSphere forms need JavaScript to submit (`<form onsubmit>`, no `action`, the POST is a `fetch`); the pages render without it, but a no-JS submit sends nothing. `IntakeForm.svelte:35,62`, `DysonsphereForm.svelte:16,36`. [partial]
 
 ### Operator scripts (FR-OPS)
 - FR-OPS-01: `npm run contact:export` writes an age-armored bundle of all rows (ciphertext base64) to stdout; exits 2 without `CONTACT_AGE_RECIPIENT`. `scripts/contact-export.ts`, `contact-export.ts:8`. [implemented]
-- FR-OPS-02: `npm run contact:close -- <id> [reason]` marks an open message closed; exit 1 if none. `scripts/contact-close.ts`. [implemented]
+- FR-OPS-02: `npm run contact:close -- <id> [reason]` marks an open message closed (starts its 90-day clock); exit 1 if no open message has that id, exit 2 if the id is not a positive integer. `scripts/contact-close.ts`. [implemented]
 - FR-OPS-03: `npm run contact:purge` deletes messages 90 days after `closed_at` or 12 months after `created_at`, and DysonSphere rows after 24 months; prints counts only. `retention.ts:7-30`. [implemented]
 - FR-OPS-04: Nothing in the repo schedules the purge. The Dockerfile only ships the scripts. `Dockerfile:16-18`. [partial] Scheduler UNVERIFIED.
 - FR-OPS-05: `npm run stats` regenerates `stats.json` from the real unit and e2e test counts, and refuses if the run and list counts disagree. `scripts/gen-stats.mjs`. [implemented]
+- FR-OPS-06: All three contact scripts open the DB at `CONTACT_DB_PATH` or `data/contact.sqlite` without SvelteKit (relative imports, run under `tsx`); the export is meant to be redirected to a file (`npm run contact:export > inbox.age`) and decrypted elsewhere. `scripts/contact-*.ts`, `contact-store.ts:9`. [implemented]
+- FR-OPS-07: Committed `stats.json` today: 34 unit test files / 292 unit tests, 7 e2e spec files / 81 e2e tests, 373 total. `src/lib/content/stats.json`. [implemented] (counts as committed; not re-run for this spec)
 
 ### Legal, security and discovery files (FR-LEG)
 - FR-LEG-01: `/legal/terms`, `/legal/privacy`, `/legal/refunds` render from `documents`, which `pick`s the launched or prelaunch component. `src/lib/legal/index.ts:23-27`. [implemented]
@@ -139,6 +148,8 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 - FR-LEG-04: `/robots.txt` allows all and points to `/sitemap.xml`. `static/robots.txt`. [implemented]
 - FR-LEG-05: `/sitemap.xml` is generated from the route tree; dynamic routes need an expander (only `/for/[audience]`); `/invite` is excluded while `LAUNCHED`; only `/changelog` carries a `lastmod`. `src/lib/sitemap.ts`. [implemented]
 - FR-LEG-06: Every page loads from one host and sets no cookie; `/api/intake` responses carry no `Set-Cookie`. e2e `privacy.spec.ts:25,47`. [implemented]
+- FR-LEG-07: A unit test holds `security.txt` to: a Contact line, exactly one Expires in the future and under a year away, Preferred-Languages, an https Canonical for this host, no link to a missing page, plain ASCII with LF endings. `src/lib/security-txt.test.ts`. [implemented]
+- FR-LEG-08: `legal.test.ts` pins the sha256 of each launched legal text as the release gate computes it (LF, outer blank lines and trailing whitespace stripped); any wording change fails the test until the hash is re-approved. `src/lib/legal/legal.test.ts:61-77,115`. [implemented]
 
 ### Changelog (FR-LOG)
 - FR-LOG-01: `/changelog` lists `CHANGELOG` newest first; each entry has a stable id (date + title slug) used as anchor. `changelog.ts:123`. [implemented]
@@ -147,7 +158,8 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 ### Redirects and errors (FR-NAV)
 - FR-NAV-01: The server hook answers 301 for every path in `REMOVED_PATHS` (to `/`) and `MOVED_PATHS`, ignoring trailing slashes; `/qnix/*` goes to `/dysonsphere`. `hooks.server.ts:7-11`, `redirects.ts:41-47`. [implemented]
 - FR-NAV-02: Error pages render the shared Starhold error set (copy from `error-copy.json`, art from `static/errors/<code>/`), pick a random image on mount (`?img=<id>` forces), and carry `noindex`. `+error.svelte`, `errors.ts`. [implemented]
-- FR-NAV-03: Codes with a manifest: 400 401 403 404 405 410 429 500 502 503 504. 429 has a manifest but no `opus.svg` in `static/errors/429/`. `static/errors/`. [partial]
+- FR-NAV-03: Codes with a manifest and art: 400 401 403 404 405 410 429 500 502 503 504. Each pool has chatgpt, grok and gemini rasters; every code except 429 also lists an `opus` SVG first. 429's manifest lists no SVG, so the missing `opus.svg` there is consistent, not a gap. Any other code gets the `default` copy and no image. `static/errors/`, `errors.ts:54-60`. [implemented]
+- FR-NAV-04: Error pages carry four "where to go next" links (home, `/products`, status.starhold.fyi, `/contact`); with `LAUNCHED`, entries under `launched` in `error-copy.json` replace the normal copy for the same code (the 401 sign-in line). `src/lib/errors.ts:34-51`. [implemented]
 
 ### Peridot pages (FR-PERI)
 - FR-PERI-01: `/peridot` is a static page: what it is, why, "Coming to Google Play" (while `PERIDOT_PLAY_URL` is null), thanks to patrons, one Patreon link. `routes/peridot/+page.svelte`, `page-content.ts:15`. [implemented]
@@ -159,7 +171,7 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 ### Evidence and claims gate (FR-EVD)
 - FR-EVD-01: A marketing fact must carry an evidence id through `ev()`, which throws for an unknown or `pending` id, so an unverified claim fails the build. `evidence.ts:35-44`. [implemented]
 - FR-EVD-02: Test counts shown on the home page come from `stats.json`; acceptance A3.7 recomputes them and fails on drift. `a3-evidence.test.ts:160`. [implemented]
-- FR-EVD-03: Acceptance suites enforce voice (first person singular, no team "we"), no third-party hosts, no price on the home hero, one h1 per page, contrast and token rules. `src/acceptance/*`. [implemented]
+- FR-EVD-03: Acceptance suites enforce voice (first person singular, no team "we", A2.4), no third-party hosts (A1.10, A6), no price in the home hero (A4.7), a deterministic home h1 of at most 70 characters (A4.6), no accent word in an h1 (A1.15), contrast and token rules (A1.1, A1.5, A1.8). One h1 per page is enforced by e2e B5.1, not the acceptance suites. `src/acceptance/*`, `e2e/redesign.spec.ts:260`. [implemented]
 
 ### Catalog file (FR-CAT)
 - FR-CAT-01: `/products.json` is served as a static file listing only Shushgame and DysonSphere. `static/products.json`, e2e `smoke.spec.ts:15`. [implemented]
@@ -167,15 +179,26 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 
 ### Docs site (FR-DOC)
 - FR-DOC-01: Astro builds a Starlight site with sidebar groups Start here, Services, Starbot, Shush, Open Source, Build log (autogenerated from directories). `apps/docs/astro.config.mjs:72-82`. [implemented]
-- FR-DOC-02: Retired QNix pages are Astro redirects to starhold.dev/dysonsphere; the real 301s live in a Caddyfile that is not in this repo. `astro.config.mjs:12-21`. [partial]
+- FR-DOC-02: Retired pages are Astro redirects (meta-refresh stubs): `/qnix` and `/qnix/{architecture,build-chronicle,hosting,tenancy-security}` go to starhold.dev/dysonsphere, `/services/qnix` to `/services/dysonsphere`, `/bots/features` and `/bots/ordering` to `/`. Per the code comment the real 301s live in `deploy/Caddyfile.vps`, which is not in this repo (UNVERIFIED). `astro.config.mjs:7-21`. [partial]
 - FR-DOC-03: Docs content: one page per service (DysonSphere, Echo, Solatype, Shush, Starbot, Heliostat, Umbermark, Zenithmark), Starbot Feeds, four Shush manual pages, QuadClicker, five build-log entries (latest 2026-11-14). `apps/docs/src/content/docs/`. [implemented]
 - FR-DOC-04: Docs are dark only, with no theme picker, no third-party hosts and no colour literals outside `:root`. `tests/fleet-docs.test.mjs:32-70`. [implemented]
 - FR-DOC-05: `_drafts/qnix/*` are kept but not built. `astro.config.mjs:9`. [docs-only]
+- FR-DOC-06: Starlight components are overridden by local ones (ThemeProvider, ThemeSelect, SiteTitle, Header, Hero, Footer, Sidebar); header and footer fleet links come from `src/fleet-nav.json` (Store, Docs, Status, Products, legal links, Discord, "Get started" CTA). `astro.config.mjs:34-42`, `tests/fleet-docs.test.mjs:81-89`. [implemented]
+- FR-DOC-07: The docs splash hero picks one entry of `src/hero-pool.json` in the browser via the same-origin `/heroes/hero-pool.js` (`?hero=<id>` forces; `<noscript>` shows the first entry). `src/components/Hero.astro:15-64`, `public/heroes/`. [implemented]
+- FR-DOC-08: The splash shelf and each service page print an availability line; the docs test compares them with `docs/shared/availability.json` (not in this repo) and checks the checkout notice, "what Open means", export/delete wording by launch state, Shush retention wording and Starbot keep/delete wording. `src/content/docs/index.mdx:28-33`, `tests/fleet-docs.test.mjs:160-241`. [implemented] (test cannot run here; see section 15)
+- FR-DOC-09: Pagefind search indexes only `main[data-pagefind-body]`; the fleet footer and closing band opt out. `tests/fleet-docs.test.mjs:91-101`. [implemented]
+- FR-DOC-10: Docs pages are held to the voice rules (no team "we", no banned lexicon, no "build/support team", no "incident history", no Patreon link, no "Starhold Software", say "Shush" not "Shushgame"), dated build-log entries from June and July 2026 excepted. `tests/fleet-docs.test.mjs:124-232`. [implemented]
 
 ### Status shell (FR-STAT)
-- FR-STAT-01: `apps/status/_s/status.js` polls `/api/v1/endpoints` on its own origin, groups endpoints (Sites, Products, Services), and never shows "Up" for stale, missing or unreachable data; freshness uses the server clock from the `Date` header. `status.js:5-81`. [implemented]
+- FR-STAT-01: `apps/status/_s/status.js` polls `/api/v1/endpoints/statuses?page=1&pageSize=50` on its own origin (10 s timeout, no cache, no credentials), groups endpoints (Sites, Products, Services), and never shows "Up" for stale, missing or unreachable data; freshness uses the server clock from the `Date` header. `status.js:5-81`. [implemented]
 - FR-STAT-02: On fetch failure it backs off 60, 120, 300 seconds. `status.js:8`. [implemented]
 - FR-STAT-03: The Gatus backend, endpoint list and deploy are not in this repo. [docs-only]
+- FR-STAT-04: On the first good poll, every fifth good poll and the first good poll after a failure, it fetches per endpoint the 24h, 7d and 30d uptime and the 24h response time (`/api/v1/endpoints/<key>/uptimes/<d>`, `/response-times/24h`); a bad value shows "—"; after a failure the figures are stamped "as of <time>". `status.js:224-262,282`. [implemented]
+- FR-STAT-05: A good poll repeats every 60 s; polling stops while the tab is hidden and resumes on return; a Refresh button polls at once. Overall state: Major outage when at least half the checks are down, Degraded when any is down, Unknown when any is stale or missing, otherwise "All listed checks are up". `status.js:7,265-289,329-336,372-388`. [implemented]
+- FR-STAT-06: The page links the full Gatus dashboard at gatus.starhold.fyi and the fleet nav (Store, Docs, Status, Products). `apps/status/index.html:31-36,70,77`. [implemented]
+
+### Hangar (FR-HANG)
+- FR-HANG-01: `apps/hangar` is the retired starhold.app launcher (static HTML, `_s/hangar.js` reads `/_status` on its origin and shows Up only for a fresh passing result). Not deployed; the README says not to edit it; `/hangar` on the storefront 301s to `/products`. `apps/hangar/README.md`, `apps/hangar/_s/hangar.js:1-13`, `redirects.ts:35`. [flag-off] (retired)
 
 ## 7. Interfaces
 
@@ -184,7 +207,7 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 | Route | Method | Input | Output |
 |---|---|---|---|
 | `/` | GET | `?hero=<id>` | HTML home |
-| `/for/<audience>` | GET | id in `home`, `small-business`, `teams` | HTML or 404 |
+| `/for/<audience>` | GET | id in `home`, `small-business`, `teams`; `?hero=` | HTML or 404 |
 | `/pricing`, `/products` | GET | `?hero=` | HTML |
 | `/changelog` | GET | `?hero=` | HTML |
 | `/changelog/rss.xml` | GET | none | RSS 2.0 |
@@ -203,10 +226,10 @@ Tags: [implemented] [partial] [flag-off] [docs-only]. Paths are under `apps/stor
 Error responses from the endpoints use SvelteKit `error(status, message)`; the form reads `body.message`.
 
 ### CLI (storefront package.json)
-`dev`, `build`, `preview`, `check`, `test` (vitest run), `test:e2e` (playwright), `stats`, `contact:purge`, `contact:export`, `contact:close`.
+`dev`, `build`, `preview`, `prepare` (`svelte-kit sync`, runs on install), `check`, `check:watch`, `test` (vitest run), `test:e2e` (playwright), `stats`, `contact:purge`, `contact:export`, `contact:close`.
 
 ### CLI (docs)
-`dev`, `build`, `preview`, `test:fleet`.
+`dev`, `start` (same as dev), `build`, `preview`, `astro`, `test:fleet` (`node --test tests/fleet-docs.test.mjs`).
 
 ### File formats
 - `static/products.json`: `{products:[{id,name,tagline,status,url,pricing_url,pricing:{model},order,label?,card_label?,card_sub?,badge?,discord_widget_id?}]}`. Described as consumed by Discord bot embeds (products.ts:1). Consumer UNVERIFIED.
@@ -250,10 +273,10 @@ Outbound links and services (no server call except Discord): Discord webhook, St
 ## 11. Security and privacy
 
 - Contact data: age encryption before storage; the server holds only the public recipient; the private key is held elsewhere (contact-store.ts:1-9). Fail closed without a recipient.
-- Discord boundary: `noticeText` takes no personal argument by design. Contact failures log only error name.
+- Discord boundary: `noticeText` takes no personal argument by design. A storage failure logs only the error name; a Discord failure logs the error message, which is only the webhook's HTTP status.
 - Abuse control: honeypot field `website`, in-memory IP limiter (5 per 10 min). Client address comes from `getClientAddress()`; behind a proxy this depends on adapter-node proxy header settings, which are not configured here. UNVERIFIED.
 - Authentication and authorization: none in this repo. Operator scripts rely on shell access to the host and the DB file.
-- Secrets: env names only; `.env` and `*.env` ignored and excluded from the Docker context. Public key `age1...` is not secret.
+- Secrets: env names only. Root `.gitignore` ignores `.env` and `*.env` (keeps `*.env.example`); `apps/storefront/.gitignore` and `.dockerignore` exclude `.env` and `.env.*`; `apps/storefront/.gitignore` also ignores `/data` (the SQLite inbox). Public key `age1...` is not secret.
 - Cookies: none set by the storefront or docs; a test pins one host and no cookies.
 - No analytics or third-party scripts on the storefront; acceptance A6 and A1.10 enforce it.
 - Legal text gate: legal pages have a `.txt` twin hashed by Starship. `legal.test.ts:76` pins hashes that must be updated with Starship on any text change.
@@ -289,7 +312,7 @@ Docs (from `apps/docs`): `npm ci`, `npm run build`, `npm run test:fleet` (needs 
 
 Stats: `npm run stats` after adding or removing tests (A3.7 fails on stale counts).
 
-There is no CI workflow in this repo (no `.github/`). Deploy path, host, reverse proxy, container supervisor, service account, purge schedule and backups: UNVERIFIED (deploy files are in the private source). Code comments name `deploy/DEPLOY.md`, `deploy/Caddyfile.vps`, `deploy/launch-overlay.mjs`, `deploy/starbot-switch.mjs` and `brand/check-drift.mjs`.
+There is no CI workflow in this repo (no `.github/`), no systemd unit or timer, no cron file, no migration files (the two tables are created inline with `CREATE TABLE IF NOT EXISTS`, `contact-store.ts:19-35`), and no bot commands. Renovate (`renovate.json`) is the only automation config. Deploy path, host, reverse proxy, container supervisor, service account, purge schedule and backups: UNVERIFIED (deploy files are in the private source). Code comments name `deploy/DEPLOY.md`, `deploy/Caddyfile.vps`, `deploy/launch-overlay.mjs`, `deploy/starbot-switch.mjs` and `brand/check-drift.mjs`.
 
 The one command that proves a release: none defined. Nearest candidate: `cd apps/storefront && npm run check && npm test && npm run test:e2e`. In this mirror some tests cannot load their inputs (section 15).
 
@@ -300,7 +323,7 @@ None defined. No `CLAUDE.md`, `AGENTS.md` or `CIRCLE.md` exists in this repo.
 ## 15. Known gaps, drift and debt
 
 Mirror is incomplete for its own tests:
-- `availability.test.ts:7` and `labels.test.ts:6` import `docs/shared/*.json`; `launch.test.ts:10` imports `deploy/launch-overlay.mjs`; `apps/docs/tests/fleet-docs.test.mjs:14` imports the same overlay. None of `docs/shared/`, `deploy/`, `brand/` exist here, so those tests cannot run from a clean checkout of this repo. Not run by this spec; derived from file listing.
+- `availability.test.ts:7` and `labels.test.ts:6` import `docs/shared/*.json`; `launch.test.ts:10` imports `deploy/launch-overlay.mjs`; `apps/docs/tests/fleet-docs.test.mjs:10` imports the same overlay and line 164 reads `docs/shared/availability.json`. None of `docs/shared/`, `deploy/`, `brand/` exist here, so those tests cannot run from a clean checkout of this repo. Not run by this spec; derived from file listing.
 - Code comments direct operators to `deploy/DEPLOY.md` and `brand/check-drift.mjs`; neither is here.
 
 Code vs claims:
@@ -315,10 +338,12 @@ Code vs claims:
 - `retention.ts:4` says a notice email deletes DysonSphere rows sooner; no code sends or deletes on that path. The form notice promises it.
 - `changelog.ts` top entry is dated 2026-12-02; test `changelog.test.ts` ("not in the future") fails on any machine whose UTC date is earlier. The mirror commit is dated 2026-12-02 01:13 UTC.
 - The `/peridot/feedback` link has no route here (FR-PERI-04).
-- `static/errors/429/` has a manifest but no `opus.svg` (checked by file list).
+- (Corrected) `static/errors/429/` has no `opus.svg`, but its manifest lists only raster entries, so nothing is missing.
 - `/invite` page, `InviteForm`, invite branch of `/api/intake` and `contact.products` invite choices remain while launched (flag-off paths, kept on purpose per comments).
-- `apps/storefront/static/heroes/dev/` contains only `manifest.json` and `opus.svg`; the pool entries named in `hero-pool.json` (for example `chatgpt`) need raster files. UNVERIFIED whether they ship from `brand/` at build time.
-- Privacy policy lists Lunascribe and Blackhole products that appear nowhere else in this repo.
+- (Corrected) `apps/storefront/static/heroes/dev/` holds `manifest.json`, `opus.svg` and the chatgpt (800, 1600) and gemini (800, 1376) AVIF and WebP files that `hero-pool.json` names, so the storefront hero pool is complete in this repo.
+- Privacy policy names Lunascribe and Blackhole as products with their own privacy notice; they appear nowhere else in this repo except the legal tests (`p3-legal.test.ts:106`).
+- `apps/status/index.html:79` links `https://starhold.dev/operator`, which the storefront 301s to `/` (`/operator` is in `REMOVED_PATHS`), and its byline says "Starhold Software", the name the docs tests ban.
+- `labels.ts` comments say the vocabulary has four labels once launched; `LAUNCHED_LABELS` holds five.
 - Playwright screenshot baselines exist for `win32` only.
 - No CI, no lint config, no scheduled purge in the repo.
 
