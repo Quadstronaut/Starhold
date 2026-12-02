@@ -26,6 +26,13 @@ export const SITE_URL = 'https://starhold.dev';
 
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: '2026-12-02',
+		product: 'Starbot',
+		title: 'Starbot Feeds: new posts from RSS, Atom, YouTube and Reddit feeds',
+		body: 'Starbot can now post new items from a blog, a YouTube channel, a Reddit community or any RSS or Atom feed into a channel of your server, with the /feed command. Plus checks up to 10 feeds every 15 minutes and Pro up to 30 feeds every 5 minutes. A post is a label, a title and a link, and only a role you choose can be pinged.',
+		link: { href: 'https://starhold.fyi/starbot/feeds/', label: 'How Feeds works' }
+	},
+	{
 		date: '2026-12-01',
 		product: 'Peridot',
 		title: 'The Peridot page links the problem-report form',

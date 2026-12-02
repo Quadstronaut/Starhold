@@ -73,6 +73,8 @@ export default defineConfig({
 				{ label: 'Start here', link: '/' },
 				// STAR-134: one page per hosted service, state and privacy defaults first.
 				{ label: 'Services', items: [{ autogenerate: { directory: 'services' } }] },
+				// Starbot module guides, one page per module.
+				{ label: 'Starbot', items: [{ autogenerate: { directory: 'starbot' } }] },
 				{ label: 'Shush', items: [{ autogenerate: { directory: 'shushgame' } }] },
 				{ label: 'Open Source', items: [{ autogenerate: { directory: 'open-source' } }] },
 				// Q8: "Mission Log" renamed. Slugs unchanged.

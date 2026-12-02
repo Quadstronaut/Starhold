@@ -22,12 +22,16 @@ Each paid subscription covers **two** Discord servers. You choose both in the da
 | Plan | Price | What it is |
 |---|---|---|
 | Free | $0 | Moderation (kick, ban, timeout, warn), Welcome (greetings, auto-role, reaction and button roles), Suggestions, Giveaways. <!-- ruled 2026-11-19 --> |
-| Plus | $5 a month, two servers | Everything in Free, plus Leveling, Logging (joins, leaves, bans, role changes, and that a message was edited or deleted, without its text), Scheduled posts, Forms and tickets, Approvals, Custom commands, GitHub feed, Integration relays, Alerts and on-call, and Data sync. <!-- ruled 2026-11-19 --> |
+| Plus | $5 a month, two servers | Everything in Free, plus Leveling, Logging (joins, leaves, bans, role changes, and that a message was edited or deleted, without its text), Scheduled posts, Forms and tickets, Approvals, Custom commands, [Feeds](/starbot/feeds/) (new items from RSS, Atom, YouTube and Reddit feeds, posted to a channel), GitHub feed, Integration relays, Alerts and on-call, and Data sync. <!-- ruled 2026-11-19 --> |
 | Pro | $19 a month, two servers | Everything in Plus, and Server monitoring, App monitoring, and Page and API watch. <!-- ruled 2026-11-19 --> |
 
 Adding Starbot is free and includes the free modules. A paid plan unlocks the rest on the two servers you choose. The free experience has no ads, and Starbot posts no upsell messages in your server. <!-- ruled 2026-11-19 -->
 
 You can buy a plan on starhold.app (Starhold Account, payment by Polar, the seller and merchant of record, which uses Stripe to process cards; Starhold never sees card numbers) or inside Discord, where Plus is $4.99 and Pro is $18.99 a month, for the same two servers. The Suite is sold on starhold.app only. If you buy in Discord, sign in to the dashboard with the same Discord account to choose its servers. The [Starhold Suite](/services/) ($49 a month) includes Starbot Pro for two servers, with no separate checkout. Plans renew monthly until cancelled. Cancel a plan bought on the dashboard from its Manage billing link, which opens Polar's customer portal. Cancel a plan bought in Discord in Discord. Cancel a Suite on your Starhold Account page. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+
+## Module guides
+
+- [Feeds](/starbot/feeds/)
 
 ## What it asks for
 
