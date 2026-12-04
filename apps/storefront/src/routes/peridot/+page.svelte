@@ -7,6 +7,9 @@
 		PERIDOT_DOWNLOAD_ENABLED
 	} from '#lib/peridot/page-content.js';
 	import PeridotDownload from '#lib/peridot/PeridotDownload.svelte';
+	import ProductHero from '#lib/components/ProductHero.svelte';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -15,6 +18,7 @@
 </svelte:head>
 
 <!-- STAR-301: static page. No script, form, cookie or third-party request. One Patreon link, once (a thank you, never an ask). Not in the site nav or product lists until the app is on Google Play. PERI-12: one plain link to the problem-report form at /peridot/feedback; the form itself is not on this page. -->
+<ProductHero pool="peridot" pick={data.hero} tall>
 <section class="section legal">
 	<h1>Peridot</h1>
 
@@ -52,3 +56,4 @@
 		<a href="/peridot/feedback" data-sveltekit-reload>Report a problem</a>
 	</nav>
 </section>
+</ProductHero>

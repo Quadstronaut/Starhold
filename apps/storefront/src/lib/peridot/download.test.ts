@@ -8,6 +8,12 @@ import { PERIDOT_DOWNLOAD_ENABLED, PERIDOT_CERT_SHA256, PERIDOT_RELEASE, PERIDOT
 
 const norm = (s: string) => s.replace(/\r\n/g, '\n');
 const strip = (s: string) => s.replace(/<!--[\s\S]*?-->/g, '').replace(/\s+/g, ' ');
+// The hero art box and its wrappers are not part of what the flag-off check must leave alone.
+const noHero = (s: string) =>
+	s
+		.replace(/<div class="product-hero[^"]*">\s*<div class="hero-art[\s\S]*?<\/div>\s*<div class="product-hero-copy[^"]*">/, '')
+		.replace(/(<\/section>)(<!---->)?\s*<\/div>\s*<\/div>/, '$1$2');
+const page = () => render(Page, { props: { data: { hero: 'chatgpt' } } });
 const dl = render(Download);
 const dlText = strip(dl.body).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
@@ -17,14 +23,14 @@ describe('PERI-15 flag OFF leaves /peridot unchanged', () => {
 	});
 
 	it('page output equals the output captured before PERI-15 (comment markers and whitespace aside)', () => {
-		const r = render(Page);
-		const now = norm(r.head + '\n=====\n' + r.body);
+		const r = page();
+		const now = norm(r.head + '\n=====\n' + noHero(r.body));
 		const before = norm(readFileSync(new URL('./fixtures/peridot-page-before-peri-15.html', import.meta.url), 'utf8'));
 		expect(strip(now)).toBe(strip(before));
 	});
 
 	it('none of the new section appears on the page', () => {
-		const t = render(Page).body;
+		const t = page().body;
 		for (const w of ['Official sources', 'Signing certificate', PERIDOT_CERT_SHA256, 'Get-FileHash']) expect(t).not.toContain(w);
 	});
 });

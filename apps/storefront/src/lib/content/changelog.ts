@@ -26,6 +26,12 @@ export const SITE_URL = 'https://starhold.dev';
 
 export const CHANGELOG: ChangelogEntry[] = [
 	{
+		date: '2026-12-03',
+		product: 'Starhold',
+		title: 'New artwork on the Peridot, DysonSphere and Shush pages',
+		body: 'The Peridot, DysonSphere and Shush pages now open with their own artwork beside the text. The picture changes from visit to visit, loads from this site only, and the words on each page are unchanged.'
+	},
+	{
 		date: '2026-12-02',
 		product: 'Starbot',
 		title: 'Starbot Feeds: new posts from RSS, Atom, YouTube and Reddit feeds',

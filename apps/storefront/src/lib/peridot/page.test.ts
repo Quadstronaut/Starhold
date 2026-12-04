@@ -9,7 +9,7 @@ import Footer from '../components/Footer.svelte';
 import { exists, read } from '../../acceptance/_helpers';
 import { PERIDOT_DEDICATION, PATREON_URL, PATREON_LINK_TEXT } from './page-content';
 
-const { body, head } = render(Page);
+const { body, head } = render(Page, { props: { data: { hero: 'chatgpt' } } });
 const text = body.replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
 describe('STAR-301 /peridot', () => {
@@ -57,7 +57,9 @@ describe('STAR-301 /peridot', () => {
 	});
 
 	it('is static, links the problem-report form once and is not in the nav or product lists', () => {
-		expect(body).not.toMatch(/<(script|form|input|button|iframe|img|link|style)\b/i);
+		// The hero art (a decorative same-origin <picture> or inline <svg>, picked on the server) is the one allowed image.
+		expect(body).not.toMatch(/<(script|form|input|button|iframe|link|style)\b/i);
+		expect(body.replace(/<div class="hero-art[\s\S]*?<\/picture>/, '')).not.toMatch(/<img\b/i);
 		// PERI-12: one plain link to the form the collector serves; a full page load because it is not a route of this app.
 		const feedback = [...body.matchAll(/<a\b([^>]*)>([\s\S]*?)<\/a>/g)].filter((m) => m[1].includes('feedback'));
 		expect(feedback).toHaveLength(1);
@@ -90,7 +92,7 @@ describe('STAR-301 footer on /peridot routes', () => {
 	});
 
 	it('/peridot page plus peridot footer has exactly one patreon link, "Starhold on Patreon"; privacy and delete have none', () => {
-		const all = patreonLinks(render(Page).body + render(Footer, { props: { showBackTheWork: false } }).body);
+		const all = patreonLinks(render(Page, { props: { data: { hero: 'chatgpt' } } }).body + render(Footer, { props: { showBackTheWork: false } }).body);
 		expect(all.map((m) => m[2].trim())).toEqual(['Starhold on Patreon']);
 		for (const P of [PrivacyPage, DeletePage, TermsPage]) {
 			expect(patreonLinks(render(P).body + render(Footer, { props: { showBackTheWork: false } }).body)).toHaveLength(0);

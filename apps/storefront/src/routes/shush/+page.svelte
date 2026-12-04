@@ -1,5 +1,8 @@
 <script lang="ts">
 	import { shush } from '#lib/content/copy.js';
+	import ProductHero from '#lib/components/ProductHero.svelte';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -8,6 +11,7 @@
 </svelte:head>
 
 <!-- No cross-links to other Starhold products on this page (brief unasked item 9). -->
+<ProductHero pool="shush" pick={data.hero}>
 <section class="section" data-evidence={shush.evidence}>
 	<p class="eyebrow verbatim">{shush.eyebrow}</p>
 	<h1>{shush.h1}</h1>
@@ -21,6 +25,7 @@
 		<a class="btn btn-primary" href={shush.cta.href} rel="noopener">{shush.cta.label}</a>
 	</div>
 </section>
+</ProductHero>
 
 <section class="section section-divided">
 	<h2>{shush.privacyHeading}</h2>

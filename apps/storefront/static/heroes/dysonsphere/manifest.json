@@ -1,0 +1,52 @@
+{
+	"site": "dysonsphere",
+	"host": "starhold.dev/dysonsphere",
+	"motif": "product hero (operator ruling 2026-12-04)",
+	"note": "First entry = the no-JS / <noscript> fallback. ?hero=<id> forces one entry. Built by brand/heroes/build.mjs.",
+	"entries": [
+		{
+			"id": "chatgpt",
+			"seat": "chatgpt",
+			"model": "ChatGPT image generation (Codex CLI, operator account)",
+			"kind": "raster",
+			"file": "chatgpt.png",
+			"generated": "2026-12-04",
+			"prompt_ref": "brand/products/prompt.sh",
+			"concept": "An octagonal armored vault cradles shock-isolated servers. The original PNG approximates the specified colors and 16:9 ratio.",
+			"width": 1672,
+			"height": 941,
+			"widths": [
+				800,
+				1600
+			]
+		},
+		{
+			"id": "grok",
+			"seat": "grok",
+			"model": "Grok image generation (Grok CLI, operator account)",
+			"kind": "raster",
+			"file": "grok.jpg",
+			"generated": "2026-12-04",
+			"prompt_ref": "brand/products/prompt.sh",
+			"concept": "A thick spherical pressure hull on a cradle, concentric shells guarding a dense core.",
+			"width": 1280,
+			"height": 720,
+			"widths": [
+				800,
+				1280
+			]
+		},
+		{
+			"id": "opus",
+			"seat": "opus",
+			"model": "Claude Opus (hand-written SVG)",
+			"kind": "svg",
+			"file": "opus.svg",
+			"generated": "2026-12-04",
+			"prompt_ref": "brand/products/prompt.sh",
+			"concept": "Hexagonal armour-plate Dyson shell closing around its own star; open bay shows thick truss walls, last plates docking.",
+			"width": 1600,
+			"height": 900
+		}
+	]
+}
