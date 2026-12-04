@@ -91,7 +91,7 @@ for (const [name, size] of [
 }
 
 // ── 5. Page weight ──────────────────────────────────────────────────────────
-// The font rule was "at most one file" when Michroma was the only self-hosted face. STAR-166 R2 made IBM Plex
+// The font rule was "at most one file" when Michroma was the only self-hosted face. R2 made IBM Plex
 // Sans and Plex Mono the site's text faces, self-hosted on purpose, so three files is the design. What the rule
 // protects is unchanged and is what is asserted now: every font comes from our own host, there are exactly the
 // three subset woff2 files, and together they stay small.
@@ -138,7 +138,7 @@ test('FAQ JSON-LD parses and its question count equals the rendered details coun
 
 
 
-// STAR-28: the hero wordmark sits in an overflow-clipped hero, so a too-big
+// The hero wordmark sits in an overflow-clipped hero, so a too-big
 // --fs-display cuts letters off without any horizontal scroll. Check the glyph
 // run against its box at 280-390 px.
 for (const width of [280, 320, 340, 360, 390]) {

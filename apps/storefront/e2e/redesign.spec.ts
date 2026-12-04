@@ -44,9 +44,9 @@ const bodyText = (page: Page) => page.locator('body').innerText();
 
 /** Page text with each service's availability line removed. Those lines are the one place a price
  *  may stand once paid plans are on sale; they are checked word for word against
- *  docs/shared/availability.json by the STAR-142 test at the end of this file. */
+ *  docs/shared/availability.json by the test at the end of this file. */
 async function textOutsideAvailability(page: Page): Promise<string> {
-	// STAR-299: the same lines now also feed a few marked places (data-price): the Suite line, a product's
+	// The same lines now also feed a few marked places (data-price): the Suite line, a product's
 	// price note, the table's "Starts at" cell and a set's total. Each is derived from those lines, never typed.
 	const lines = await page.locator('[data-testid="availability"], [data-price]').allInnerTexts();
 	return lines.filter((l) => l.trim()).reduce((s, l) => s.replace(l, ''), await bodyText(page));
@@ -138,7 +138,7 @@ test('B1.3b a service card preselects its service on the invite form (closed aft
 // ═══ B2 · voice ═════════════════════════════════════════════════════════════
 
 test('B2.1 I voice: no team "we" says who builds or runs Starhold on any marketing route', async ({ page }) => {
-	// STAR-302: Starhold is one person. "We" stays only in data and legal lines.
+	// Starhold is one person. "We" stays only in data and legal lines.
 	const teamWe = /(?<![\w-])(we (make|build|run|host|operate|administer|review|read|reply|answer|sell|say)|our (team|own hosts|operator)|ourselves)(?![\w-])/i;
 	for (const route of MARKETING) {
 		await page.goto(route);
@@ -352,7 +352,7 @@ test('B5.5 the home page works with JavaScript disabled', async ({ browser }) =>
 test('B5.6 first paint makes no third-party request and stays inside budget', async ({ page, baseURL }) => {
 	const ownHost = new URL(baseURL!).host;
 	// Transfer means bytes on the wire. This used to add up decoded bodies, which counts every compressed script
-	// and stylesheet at its unpacked size and so reported about twice what a visitor downloads (STAR-299).
+	// and stylesheet at its unpacked size and so reported about twice what a visitor downloads.
 	const responses: { url: string; body: Promise<number> }[] = [];
 	page.on('response', (r) =>
 		responses.push({
@@ -371,7 +371,7 @@ test('B5.6 first paint makes no third-party request and stays inside budget', as
 		.map((r) => new URL(r.url).host)
 		.filter((h) => h !== ownHost);
 	expect(thirdParty, 'a third-party host was contacted').toEqual([]);
-	// STAR-299: measured 27 to 29 (2026-11-20), by which hero image the pool picks; the budget is that plus 2.
+	// Measured 27 to 29 (2026-11-20), by which hero image the pool picks; the budget is that plus 2.
 	// It was 25 before the redesign. The product views, the product card and the shared hero are separate
 	// client chunks; the small component stylesheets are already inlined (vite.config.ts) to claw three back.
 	expect(responses.length, 'too many requests on first paint').toBeLessThanOrEqual(31);
@@ -380,13 +380,13 @@ test('B5.6 first paint makes no third-party request and stays inside budget', as
 	expect(bytes / 1024, 'transfer budget exceeded (KB)').toBeLessThanOrEqual(250);
 });
 
-test('STAR-142 every service card shows its availability line from docs/shared/availability.json', async ({ page }) => {
+test('Every service card shows its availability line from docs/shared/availability.json', async ({ page }) => {
 	const shared = JSON.parse(readFileSync(join(APP_ROOT, '..', '..', 'docs', 'shared', 'availability.json'), 'utf8')) as {
 		products: Record<string, string>;
 	};
 	await page.goto('/');
 	const lines = await page.getByTestId('availability').allInnerTexts();
-	// STAR-299: a product can sit under more than one audience, so its line may show more than once.
+	// A product can sit under more than one audience, so its line may show more than once.
 	// Every line shown must be a real one, and every product's line must be shown.
 	expect([...new Set(lines.map((l) => l.trim()))].sort()).toEqual([...new Set(Object.values(shared.products))].sort());
 });

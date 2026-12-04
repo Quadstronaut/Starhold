@@ -22,7 +22,7 @@ describe('shared product labels', () => {
 		for (const l of Object.values(PRODUCT_LABELS)) expect(LABELS as readonly string[]).toContain(l);
 	});
 
-	it('pins the arbiter-ruled label for every product (STAR-145 ruling 1)', () => {
+	it('pins the arbiter-ruled label for every product (ruling 1)', () => {
 		expect(PRODUCT_LABELS).toEqual({
 			umbermark: LAUNCHED ? 'Open · paid plans' : 'Open · early access, paid plans',
 			zenithmark: LAUNCHED ? 'Open · paid plans' : 'Open · free',

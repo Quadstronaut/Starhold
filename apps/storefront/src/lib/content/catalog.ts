@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// STAR-299: who each product is for, and the two views built from that.
+// Who each product is for, and the two views built from that.
 //
 // ONE list of audiences (AUDIENCES) and ONE list of products (serviceItems in
 // copy.ts). Everything on the site that groups products is derived from these:

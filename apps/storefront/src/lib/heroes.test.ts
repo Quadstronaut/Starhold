@@ -9,7 +9,7 @@ const pool: HeroEntry[] = [
 	{ id: 'c', kind: 'svg', width: 480, height: 480 }
 ];
 
-describe('hero pool picker (STAR-166)', () => {
+describe('hero pool picker', () => {
 	it('honours ?hero=<id>, falls back to random for an unknown id, and covers the whole pool; the dev pool ships', () => {
 		expect(pickHero(pool, 'c', () => 0).id).toBe('c');
 		expect(pickHero(pool, 'nope', () => 0).id).toBe('a');

@@ -1,4 +1,4 @@
-// Contact / invite intake (STAR-145, ledger Q23/Q47/Q65).
+// Contact / invite intake (ledger Q23/Q47/Q65).
 // Flow: honeypot -> rate limit -> fail closed without CONTACT_AGE_RECIPIENT ->
 // validate -> encrypt (age) -> SQLite -> notice-only Discord ping (id + product).
 // Name, email and body are never logged and never sent to Discord.

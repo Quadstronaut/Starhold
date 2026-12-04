@@ -1,4 +1,4 @@
-// STAR-142: the launch switch (lib/launch.ts). Every check runs in BOTH states.
+// The launch switch (lib/launch.ts). Every check runs in BOTH states.
 //   off: the wording that ships today is unchanged (the pinned tests elsewhere cover the details).
 //   on : none of the closed-gate words appear anywhere in the copy of the four open products,
 //        and the prices on the page are the ones the release bars state.
@@ -93,7 +93,7 @@ describe('launch switch', () => {
 			for (const s of copy.serviceItems) expect(s.status, s.id).toBe(labels.labelFor(s.id));
 		});
 
-		it('states the agreed prices, Zenithmark included (STAR-64)', async () => {
+		it('states the agreed prices, Zenithmark included', async () => {
 			const { avail, copy } = await load(true);
 			expect(avail.availabilityFor('render')).toContain('Hobby $5, Pro $19, Scale $49 a month');
 			expect(avail.availabilityFor('status')).toContain('Private $5, MSP $19 a month');
@@ -123,7 +123,7 @@ describe('launch switch', () => {
 			expect(copy.comingSoon).toEqual([
 				'Notification controls you can switch off.',
 				'Offline, on-your-machine tiers.'
-			]); // 'One public price table.' left the list with STAR-299: /pricing is that table
+			]); // 'One public price table.' left the list: /pricing is that table
 			const starbot = copy.serviceItems.find((s) => s.id === 'starbot')!;
 			expect(starbot.status).toBe(STARBOT_AVAILABLE ? 'Open · paid plans' : 'In development');
 		});

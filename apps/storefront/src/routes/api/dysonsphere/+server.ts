@@ -1,4 +1,4 @@
-// DysonSphere "Notify me when DysonSphere opens" (STAR-145, ledger Q48/Q66).
+// DysonSphere "Notify me when DysonSphere opens" (ledger Q48/Q66).
 // Email only, encrypted to CONTACT_AGE_RECIPIENT, stored in qnix_interest.
 // No Discord relay, by ruling: the address never leaves our server.
 import { json, error } from '@sveltejs/kit';

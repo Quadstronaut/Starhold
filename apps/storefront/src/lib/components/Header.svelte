@@ -37,7 +37,7 @@
 			<span></span><span></span><span></span>
 		</button>
 
-		<!-- STAR-299: the two entry buttons are always on screen, never behind the menu.
+		<!-- The two entry buttons are always on screen, never behind the menu.
 		     Beside the links on desktop; their own full-width row on phones and tablets.
 		     Before launch there is no sign-in, so the one invite button takes their place. -->
 		<div class="entry" class:pair={!!accountLinks} data-testid="header-entry">

@@ -344,7 +344,6 @@ export const MARKETING_ROUTES = [
 	'src/routes/invite/+page.svelte',
 	'src/routes/account/+page.svelte',
 	'src/routes/+error.svelte',
-	// STAR-299
 	'src/routes/for/[audience]/+page.svelte',
 	'src/routes/pricing/+page.svelte',
 	'src/routes/products/+page.svelte'
@@ -356,7 +355,6 @@ export const CHROME = [
 	'src/lib/components/Footer.svelte',
 	'src/lib/components/IntakeForm.svelte',
 	'src/lib/components/InviteForm.svelte',
-	// STAR-299
 	'src/lib/components/PageHero.svelte',
 	'src/lib/components/ProductViews.svelte',
 	'src/lib/components/ProductCard.svelte',

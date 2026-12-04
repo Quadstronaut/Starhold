@@ -1,4 +1,4 @@
-// PERI-15: the download + official-sources section is built but OFF.
+// The download + official-sources section is built but OFF.
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
 import { readFileSync } from 'node:fs';
@@ -17,12 +17,12 @@ const page = () => render(Page, { props: { data: { hero: 'chatgpt' } } });
 const dl = render(Download);
 const dlText = strip(dl.body).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
 
-describe('PERI-15 flag OFF leaves /peridot unchanged', () => {
+describe('Flag OFF leaves /peridot unchanged', () => {
 	it('the flag is false', () => {
 		expect(PERIDOT_DOWNLOAD_ENABLED).toBe(false);
 	});
 
-	it('page output equals the output captured before PERI-15 (comment markers and whitespace aside)', () => {
+	it('page output equals the output captured before (comment markers and whitespace aside)', () => {
 		const r = page();
 		const now = norm(r.head + '\n=====\n' + noHero(r.body));
 		const before = norm(readFileSync(new URL('./fixtures/peridot-page-before-peri-15.html', import.meta.url), 'utf8'));
@@ -35,7 +35,7 @@ describe('PERI-15 flag OFF leaves /peridot unchanged', () => {
 	});
 });
 
-describe('PERI-15 section content (rendered directly)', () => {
+describe('Section content (rendered directly)', () => {
 	it('shows the certificate fingerprint and how to verify', () => {
 		expect(dlText).toContain('Official sources');
 		expect(dl.body).toContain(PERIDOT_CERT_SHA256);
@@ -63,7 +63,7 @@ describe('PERI-15 section content (rendered directly)', () => {
 	});
 });
 
-describe('PERI-15 the flag cannot go on half-filled', () => {
+describe('The flag cannot go on half-filled', () => {
 	it('the certificate fingerprint is 32 hex pairs starting 91:1E:4D:E3', () => {
 		expect(PERIDOT_CERT_SHA256.split(':')).toHaveLength(32);
 		expect(PERIDOT_CERT_SHA256.startsWith('91:1E:4D:E3')).toBe(true);

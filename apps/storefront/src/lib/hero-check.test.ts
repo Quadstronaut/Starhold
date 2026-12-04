@@ -1,4 +1,4 @@
-// STAR-310 item 1: the home hero's domain box. A plain GET form to Zenithmark that works without JavaScript,
+// Item 1: the home hero's domain box. A plain GET form to Zenithmark that works without JavaScript,
 // adds no script, and says in one plain paragraph what happens when the button is pressed.
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
@@ -15,7 +15,7 @@ function heroForm(html: string): string {
 }
 const attr = (tag: string, name: string) => tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
 
-describe('STAR-310 hero domain check', () => {
+describe('Hero domain check', () => {
 	const form = heroForm(body);
 	const formTag = form.match(/<form\b[^>]*>/)![0];
 	const input = form.match(/<input\b[^>]*>/)![0];

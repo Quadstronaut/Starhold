@@ -35,7 +35,7 @@ describe('rate limiter', () => {
 		expect(trackedIps()).toBe(2);
 	});
 
-	it('a check by anyone drops every other expired address (STAR-305)', () => {
+	it('a check by anyone drops every other expired address', () => {
 		const t = 5_000_000;
 		allow('ip-old-1', t);
 		allow('ip-old-2', t);
@@ -48,7 +48,7 @@ describe('rate limiter', () => {
 	});
 });
 
-describe('rate limiter with a fake clock and no further traffic (STAR-305)', () => {
+describe('rate limiter with a fake clock and no further traffic', () => {
 	afterEach(() => {
 		vi.useRealTimers();
 	});

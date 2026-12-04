@@ -4,7 +4,7 @@
 	import { home, serviceItems } from '#lib/content/copy.js';
 	import { PRODUCTS_PAGE } from '#lib/content/catalog.js';
 
-	// STAR-299: the Products page (operator, 2026-11-20; first built as "How it runs", the
+	// The Products page (operator, 2026-11-20; first built as "How it runs", the
 	// Hangar folded into this site). It leads with the products themselves, read from the one
 	// product list in copy.ts: name, one plain line, status label, availability line and the
 	// one action. No new facts and no prices typed here. Starbot follows its own switch, so

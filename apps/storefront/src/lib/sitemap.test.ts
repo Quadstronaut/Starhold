@@ -1,4 +1,4 @@
-// STAR-310 item 2: /sitemap.xml and robots.txt.
+// Item 2: /sitemap.xml and robots.txt.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -77,7 +77,7 @@ describe('/sitemap.xml', async () => {
 		expect(loaders['/src/routes/invite/+page.ts']?.load).toBeTypeOf('function');
 		await expect(renderable('/invite')).rejects.toBeTruthy(); // 307 while LAUNCHED
 		await expect(renderable('/for/no-such-audience')).rejects.toBeTruthy(); // 404
-		await expect(renderable('/about')).rejects.toThrow(/redirected/); // STAR-145 301
+		await expect(renderable('/about')).rejects.toThrow(/redirected/); // 301
 	});
 
 	it('every page route is listed, expanded or excluded with a reason', () => {

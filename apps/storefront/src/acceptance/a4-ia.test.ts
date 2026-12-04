@@ -41,7 +41,7 @@ describe('A4 · information architecture', () => {
 	it('A4.2 removed pages have no route left and redirect through the one map', () => {
 		for (const p of ['about', 'cart', 'work', 'rates', 'operator', 'capabilities', 'services', 'api/checkout', 'api/stripe', 'products/custom-bots', 'products/shushgame', 'how-it-runs', 'hangar'])
 			expect(exists(`src/routes/${p}`), p).toBe(false);
-		// STAR-299: /products is a page again (the Products page); only its old subpages stay removed.
+		// /products is a page again (the Products page); only its old subpages stay removed.
 		expect(exists('src/routes/products/+page.svelte')).toBe(true);
 		expect(read('src/hooks.server.ts')).toMatch(/redirect\(\s*301/);
 		expect(read('src/hooks.server.ts')).toMatch(/#lib\/redirects/);
@@ -60,7 +60,7 @@ describe('A4 · information architecture', () => {
 		for (const p of ['services', 'principles', 'questions', 'faq']) expect(exists('src/routes/' + p), p).toBe(false);
 	});
 
-	// STAR-299 (operator rulings 2026-11-19): one link per audience, read from the one audience list,
+	// Operator rulings 2026-11-19: one link per audience, read from the one audience list,
 	// then Pricing, Products and Docs. "Create account" sits beside "Sign in" once sign-in works.
 	it('A4.5 header: the audiences, Pricing, Products, Docs; Create account beside Sign in once launched', () => {
 		expect(nav.primary.map((i) => i.label)).toEqual(['For home', 'Small business', 'Teams', 'Pricing', 'Products', 'Docs']);
@@ -89,7 +89,7 @@ describe('A4 · information architecture', () => {
 
 	it('A4.6 the home H1 is deterministic and at most 70 characters', () => {
 		expect(copy.home.hero.h1.length).toBeLessThanOrEqual(70);
-		// One sanctioned user: the decorative hero art pool (STAR-166, operator decision
+		// One sanctioned user: the decorative hero art pool (operator decision
 		// 2026-10-24) picks an image, never copy. Nothing else may randomise.
 		const RANDOM_OK = new Set(['src/lib/heroes.ts', 'src/lib/errors.ts']);
 		const randomUsers = srcFiles(['.svelte', '.ts'])
@@ -135,9 +135,9 @@ describe('A4 · information architecture', () => {
 			'For home', 'Small business', 'Teams', 'Pricing', 'Products', 'Docs', 'Open source', 'Fleet status', 'Outage reader',
 			'Changelog', 'Contact'
 		]);
-		// STAR-310: the changelog is a page on this site
+		// The changelog is a page on this site
 		expect(nav.footerSite.find((i) => i.label === 'Changelog')).toEqual({ label: 'Changelog', href: '/changelog' });
-		// HELIO-6: the outage reader is the github.io address, which does not depend on Starhold's DNS
+		// The outage reader is the github.io address, which does not depend on Starhold's DNS
 		expect(nav.footerSite.find((i) => i.label === 'Outage reader')).toEqual({
 			label: 'Outage reader', href: 'https://starholdsoftware.github.io/status-reader/', external: true
 		});
@@ -154,13 +154,13 @@ describe('A4 · information architecture', () => {
 		expect(footer).toMatch(/site\.email/);
 	});
 
-	it('A4.12 the error page renders the shared Starhold set (STAR-168): copy.json, Go back / Home, pool image, no inline script', () => {
+	it('A4.12 the error page renders the shared Starhold set: copy.json, Go back / Home, pool image, no inline script', () => {
 		const err = read('src/routes/+error.svelte');
 		for (const l of ['copyFor(', 'errLinks.back', 'errLinks.home', 'poolFor(', 'pickErr(']) expect(err).toContain(l);
 		expect(err).not.toMatch(/<script[^>]*>\s*(?!lang)[^<]*document\./);
-		expect(copy404()).toContain('I cannot find that page'); // plain headline since STAR-299; the space title lives in the art
+		expect(copy404()).toContain('I cannot find that page'); // plain headline; the space title lives in the art
 		expect(err).toContain('errNext.links');
-		// STAR-299: the last-resort page SvelteKit serves when the error page itself cannot render: static, no script
+		// The last-resort page SvelteKit serves when the error page itself cannot render: static, no script
 		const last = read('src/error.html');
 		expect(last).toContain('%sveltekit.status%');
 		expect(last).not.toMatch(/<script|<link[^>]+stylesheet|<img/);
@@ -175,7 +175,7 @@ describe('A4 · information architecture', () => {
 		expect(read('src/lib/components/Header.svelte')).not.toMatch(/["'`]\/account/);
 	});
 
-	// STAR-299: the redesign's own routes, and the anchors every old link still needs.
+	// The redesign's own routes, and the anchors every old link still needs.
 	it('A4.14 the audience, pricing and products pages exist, and /#services still lands on the products', () => {
 		for (const p of ['for/[audience]', 'pricing', 'products']) expect(exists(`src/routes/${p}/+page.svelte`), p).toBe(true);
 		const home = read('src/routes/+page.svelte');

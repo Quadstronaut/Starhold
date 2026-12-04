@@ -1,4 +1,4 @@
-<!-- fyi · exploded assembly drawing, round-2 bolder drawing (STAR-166, Opus seat). Two layers: .far construction geometry (assembly axis, projection lines, hidden edges dashed as on a real drawing) and the parts at full weight. currentColor only; finite motion via .drift and .lights. The text is drawing annotation reused verbatim from the v2 sheet. -->
+<!-- fyi · exploded assembly drawing, round-2 bolder drawing (Opus seat). Two layers: .far construction geometry (assembly axis, projection lines, hidden edges dashed as on a real drawing) and the parts at full weight. currentColor only; finite motion via .drift and .lights. The text is drawing annotation reused verbatim from the v2 sheet. -->
 <svg xmlns="http://www.w3.org/2000/svg" class="fleet-art fyi-art" viewBox="0 0 480 480" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 	<!-- sheet: frame, edge ticks, title block -->
 	<g class="lane">

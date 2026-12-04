@@ -1,7 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { LAUNCHED, pick } from './_launch';
+import { STARBOT_AVAILABLE } from '../src/lib/starbot';
 
-// STAR-145 journeys (brief unasked item 6). Each one is a visitor's path, not a
+// Journeys (brief unasked item 6). Each one is a visitor's path, not a
 // unit check: they go through real links and the real intake endpoint.
 
 test('journey 1: a free user finds the free tool, then how it all runs', async ({ page }) => {
@@ -11,7 +12,7 @@ test('journey 1: a free user finds the free tool, then how it all runs', async (
 	await expect(zenith.locator('.tag')).toHaveText(pick('Open · free', 'Open · paid plans'));
 	// and it opens on its own host
 	await expect(zenith.getByRole('link', { name: /Open Zenithmark/ })).toHaveAttribute('href', 'https://domainscanner.starhold.app');
-	// STAR-299: the Hangar is folded in as the Products page, one click from the header and from the home list
+	// The Hangar is folded in as the Products page, one click from the header and from the home list
 	await expect(page.locator('#services').getByRole('link', { name: /products page/i })).toHaveAttribute('href', '/products');
 	await page.locator('header').getByRole('link', { name: 'Products' }).click();
 	await expect(page).toHaveURL(/\/products$/);
@@ -19,7 +20,8 @@ test('journey 1: a free user finds the free tool, then how it all runs', async (
 	const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
 	expect(ids).toEqual(['products', 'running', 'where', 'checks', 'who']);
 	await expect(page.locator('#products article[data-product]')).toHaveCount(8);
-	await expect(page.locator('#products article[data-product="starbot"] a')).toHaveCount(0); // closed: no link
+	// Starbot's card links out only while the Starbot switch (src/lib/starbot.ts) is on.
+	await expect(page.locator('#products article[data-product="starbot"] a')).toHaveCount(STARBOT_AVAILABLE ? 1 : 0);
 	await expect(page.locator('#running li[data-product]')).toHaveCount(8);
 	await expect(page.locator('#who')).toContainText('globally deployed automation engineer');
 });

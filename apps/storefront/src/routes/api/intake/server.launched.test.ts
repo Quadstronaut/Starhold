@@ -1,4 +1,4 @@
-// STAR-142: with the launch switch ON the intake endpoint refuses kind "invite"
+// With the launch switch ON the intake endpoint refuses kind "invite"
 // (every service is open) and still takes a normal contact message.
 import { describe, it, expect, vi } from 'vitest';
 

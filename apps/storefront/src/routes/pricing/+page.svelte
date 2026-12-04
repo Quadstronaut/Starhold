@@ -10,10 +10,10 @@
 	import { LAUNCHED, ACCOUNT_URL } from '#lib/launch.js';
 	import { noteWithYearly, suiteYearlySuffix } from '#lib/yearly.js';
 
-	// STAR-299: the one public price table. No price is typed on this page: each product's
+	// The one public price table. No price is typed on this page: each product's
 	// price line is its availability line (lib/availability.ts), the Suite line is SUITE_LINE,
 	// and the payment and refund paragraph is the FAQ answer, reused word for word.
-	// SHIP-6: yearly prices come from lib/yearly.ts and appear only while YEARLY_PLANS is on; while it
+	// Yearly prices come from lib/yearly.ts and appear only while YEARLY_PLANS is on; while it
 	// is off `items` equals serviceItems and the suffix is "", so the page is byte-identical.
 	let { data } = $props();
 	const items = serviceItems.map((s) => ({ ...s, note: noteWithYearly(s.id, s.note) }));

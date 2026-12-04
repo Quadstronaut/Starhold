@@ -9,7 +9,7 @@
 	import { LAUNCHED, ACCOUNT_URL } from '#lib/launch.js';
 	import { SUITE_LINE } from '#lib/availability.js';
 
-	// STAR-166 hero pool: +page.server.ts picks an id per load; PageHero renders it.
+	// Hero pool: +page.server.ts picks an id per load; PageHero renders it.
 	let { data } = $props();
 
 	// FAQPage structured data, built from the same copy array the accordion
@@ -68,7 +68,7 @@
 	</p>
 </section>
 
-<!-- 3 · Products (STAR-299): one list, two views, the visitor chooses. The id stays
+<!-- 3 · Products: one list, two views, the visitor chooses. The id stays
      "services" so every existing /#services link still lands here. -->
 <section id="services" class="section section-divided">
 	<p class="eyebrow">{home.work.eyebrow}</p>
@@ -86,7 +86,7 @@
 	</div>
 </section>
 
-<!-- 3b · Open source (STAR-299): its own section, outside both views and outside every
+<!-- 3b · Open source: its own section, outside both views and outside every
      audience. No audience tags, no price, no button, no Patreon link: a showcase, not an ask. -->
 <section id="open-source" class="section section-divided">
 	<p class="eyebrow">{home.openSource.eyebrow}</p>
@@ -185,7 +185,7 @@
 </section>
 
 <style>
-	/* ── proof strip as station frames (STAR-166, Grok addendum a): corner ticks
+	/* ── proof strip as station frames (Grok addendum a): corner ticks
 	   just outside each card and a micro dimension mark under it. At phone width
 	   both go and the card keeps only a left accent bar. ─────────────────── */
 	.proof {
@@ -275,7 +275,7 @@
 		padding-left: var(--sp-5);
 	}
 	/* ── access steps: CSS counter, so no digits live in the copy ─────────
-	   STAR-166 R7 "flight sequence": the three panels hang off one continuous
+	   R7 "flight sequence": the three panels hang off one continuous
 	   track with a hex node per step: across the top from 900 px, down the left
 	   gutter below that. The track is the list's ::before, each node the step
 	   h3's ::before (positioned against the li), so the markup is unchanged.

@@ -1,4 +1,4 @@
-// STAR-146 · legal pages contract (ledger Q2/Q4/Q10/Q17/Q27/Q29/Q71/Q73).
+// Legal pages contract (ledger Q2/Q4/Q10/Q17/Q27/Q29/Q71/Q73).
 // Raw source is read on purpose: the vendor-stub marker lives in an HTML comment.
 import { describe, it, expect } from 'vitest';
 import { read, templateText } from './_helpers';
@@ -24,8 +24,8 @@ const POLAR_USES_STRIPE = 'uses Stripe to process card payments';
 
 describe('legal pages · all three', () => {
 	for (const k of Object.keys(PAGES) as (keyof typeof PAGES)[]) {
-		// All three amended 2026-11-17 (LEGAL-3) and again 2026-11-19 (LEGAL-4, operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
-		// SHIP-6 (DRAFT): Terms and Refunds re-dated 2026-11-21 for yearly plans; Privacy unchanged.
+		// All three amended 2026-11-17 and again 2026-11-19 (operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
+		// Draft: Terms and Refunds re-dated 2026-11-21 for yearly plans; Privacy unchanged.
 		const dated = k === 'privacy' ? '2026-12-01' : '2026-11-21';
 		it(`${k}: dated ${dated}, says Starhold not Starhold Software`, () => {
 			expect(text(k)).toContain(`Last updated ${dated}`);
@@ -37,8 +37,8 @@ describe('legal pages · all three', () => {
 		it(`${k}: none of the retired or banned wording`, () => {
 			for (const banned of [/Stripe/i, /Managed Ops/i, /hourly/i, /class[- ]action waiver/i, /continued use/i, /JoJo/i, /QuadstroNot/i, /QFlix/i, /\bcart\b/i, /gatus/i, /Postmark/i, /Turnstile/i, /Scaleway/i])
 				// Postmark (email) and Cloudflare Turnstile (bot check on the scan forms) are wired and are named in the
-				// Privacy Policy only (STAR-271, STAR-278).
-				// Stripe is named once per document, only as Polar's card processor (LEGAL-4, operator ruling 2026-11-19;
+				// Privacy Policy only.
+				// Stripe is named once per document, only as Polar's card processor (operator ruling 2026-11-19;
 				// source https://polar.sh/legal/payment-processor-partners). Starhold has no Stripe account in the flow.
 				if (!(k === 'privacy' && ['Postmark', 'Turnstile'].includes(banned.source))) expect(raw(k).replace(POLAR_USES_STRIPE, ''), String(banned)).not.toMatch(banned);
 		});
@@ -70,7 +70,7 @@ describe('terms', () => {
 		expect(t).toContain('merchant of record');
 		expect(t).toContain('your contract of sale is with the provider');
 		expect(t).toContain('not membership in or access to any community');
-		// STAR-272 option C (operator, 2026-11-14): support, not a donation; a tier-named Discord role and nothing else.
+		// Option C (operator, 2026-11-14): support, not a donation; a tier-named Discord role and nothing else.
 		expect(t).toContain('it is support for the work, not a purchase, and it is not tax-deductible');
 		expect(t).toContain('backers get a role in the Starhold Discord named after their tier, and nothing else');
 		expect(t).toContain('There is no backer-only room; the Discord is open to everyone.');
@@ -85,7 +85,7 @@ describe('terms', () => {
 		expect(t).toContain('The merchant of record (today Polar) is the seller of record and issues refunds; we trigger them for you from our side.');
 		expect(t).toContain('Our open-source code is covered by its own licence (for example MIT); these terms cover the hosted services.');
 	});
-	it('has section 8a Starbot right after section 8, without renumbering (STARBOT-45)', () => {
+	it('has section 8a Starbot right after section 8, without renumbering', () => {
 		const t = text('terms');
 		expect(t.indexOf('8. Discord apps')).toBeGreaterThan(-1);
 		expect(t.indexOf('8a. Starbot')).toBeGreaterThan(t.indexOf('8. Discord apps'));
@@ -105,10 +105,10 @@ describe('privacy', () => {
 		expect(t()).toContain('Data is stored in the United States');
 		expect(t()).toContain('Each product (Umbermark, Zenithmark, Heliostat, Solatype, Lunascribe and Blackhole) has its own privacy notice');
 	});
-	it('names exactly the wired vendors; no unfilled placeholders remain (STAR-142 B3)', () => {
+	it('names exactly the wired vendors; no unfilled placeholders remain (B3)', () => {
 		for (const v of ['Discord', 'Polar', 'Google', 'Porkbun', 'Patreon', 'Postmark', 'Anthropic', 'Cloudflare (Turnstile)', 'Cloudflare (R2)', 'Cloudflare (website delivery)', 'OVH']) expect(t()).toContain(v);
 		expect(t()).not.toMatch(/\[[^\]]*(lawyer|pending|POSTAL|transfer mechanism)[^\]]*\]/i);
-		// LEGAL-3 D6: Discord, Polar, Google, Patreon and Porkbun are independent controllers; the other four are processors. STAR-315 (2026-12-01): Anthropic (support bot) is a sixth processor row.
+		// D6: Discord, Polar, Google, Patreon and Porkbun are independent controllers; the other four are processors. Since 2026-12-01 Anthropic (support bot) is a sixth processor row.
 		expect(t().match(/standard contractual terms \(see section 5\)/g)?.length).toBe(6);
 		expect(t().match(/Its own controller, under its own privacy policy/g)?.length).toBe(5);
 		expect(t()).toContain(
@@ -120,7 +120,7 @@ describe('privacy', () => {
 		expect(t()).toContain('only if you tick the optional box to share it');
 		expect(t()).toContain('We do not request your name, and we never receive your password.');
 	});
-	it('names the email provider; the stub marker is gone (STAR-271)', () => {
+	it('names the email provider; the stub marker is gone', () => {
 		expect(raw('privacy')).not.toContain('VENDOR-STUB');
 		expect(t()).toContain('Postmark Email delivery.');
 	});
@@ -167,11 +167,11 @@ describe('privacy', () => {
 		expect(t()).toContain('You can export and delete your data yourself from the account page. If you cannot, write to privacy@starhold.dev and we will do it within one month.');
 		expect(t()).not.toMatch(/from the dashboard|we send your sign-in link/i);
 	});
-	it('email statement is true after launch and agrees with the DysonSphere notice (M6, STAR-271)', () => {
+	it('email statement is true after launch and agrees with the DysonSphere notice (M6)', () => {
 		expect(t()).toContain(
 			'Our products send email through Postmark, from no-reply@starhold.app; replies go to hello@starhold.dev.'
 		);
-		// LEGAL-4: Starbot holds no address. The Starhold Account sends the plan-on-no-server notice (Starship df97479, Starbot 8731fe3).
+		// Starbot holds no address. The Starhold Account sends the plan-on-no-server notice (Starship df97479, Starbot 8731fe3).
 		expect(t()).toContain('Starbot itself keeps no email address. Your Starhold Account holds your email address only if you chose to share it at sign-in. If a paid plan is on no server, the dashboard says so, and if your Starhold Account has your email address it sends you a service message about it: once each time that happens and, where we know the renewal date, once shortly before each renewal. It is not marketing.');
 		expect(t()).not.toContain('Starbot sends no email');
 		// Operator, 2026-11-19: nobody may read the row as "Starhold does not have your email".
@@ -179,23 +179,23 @@ describe('privacy', () => {
 		expect(t()).toContain('Without a Starhold Account, or without a shared email address, you get the dashboard notice only.');
 		expect(t()).not.toMatch(/starbot@starhold\.app|Starbot's service messages/);
 		expect(t()).toContain('including the service messages your Starhold Account sends about a Starbot plan');
-		// LEGAL-4, operator rulings 2026-11-19: two servers per paid subscription; Discord purchases.
+		// Operator rulings 2026-11-19: two servers per paid subscription; Discord purchases.
 		expect(t()).toContain('up to two for each paid subscription. One account can hold several subscriptions.');
 		expect(t()).toContain('We receive no payment details from Discord.');
 		expect(t()).not.toContain('the server it covers');
 		expect(t()).toContain('We send only the email that is required to operate the service and maintain your account: sign-in and account notices, billing and refund notices, and alerts and updates you turned on, such as status-page subscriptions, monitoring alerts and score-drop alerts.');
-		// LEGAL-3 D9: true before and after the Product updates box is switched on.
+		// D9: true before and after the Product updates box is switched on.
 			expect(t()).toContain('We send no marketing email, upsells or newsletters unless you tick the Product updates box, which allows at most one email a month about Starhold products.');
 			expect(t()).toContain('the unsubscribe link in every email');
 			expect(t()).toContain('If you asked to be told when DysonSphere opens, we will email you once.');
 		expect(t()).not.toContain('We do not send email yet');
 	});
-	it('Shush is marked as built today; the Starbot row applies to Starbot (M11, STARBOT-28, STARBOT-45)', () => {
+	it('Shush is marked as built today; the Starbot row applies to Starbot (M11)', () => {
 		expect(t()).toContain('Shush as built today, and Starbot');
 		expect(t()).not.toContain('from the day Starbot opens');
 		expect(t()).toContain('This row applies to Starbot.');
 		expect(t()).not.toMatch(/bot['’]s token|bot token is given|72 hours of paying/i);
-		// LEGAL-4, operator ruling 2026-11-19: no bot tokens held; a removed server's data goes at once.
+		// Operator ruling 2026-11-19: no bot tokens held; a removed server's data goes at once.
 		expect(t()).toContain('Starbot never asks for a bot token and stores none.');
 		expect(t()).toContain("If Starbot is removed from your server, it stops working there at once and that server's data, including its backup copy, is deleted within about five minutes. There is no way to get it back.");
 		expect(t()).not.toContain('48 hours later');
@@ -209,7 +209,7 @@ describe('privacy', () => {
 		expect(t()).not.toContain('rolls per round');
 		expect(t()).not.toContain('in development');
 	});
-	it('says what the code does about cookies, Patreon data and Shush word counts (STAR-155)', () => {
+	it('says what the code does about cookies, Patreon data and Shush word counts', () => {
 		// Each sentence is backed by code: product cookie max-ages (90 days at most), QuadstroNot's 29 day sweep of
 		// former patrons, Shush's per-day word counts and climb board.
 		expect(t()).not.toContain('Our sites set no cookies');

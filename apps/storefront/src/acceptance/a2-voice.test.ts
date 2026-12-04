@@ -34,7 +34,7 @@ const COPY_STRINGS = collectStrings({
 	dysonsphere: copy.dysonsphere,
 	shush: copy.shush,
 	site: copy.site,
-	// STAR-299: the audience list, open source section, "not yet" list and the new pages' copy
+	// The audience list, open source section, "not yet" list and the new pages' copy
 	catalog
 }).join('\n');
 
@@ -69,7 +69,7 @@ describe('A2 · voice', () => {
 	});
 
 	it('A2.4 I voice: the home page says "I", and no team "we" says who builds or runs Starhold', () => {
-		// STAR-302: Starhold is one person, so who makes, builds or runs it is "I".
+		// Starhold is one person, so who makes, builds or runs it is "I".
 		// "We" is left only where the company speaks about data (privacy lines, refunds).
 		expect(HOME_TEXT).toMatch(/(?<![\w-])I(?![\w-])/);
 		const teamWe = /(?<![\w-])(we (make|build|run|host|operate|administer|review|read|reply|answer|sell|say)|our (team|own hosts|operator)|ourselves)(?![\w-])/i;
@@ -77,7 +77,7 @@ describe('A2 · voice', () => {
 	});
 
 	it('A2.4b the only note about who is behind the we is the Who runs it section', () => {
-		// Operator wording, 2026-11-19 (STAR-299): lead with the engineer, not the place.
+		// Operator wording, 2026-11-19: lead with the engineer, not the place.
 		expect(copy.home.operator.lede).toBe('Starhold is built and run by Quadstronaut, a globally deployed automation engineer. Whoever answers your message also runs the servers.');
 		const elsewhere = collectStrings({ hero: copy.home.hero, services: copy.services, faq: copy.faq, principles: copy.principles, catalog }).join('\n');
 		expect(elsewhere).not.toMatch(/one person|engineer|Arizona/i);
@@ -105,7 +105,7 @@ describe('A2 · voice', () => {
 		expect(findTerms(templateText(read('src/lib/components/IntakeForm.svelte')), BANNED_COSPLAY)).toEqual([]);
 	});
 
-	it('A2.10 pass-1 wording: honest state, will-cost, DevTools scope, Open means, one availability line each (STAR-142)', () => {
+	it('A2.10 pass-1 wording: honest state, will-cost, DevTools scope, Open means, one availability line each', () => {
 		// Launched wording is pinned in lib/launch.test.ts; these are the pre-launch pins.
 		const PAUSED = 'Checkout is paused; nothing is for sale today. These rules apply when it reopens.';
 		if (LAUNCHED) expect(HOME_TEXT).not.toContain('Checkout is paused');

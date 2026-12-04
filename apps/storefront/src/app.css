@@ -21,7 +21,7 @@
 /* IBM Plex Sans + Plex Mono (SIL OFL, see static/fonts/OFL-IBMPlex*.txt):
    self-hosted latin subsets from Fontsource 5.3.0. Sans is the variable
    wght 100-700 file, so 400/600/650 all come from one request; Mono ships 400
-   only and is used for chips, code, timestamps and durations (STAR-166 R2).
+   only and is used for chips, code, timestamps and durations (R2).
    Glyphs outside the subset fall back per character to the system stack. */
 @font-face {
 	font-family: 'IBM Plex Sans';
@@ -96,7 +96,7 @@
 	   viewport (306px of text + 2 x 24px gutters) and clipped below that. The
 	   min() caps the size at what fits: (100vw - 48px) / 5.6. At >= 354px the
 	   clamp() is the smaller term, so phones from 360px up and every desktop
-	   render exactly as before (STAR-28). */
+	   render exactly as before. */
 	--fs-display: min(clamp(56px, 10vw, 112px), calc((100vw - 48px) / 5.6));
 	/* outline weight for the hollow "hold" in the wordmark */
 	--stroke-w: 1.5px;
@@ -117,8 +117,8 @@
 	--page: 1080px;
 	--header-h: 60px;
 
-	/* ── panel geometry (STAR-166 R6/R8): hull-plate chamfer, orbit-rule ticks ── */
-	/* Top-right corner cut on every panel (STAR-166 F7): 14 px from 900 px up, 10 px
+	/* ── panel geometry (R6/R8): hull-plate chamfer, orbit-rule ticks ── */
+	/* Top-right corner cut on every panel (F7): 14 px from 900 px up, 10 px
 	   below. A step function, not a media query, because :root is copied verbatim
 	   into fleet-tokens.css and only its first block travels: the calc() is huge and
 	   negative under 900 px and huge and positive from 900 px, so clamp() picks an end. */
@@ -195,7 +195,7 @@ h4 {
 	font-size: var(--fs-2);
 }
 
-/* One accent word per section heading (see Heading.svelte). STAR-166 R10: the
+/* One accent word per section heading (see Heading.svelte). R10: the
    heading's own face and weight, upright, in the accent colour. The span stays. */
 .accent-word {
 	font-family: inherit;
@@ -286,8 +286,8 @@ hr {
 	padding-bottom: var(--sp-5);
 }
 
-/* Orbit rule (STAR-166 R8): hairline, a tick every --tick (--tick-sm on
-   phones) and three amber pips at the content gutter (STAR-166 F6, telemetry). Same as fleet-base.css. */
+/* Orbit rule (R8): hairline, a tick every --tick (--tick-sm on
+   phones) and three amber pips at the content gutter (F6, telemetry). Same as fleet-base.css. */
 .section-divided {
 	position: relative;
 }
@@ -372,14 +372,14 @@ hr {
 	display: block;
 }
 
-/* Status chips render the label text verbatim (STAR-142 m1): no uppercase, no tracking. */
+/* Status chips render the label text verbatim (m1): no uppercase, no tracking. */
 .tag,
 .verbatim {
 	text-transform: none;
 	letter-spacing: normal;
 }
 
-/* Eyebrows (STAR-166 R8): Plex Mono; section eyebrows (p) get a short accent
+/* Eyebrows (R8): Plex Mono; section eyebrows (p) get a short accent
    rule before the word. Form labels (span.eyebrow) stay plain. */
 .eyebrow {
 	font-family: var(--font-mono);
@@ -389,7 +389,7 @@ p.eyebrow {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--sp-2);
-	/* STAR-166 F6: the eyebrow sits tight on its title, so the two read as one unit. */
+	/* F6: the eyebrow sits tight on its title, so the two read as one unit. */
 	margin-bottom: var(--sp-1);
 }
 p.eyebrow::before {
@@ -401,7 +401,7 @@ p.eyebrow::before {
 	background: var(--accent);
 }
 
-/* Chips (STAR-166 R11): hairline frame, tiny leading indicator square, Plex
+/* Chips (R11): hairline frame, tiny leading indicator square, Plex
    Mono, no pill and no fill. */
 .tag,
 .badge {
@@ -459,7 +459,7 @@ p.eyebrow::before {
 	outline-offset: 3px;
 }
 
-/* STAR-166 R9: flat signal fill; the pill radius stays (R21). */
+/* R9: flat signal fill; the pill radius stays (R21). */
 .btn-primary {
 	background: var(--accent);
 	color: var(--accent-ink);
@@ -479,7 +479,7 @@ p.eyebrow::before {
 	color: var(--text);
 }
 
-/* STAR-166 F4: one chamfer geometry for every chip and every secondary button.
+/* F4: one chamfer geometry for every chip and every secondary button.
    Square corners and a --chip-cut taken off the top-right corner, the same cut
    the panels use at a smaller size. clip-path removes the border along the cut,
    so ::after draws the cut's hairline back in, sitting on the border box. */
@@ -533,7 +533,7 @@ p.eyebrow::before {
 	margin: var(--sp-5) 0 0;
 }
 
-/* ═══ panels: hull plating (STAR-166 R6) ═════════════════════════════════
+/* ═══ panels: hull plating (R6) ═════════════════════════════════
    Cards, proof items and the closing band are hard-edged: --radius-sm, a
    --chamfer cut off the top-right corner, flat --surface, 1 px border. The cut
    edge gets its own hairline from ::after (clip-path removes the border along
@@ -716,7 +716,7 @@ textarea:focus-visible {
 }
 
 /* ═══ icon chip (shared by home tiles and inner-page heads) ═══════════════ */
-/* STAR-166 F5: the capability icon is a plain glyph, no boxed tile behind it:
+/* F5: the capability icon is a plain glyph, no boxed tile behind it:
    the panel around it is already the frame. Same --chip slot height. */
 .chip-lg {
 	display: grid;
@@ -730,7 +730,7 @@ textarea:focus-visible {
 }
 
 /* ═══ closing-band panel (home #start and CtaBand) ════════════════════════
-   STAR-166 R9: flat surface; the accent is only the 2 px left rule. */
+   R9: flat surface; the accent is only the 2 px left rule. */
 .band {
 	padding: var(--sp-7) var(--sp-5);
 	border: 1px solid var(--border-strong);
@@ -739,7 +739,7 @@ textarea:focus-visible {
 	background: var(--surface);
 }
 
-/* ═══ hero art frame + star chart (STAR-166 R4, R5) ═══════════════════════
+/* ═══ hero art frame + star chart (R4, R5) ═══════════════════════
    .hero-art gets four corner brackets from 900 px up (one pseudo-element, eight
    1 px strokes). svg.starchart is the hero's first child: a sparse static
    constellation behind the copy, shown only under body.has-starchart, one

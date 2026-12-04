@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// THE YEARLY PLANS SWITCH (SHIP-6). One constant, the only place to flip.
+// THE YEARLY PLANS SWITCH. One constant, the only place to flip.
 //
 //   YEARLY_PLANS = false   today: the pricing page shows monthly prices only, byte for byte as before
 //                          (src/routes/pricing/pricing.yearly.test.ts holds it to a golden copy).
@@ -13,7 +13,7 @@
 // `export const YEARLY_PLANS = <bool>;`.
 // ─────────────────────────────────────────────────────────────────────────────
 // ON since 2026-11-21: operator approved the prices ("for now"); Terms section 6 and the Refund Policy describe yearly
-// plans (starhold-ops #239). Rollback: set false and redeploy (the page then renders exactly as before SHIP-6).
+// plans (starhold-ops #239). Rollback: set false and redeploy (the page then renders exactly as before).
 export const YEARLY_PLANS = true;
 
 /** One plan as the pricing page names it: its monthly price (must match the availability line) and its yearly one. */

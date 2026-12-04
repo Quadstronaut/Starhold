@@ -83,7 +83,7 @@
 			"status": "verified",
 			"verifier": "https://domainscanner.starhold.app/",
 			"sources": ["https://domainscanner.starhold.app/privacy"],
-			"note": "STAR-310, checked 2026-11-21 against Zenithmark origin/master: POST /scan needs no account and verifies Turnstile when it is wired (it is, live); turnstile-lazy.js holds every submit until a token arrives; the report shows a letter grade. GET /?domain= only fills the field in."
+			"note": "Checked 2026-11-21 against Zenithmark origin/master: POST /scan needs no account and verifies Turnstile when it is wired (it is, live); turnstile-lazy.js holds every submit until a token arrives; the report shows a letter grade. GET /?domain= only fills the field in."
 		}
 	]
 }

@@ -1,4 +1,4 @@
-// STAR-166 hero pool (operator decision 2026-10-24): the storefront hero shows one
+// Hero pool (operator decision 2026-10-24): the storefront hero shows one
 // entry of brand/heroes/dev at random. The pool comes from hero-pool.json, a copy of
 // brand/heroes/dev/manifest.json written by `node brand/check-drift.mjs --write`
 // (the web variants it names are copied to static/heroes/dev/). Same selection rule

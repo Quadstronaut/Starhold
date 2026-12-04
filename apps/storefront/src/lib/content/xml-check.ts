@@ -1,4 +1,4 @@
-// STAR-310: a small XML well-formedness check for the feed and sitemap tests, so no parser dependency is
+// A small XML well-formedness check for the feed and sitemap tests, so no parser dependency is
 // added to the app. It covers what those two documents use: one XML declaration, elements with attributes,
 // self-closing tags, text with the five predefined entities and numeric references. No DTDs, CDATA or
 // comments are allowed (the generators never emit them). Returns a list of problems; empty means well-formed.

@@ -1,4 +1,4 @@
-// STAR-310: the changelog as RSS 2.0. Pure function of CHANGELOG, so the feed and the page cannot drift.
+// The changelog as RSS 2.0. Pure function of CHANGELOG, so the feed and the page cannot drift.
 // Dates: each item's pubDate is midnight UTC of its day; the channel's lastBuildDate is the newest entry's day.
 // Build time is never used: it is not a content date.
 import { CHANGELOG, SITE_URL, absolute, entryId, rfc822 } from './changelog';

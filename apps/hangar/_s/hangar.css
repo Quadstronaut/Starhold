@@ -41,7 +41,7 @@
 .tile .tile-meta .tag {
 	white-space: nowrap;
 }
-/* STAR-166 F4: label, live chip and check time are separate elements with a
+/* F4: label, live chip and check time are separate elements with a
    visible gap between them, not one run of text. */
 .tile .tile-meta {
 	display: flex;
@@ -64,7 +64,7 @@ h2 + .bays {
 
 /* ═══ bays: bento grid ════════════════════════════════════════════════════
    One column on phones; from 700 px two columns, Umbermark 2×1 across the top
-   row and the other six services 1×1 under it (STAR-134). Deliberately never three
+   row and the other six services 1×1 under it. Deliberately never three
    tracks: inside the 1080 px page a third-width bay leaves ~220 px of content,
    which clips a long state pill such as "Invitation only" next to a chip and splits
    the mono hostnames mid-word. Two tracks give each 1×1 bay 250 px or more. */
@@ -91,7 +91,7 @@ h2 + .bays {
 	padding-right: 0;
 }
 
-/* STAR-166 R6: bays are flat hull panels (fleet-base .tile); the v1 corner
+/* R6: bays are flat hull panels (fleet-base .tile); the v1 corner
    glow is gone. isolation keeps the bay art's z-index:-1 inside the tile. */
 .bay {
 	isolation: isolate;
@@ -105,7 +105,7 @@ h2 + .bays {
 	border-style: dashed;
 }
 
-/* STAR-166 F5: the wide bay no longer carries its own hull drawing (it repeated
+/* F5: the wide bay no longer carries its own hull drawing (it repeated
    the hero craft), nor the minimum height that made room for it; like every
    other bay it keeps only its capability icon. */
 
@@ -195,7 +195,7 @@ h2 + .bays {
 }
 
 /* ═══ hero art ═══════════════════════════════════════════════════════════
-   STAR-166 F1: the hangar drawing now fills the hero height (fleet-base.css), so
+   F1: the hangar drawing now fills the hero height (fleet-base.css), so
    the old nudge down is gone. */
 
 /* ═══ testing banner (Q4 wording, one toggle: remove the <aside> to retire it) ═ */
@@ -212,7 +212,7 @@ h2 + .bays {
 }
 
 /* ═══ categories: four groups, always shown, in a fixed order ═════════════
-   STAR-166 R7 "flight sequence": the groups hang off one continuous track in
+   R7 "flight sequence": the groups hang off one continuous track in
    the left gutter, a node per group title. Each .category draws its own run of
    track (::before), extended through the gap to the next group so the line is
    unbroken; the node is the title's ::before. Same markup, same order. */

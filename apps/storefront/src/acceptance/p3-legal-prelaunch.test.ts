@@ -1,5 +1,5 @@
-// STAR-142 · the PRE-LAUNCH legal text (what is live while LAUNCHED is false) - unchanged contract from origin/master.
-// STAR-146 · legal pages contract (ledger Q2/Q4/Q10/Q17/Q27/Q29/Q71/Q73).
+// The PRE-LAUNCH legal text (what is live while LAUNCHED is false) - unchanged contract from origin/master.
+// Legal pages contract (ledger Q2/Q4/Q10/Q17/Q27/Q29/Q71/Q73).
 // Raw source is read on purpose: the vendor-stub marker lives in an HTML comment.
 import { describe, it, expect } from 'vitest';
 import { read, templateText } from './_helpers';
@@ -75,7 +75,7 @@ describe('privacy', () => {
 		expect(t()).toContain('Data is stored in the United States');
 		expect(t()).toContain('Umbermark, in early access with paid plans through Polar');
 	});
-	it('names exactly the wired vendors; no unfilled placeholders remain (STAR-142 B3)', () => {
+	it('names exactly the wired vendors; no unfilled placeholders remain (B3)', () => {
 		for (const v of ['Discord', 'Polar', 'Patreon', 'Backblaze B2', 'OVH']) expect(t()).toContain(v);
 		expect(t()).not.toMatch(/\[[^\]]*(lawyer|pending|POSTAL|transfer mechanism)[^\]]*\]/i);
 		expect(t().match(/standard contractual terms \(see section 5\)/g)?.length).toBe(5);

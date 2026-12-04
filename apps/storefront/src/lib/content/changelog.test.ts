@@ -1,4 +1,4 @@
-// STAR-310 item 3: the changelog page and its RSS feed. The entries are customer-facing, so these tests keep
+// Item 3: the changelog page and its RSS feed. The entries are customer-facing, so these tests keep
 // internal detail out of them and keep the page and the feed in step.
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';

@@ -1,4 +1,4 @@
-// STAR-310: /sitemap.xml, generated from the route tree so a new page appears on its own.
+// /sitemap.xml, generated from the route tree so a new page appears on its own.
 //
 // Every +page.svelte under src/routes is a candidate. A dynamic segment needs an expander below (today only
 // [audience], from the one audience list); a route that cannot be expanded is a build-time error in the tests,

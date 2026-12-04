@@ -1,18 +1,14 @@
 {
 	"site": "shush",
 	"host": "starhold.dev/shush",
-	"motif": "product hero (operator ruling 2026-12-04)",
-	"note": "First entry = the no-JS / <noscript> fallback. ?hero=<id> forces one entry. Built by brand/heroes/build.mjs.",
 	"entries": [
 		{
 			"id": "chatgpt",
 			"seat": "chatgpt",
-			"model": "ChatGPT image generation (Codex CLI, operator account)",
+			"model": "OpenAI",
 			"kind": "raster",
 			"file": "chatgpt.png",
 			"generated": "2026-12-04",
-			"prompt_ref": "brand/products/prompt.sh",
-			"concept": "A rotary press pinches one speech bubble shut while others pass. (Original PNG approximates the specified colors and 16:9.)",
 			"width": 1672,
 			"height": 941,
 			"widths": [
@@ -23,12 +19,10 @@
 		{
 			"id": "grok",
 			"seat": "grok",
-			"model": "Grok image generation (Grok CLI, operator account)",
+			"model": "xAI",
 			"kind": "raster",
 			"file": "grok.jpg",
 			"generated": "2026-12-04",
-			"prompt_ref": "brand/products/prompt.sh",
-			"concept": "A closed industrial iris valve sealing a speaking horn, the day's banned word held shut.",
 			"width": 1280,
 			"height": 720,
 			"widths": [
@@ -39,12 +33,10 @@
 		{
 			"id": "opus",
 			"seat": "opus",
-			"model": "Claude Opus (hand-written SVG)",
+			"model": "Anthropic",
 			"kind": "svg",
 			"file": "opus.svg",
 			"generated": "2026-12-04",
-			"prompt_ref": "brand/products/prompt.sh",
-			"concept": "Anechoic chamber cut in section, floating on springs: wedge-lined silence around one open microphone listening for the banned word.",
 			"width": 1600,
 			"height": 900
 		}

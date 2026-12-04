@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { home } from '#lib/content/copy.js';
 
-	// STAR-310: "type a domain, get a grade", in the home hero. A plain GET form, no script: pressing the
+	// "type a domain, get a grade", in the home hero. A plain GET form, no script: pressing the
 	// button loads Zenithmark's landing page with ?domain=<what was typed>, and Zenithmark fills its own scan
 	// form in. The browser only checks the shape (one dot, no spaces); Zenithmark does the real validation,
 	// so a pasted URL is fine here and it strips the scheme and path. Nothing is loaded from Zenithmark until

@@ -1,7 +1,7 @@
 <script lang="ts">
-	// PERI-15. Rendered only while PERIDOT_DOWNLOAD_ENABLED is true. Values come from page-content.ts.
+	// Rendered only while PERIDOT_DOWNLOAD_ENABLED is true. Values come from page-content.ts.
 	// Wording on privacy and health matches the Google Play listing (docs/play/listing/full-description.txt
-	// in the Peridot repo). No images here: the launcher icon is being replaced (PERI-10).
+	// in the Peridot repo). No images here: the launcher icon is being replaced.
 	import {
 		PERIDOT_CERT_SHA256,
 		PERIDOT_PLAY_URL,

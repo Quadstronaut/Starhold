@@ -1,4 +1,4 @@
-// Encrypted contact inbox (STAR-145, ledger Q23/Q47/Q65/Q66).
+// Encrypted contact inbox (ledger Q23/Q47/Q65/Q66).
 //
 // Rule: the storefront can WRITE messages but never READ them. Everything
 // personal (name, email, body) is encrypted with `age` to a public recipient
