@@ -31,6 +31,20 @@
 			]
 		},
 		{
+			"id": "gemini",
+			"seat": "gemini",
+			"model": "Google",
+			"kind": "raster",
+			"file": "gemini.jpg",
+			"generated": "2026-12-04",
+			"width": 1376,
+			"height": 768,
+			"widths": [
+				800,
+				1376
+			]
+		},
+		{
 			"id": "opus",
 			"seat": "opus",
 			"model": "Anthropic",
