@@ -867,7 +867,7 @@ a.fleet-card:hover {
 	color: var(--text);
 	text-decoration: none;
 }
-/* The mark: <img> of the operator's PNG (brand/mark/, served at /mark/). The square has
+/* The mark: <img> of the mark PNG (served at /mark/). The square has
    transparent padding beside the narrow gauntlet; the negative inline margins take it back so the
    gap to the wordmark stays the lockup gap. */
 .brand .mark {
