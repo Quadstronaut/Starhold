@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Heading from '#lib/components/Heading.svelte';
 	import { NOT_YET } from '#lib/content/catalog.js';
-	// STAR-299: the short "what we don't do yet" list, on the Teams page and the pricing page.
+	// The short "what we don't do yet" list, on the Teams page and the pricing page.
 	// Every line must be true on the day it ships (operator ruling 2026-11-19); the list and
 	// where each fact comes from live in lib/content/catalog.ts.
 </script>

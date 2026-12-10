@@ -2,7 +2,7 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import { CHANGELOG, entryId } from '#lib/content/changelog.js';
 
-	// STAR-310: what shipped, newest first, for customers. The list lives in lib/content/changelog.ts;
+	// What shipped, newest first, for customers. The list lives in lib/content/changelog.ts;
 	// the RSS feed at /changelog/rss.xml is built from the same list. No script: plain HTML.
 	let { data } = $props();
 	const external = (href: string) => !href.startsWith('/');

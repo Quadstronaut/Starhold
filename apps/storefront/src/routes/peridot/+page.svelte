@@ -7,6 +7,9 @@
 		PERIDOT_DOWNLOAD_ENABLED
 	} from '#lib/peridot/page-content.js';
 	import PeridotDownload from '#lib/peridot/PeridotDownload.svelte';
+	import ProductHero from '#lib/components/ProductHero.svelte';
+
+	let { data } = $props();
 </script>
 
 <svelte:head>
@@ -14,7 +17,8 @@
 	<meta name="description" content="Peridot is a free, private cycle tracker for Android. Your data stays on your phone." />
 </svelte:head>
 
-<!-- STAR-301: static page. No script, form, cookie or third-party request. One Patreon link, once (a thank you, never an ask). Not in the site nav or product lists until the app is on Google Play. PERI-12: one plain link to the problem-report form at /peridot/feedback; the form itself is not on this page. -->
+<!-- Static page. No script, form, cookie or third-party request. One Patreon link, once (a thank you, never an ask). Not in the site nav or product lists until the app is on Google Play. One plain link to the problem-report form at /peridot/feedback; the form itself is not on this page. -->
+<ProductHero pool="peridot" pick={data.hero} tall>
 <section class="section legal">
 	<h1>Peridot</h1>
 
@@ -33,13 +37,13 @@
 		<p>Coming to Google Play.</p>
 	{/if}
 
-	<!-- PERI-15: flag is OFF, so this renders nothing today. -->
+	<!-- Flag is OFF, so this renders nothing today. -->
 	{#if PERIDOT_DOWNLOAD_ENABLED}
 		<PeridotDownload />
 	{/if}
 
 	<h2>Thanks</h2>
-	<!-- PERI-10 (owner, 2026-12-01): the thanks names no one. It thanks the patrons, nothing more. -->
+	<!-- Owner, 2026-12-01: the thanks names no one. It thanks the patrons, nothing more. -->
 	<p>Thank you to the patrons. Their support paid for the time to build this.</p>
 	<p><a href={PATREON_URL}>{PATREON_LINK_TEXT}</a></p>
 	<p><em>{PERIDOT_DEDICATION}</em></p>
@@ -48,7 +52,8 @@
 		<a href="/peridot/privacy">Peridot privacy policy</a> ·
 		<a href="/peridot/delete">Delete your Peridot data</a> ·
 		<a href="/peridot/terms">Peridot terms of use</a> ·
-		<!-- PERI-12: the form is served by the feedback collector, not by this app, so the link is a full page load. -->
+		<!-- The form is served by the feedback collector, not by this app, so the link is a full page load. -->
 		<a href="/peridot/feedback" data-sveltekit-reload>Report a problem</a>
 	</nav>
 </section>
+</ProductHero>

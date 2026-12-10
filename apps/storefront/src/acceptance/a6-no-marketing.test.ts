@@ -1,4 +1,4 @@
-// STAR-145 · no-marketing check (ledger Q35 definition, design brief rulings).
+// No-marketing check (ledger Q35 definition, design brief rulings).
 // The home page carries no upsells, countdowns, or cross-promotion blocks, and
 // loads no script from a third-party host.
 import { describe, it, expect } from 'vitest';
@@ -15,13 +15,13 @@ const HOME_FILES = [
 	'src/lib/components/Heading.svelte',
 	'src/lib/components/Wordmark.svelte',
 	'src/lib/components/HeroArt.svelte',
-	// STAR-299: the home page's hero and its two product views
+	// The home page's hero and its two product views
 	'src/lib/components/PageHero.svelte',
 	'src/lib/components/ProductViews.svelte',
 	'src/lib/components/ProductCard.svelte'
 ];
 
-describe('STAR-145 · no marketing on the home page', () => {
+describe('No marketing on the home page', () => {
 	it('loads no script from a third-party host', () => {
 		const offenders: string[] = [];
 		for (const f of HOME_FILES) {
@@ -47,7 +47,7 @@ describe('STAR-145 · no marketing on the home page', () => {
 		const allowed = [
 			'starhold.app', 'serverscanner.starhold.app', 'domainscanner.starhold.app', 'umbermark.starhold.app', 'zenithmark.starhold.app', 'status.starhold.fyi',
 			'starhold.fyi', 'github.com', 'shushgame.com', 'echo.starhold.app',
-			// STAR-142 launch destinations (only present once lib/launch.ts has LAUNCHED = true)
+			// Launch destinations (only present once lib/launch.ts has LAUNCHED = true)
 			'starship.starhold.app', 'status.starhold.app', 'render.starhold.app', 'dash.starhold.app'
 		];
 		expect([...hosts].filter((h) => !allowed.includes(h))).toEqual([]);

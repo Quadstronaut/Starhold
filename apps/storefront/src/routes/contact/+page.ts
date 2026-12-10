@@ -9,7 +9,7 @@ type Intent = (typeof INTENTS)[number] | 'contact';
 // /contact?intent=invite preselects the invite flow. Read on the server as well as
 // the client so the right form ships in the first HTML response — the hero CTA
 // must work with JavaScript switched off.
-// intent=invite (STAR-134) is the invitation request; &product=<id> preselects
+// intent=invite is the invitation request; &product=<id> preselects
 // the service, and an id that is not in the list is ignored rather than trusted.
 export const load: Load = ({ url }) => {
 	const i = url.searchParams.get('intent');

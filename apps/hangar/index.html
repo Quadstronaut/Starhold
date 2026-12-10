@@ -59,14 +59,14 @@
 
 	<main id="main">
 		<section class="fleet-hero" aria-labelledby="hero-title">
-			<!-- Star chart (STAR-166 R5): a sparse constellation behind the copy, shown only under
+			<!-- Star chart (R5): a sparse constellation behind the copy, shown only under
 			     body.has-starchart, which is off by default since round 2 (F3: the art carries its own
 			     sky). Add the class to <body> to bring it back. One finite fade-in (fleet-base.css). -->
 			<svg class="starchart" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 				<g class="chart-links"><path d="M640 52 L760 30 L820 70 L905 118 L1010 64 L1100 140 L1215 92 L1300 40 L1420 60 M1215 92 L1365 150 L1385 300 M1100 140 L1260 230 M905 118 L980 200"/></g>
 				<g class="chart-stars"><circle cx="640" cy="52" r="1"/><circle cx="760" cy="30" r="1.1"/><circle cx="820" cy="70" r="1.6"/><circle cx="905" cy="118" r="1.2"/><circle cx="1010" cy="64" r="2"/><circle cx="1100" cy="140" r="1.3"/><circle cx="1215" cy="92" r="1.6"/><circle cx="1300" cy="40" r="1.1"/><circle cx="1420" cy="60" r="1.2"/><circle cx="1365" cy="150" r="1.8"/><circle cx="1385" cy="300" r="1.4"/><circle cx="1260" cy="230" r="1.2"/><circle cx="980" cy="200" r="1"/><circle cx="1180" cy="30" r="1"/></g>
 			</svg>
-			<!-- Hero art pool (STAR-166, operator decision 2026-10-24): one image per load, picked at random from
+			<!-- Hero art pool (operator decision 2026-10-24): one image per load, picked at random from
 			     brand/heroes/app (ChatGPT, Grok, Gemini) by /heroes/hero-pool.js, which runs straight after the box
 			     (same-origin, no inline code). ?hero=<id> forces one; no JS shows the first entry via <noscript>.
 			     The box keeps the F1 layout (full height, bleed right at >=900, 0.2 band below). The Opus round-2

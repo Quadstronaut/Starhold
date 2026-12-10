@@ -4,8 +4,8 @@
 	import HeroArt from '#lib/components/HeroArt.svelte';
 	import { HERO_BASE, HERO_SIZES, heroFallbackSrc, heroPool, heroSrcset } from '#lib/heroes.js';
 
-	// STAR-299: the home hero, lifted into one component so every page that has a hero
-	// shows it the same way. The image is one entry of the STAR-166 pool, picked on the
+	// The home hero, lifted into one component so every page that has a hero
+	// shows it the same way. The image is one entry of the pool, picked on the
 	// server per load (lib/server/hero-load.ts) and passed in as `pick`; ?hero=<id> forces
 	// one. The art is decorative: behind the words on phones, beside them on desktop, never
 	// under them, and absolutely positioned so it cannot move the layout.
@@ -27,7 +27,7 @@
 		wordmark?: boolean;
 		/** Render the eyebrow as written (status labels), not uppercased. */
 		verbatimEyebrow?: boolean;
-		/** Rendered between the lede and the buttons (STAR-310: the home page's domain check). */
+		/** Rendered between the lede and the buttons (the home page's domain check). */
 		extra?: Snippet;
 		children?: Snippet;
 	} = $props();
@@ -37,7 +37,7 @@
 </script>
 
 <section class="hero">
-	<!-- Star chart (STAR-166 R5): sparse, static, behind everything; shown only under
+	<!-- Star chart (R5): sparse, static, behind everything; shown only under
 	     body.has-starchart (app.html). -->
 	<svg class="starchart" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
 		<g class="chart-links"><path d="M660 64 L780 34 L884 92 L1002 48 L1118 106 L1236 62 L1352 112 M1118 106 L1172 208 L1300 262 M1352 112 L1404 222 M884 92 L930 190" /></g>
@@ -75,7 +75,7 @@
 	.hero {
 		position: relative;
 		overflow: hidden; /* art may bleed past the edge; never scroll sideways */
-		background: var(--bg); /* STAR-166 R4: flat, no radial wash */
+		background: var(--bg); /* R4: flat, no radial wash */
 		border-bottom: 1px solid var(--border);
 	}
 	.hero-inner {
@@ -92,7 +92,7 @@
 	.hero-mark {
 		margin: var(--sp-2) 0 var(--sp-4);
 	}
-	/* STAR-166 F1, phones: a shallow band behind the wordmark and headline at 0.2,
+	/* F1, phones: a shallow band behind the wordmark and headline at 0.2,
 	   so the muted copy keeps its contrast. The SVG is xMinYMid slice, so it fills
 	   the band's width and crops top and bottom. Same rules as fleet-base.css. */
 	.hero-art {

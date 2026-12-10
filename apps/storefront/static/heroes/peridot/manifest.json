@@ -1,0 +1,58 @@
+{
+	"site": "peridot",
+	"host": "starhold.dev/peridot",
+	"entries": [
+		{
+			"id": "chatgpt",
+			"seat": "chatgpt",
+			"model": "OpenAI",
+			"kind": "raster",
+			"file": "chatgpt.png",
+			"generated": "2026-12-04",
+			"width": 1672,
+			"height": 941,
+			"widths": [
+				800,
+				1600
+			]
+		},
+		{
+			"id": "grok",
+			"seat": "grok",
+			"model": "xAI",
+			"kind": "raster",
+			"file": "grok.jpg",
+			"generated": "2026-12-04",
+			"width": 1280,
+			"height": 720,
+			"widths": [
+				800,
+				1280
+			]
+		},
+		{
+			"id": "gemini",
+			"seat": "gemini",
+			"model": "Google",
+			"kind": "raster",
+			"file": "gemini.jpg",
+			"generated": "2026-12-04",
+			"width": 1376,
+			"height": 768,
+			"widths": [
+				800,
+				1376
+			]
+		},
+		{
+			"id": "opus",
+			"seat": "opus",
+			"model": "Anthropic",
+			"kind": "svg",
+			"file": "opus.svg",
+			"generated": "2026-12-04",
+			"width": 1600,
+			"height": 900
+		}
+	]
+}

@@ -2,7 +2,7 @@
 	import { SUITE_LINE } from '#lib/availability.js';
 	import { serviceFor, packageMonthlyUsd, TIER_LABEL, type Package } from '#lib/content/catalog.js';
 
-	// STAR-299 (operator ruling 2026-11-19): a package is a recommended set of EXISTING plans.
+	// Operator ruling 2026-11-19: a package is a recommended set of EXISTING plans.
 	// It has no price of its own: the total shown is the plans added up from the shared price
 	// steps, and the Suite line is the one in lib/availability.ts. Nothing is typed here.
 	let { packages }: { packages: Package[] } = $props();

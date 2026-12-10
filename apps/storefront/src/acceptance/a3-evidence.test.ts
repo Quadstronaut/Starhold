@@ -45,7 +45,7 @@ const ALLOWED_HOSTS = [
 	'starhold.fyi',
 	'status.starhold.fyi',
 	'starhold.app',
-	// STAR-310: the free domain check the home page hands off to
+	// The free domain check the home page hands off to
 	'domainscanner.starhold.app',
 	'shushgame.com',
 	'github.com',
@@ -184,7 +184,7 @@ describe('A3 · anti-fabrication', () => {
 			dysonsphere: copy.dysonsphere,
 			shush: copy.shush
 		}).join('\n');
-		// Launch prices ($5, $19...) are stated on purpose; launch.test.ts pins each one (STAR-142).
+		// Launch prices ($5, $19...) are stated on purpose; launch.test.ts pins each one.
 		const numbers = (strings.replace(/\$\d+/g, '').match(/\d+/g) ?? []).filter((n) => !derived.has(n));
 		expect(numbers).toEqual([]);
 	});

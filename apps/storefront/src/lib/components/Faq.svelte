@@ -26,7 +26,7 @@
 </div>
 
 <style>
-	/* STAR-166 R6: each row is a hull panel (radius-sm, chamfered top-right
+	/* R6: each row is a hull panel (radius-sm, chamfered top-right
 	   corner, flat surface, border to accent when open or hovered). */
 	.faq {
 		max-width: var(--measure);

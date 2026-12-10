@@ -1,5 +1,5 @@
 <script lang="ts">
-	// DysonSphere "notify me" form: email only, posts to /api/dysonsphere (STAR-145, Q48/Q66).
+	// DysonSphere "notify me" form: email only, posts to /api/dysonsphere (Q48/Q66).
 	import { formNotices } from '#lib/content/copy.js';
 	import FormNotice from './FormNotice.svelte';
 

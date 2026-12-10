@@ -16,7 +16,7 @@
 		type ErrEntry
 	} from '#lib/errors.js';
 
-	// STAR-168: the shared Starhold error page (brand/errors). SvelteKit keeps the HTTP status;
+	// The shared Starhold error page (brand/errors). SvelteKit keeps the HTTP status;
 	// this only renders the body. The server render and no-JS visitors get the pool's first
 	// entry; in the browser a random one replaces it on mount (?img=<id> forces one), like
 	// brand/errors/err-pool.js. No inline script, so the storefront CSP is untouched.
@@ -73,7 +73,7 @@
 	</div>
 	<h1 class="err-title"><span class="err-code">{copy.code}</span> · {copy.title}</h1>
 	<p class="err-text">{copy.explanation}</p>
-	<!-- STAR-299: where to go next. Plain links, so they work without JavaScript. -->
+	<!-- Where to go next. Plain links, so they work without JavaScript. -->
 	<nav class="err-next" aria-label={errNext.label}>
 		{#each errNext.links as l (l.href)}
 			<a href={l.href} rel={l.external ? 'noopener' : undefined}>{l.label}</a>

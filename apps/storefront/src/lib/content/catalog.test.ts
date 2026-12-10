@@ -1,4 +1,4 @@
-// STAR-299: the audience list and the two views built from it.
+// The audience list and the two views built from it.
 import { describe, it, expect } from 'vitest';
 import { serviceItems } from './copy';
 import { AVAILABILITY, SUITE_LINE } from '../availability';

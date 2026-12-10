@@ -121,7 +121,7 @@ body.fleet-page {
 	margin-bottom: var(--sp-2);
 }
 
-/* One accent word per section heading; never inside the h1. STAR-166 R10: the
+/* One accent word per section heading; never inside the h1. R10: the
    span stays (R29 needs it), but it is set in the heading's own face and weight,
    upright, in the accent colour. The serif italic was the loudest generated-page
    tell in v1. */
@@ -197,8 +197,8 @@ body.fleet-page {
 	padding-top: var(--sp-5);
 	padding-bottom: var(--sp-5);
 }
-/* Orbit rule (STAR-166 R8): the section divider is a hairline with a tick every
-   --tick (16 px on phones) and three amber pips at the content gutter (STAR-166 F6, telemetry), drawn as
+/* Orbit rule (R8): the section divider is a hairline with a tick every
+   --tick (16 px on phones) and three amber pips at the content gutter (F6, telemetry), drawn as
    background layers on a pseudo-element so the section box itself is untouched. */
 .section-divided {
 	position: relative;
@@ -286,7 +286,7 @@ body.fleet-page {
 	margin: 0 0 var(--sp-2);
 	display: block;
 }
-/* Eyebrows (STAR-166 R8): Plex Mono, with a short accent rule before the word on
+/* Eyebrows (R8): Plex Mono, with a short accent rule before the word on
    the section eyebrows (p.eyebrow). Form-field labels (span.eyebrow) stay plain. */
 .eyebrow {
 	font-family: var(--font-mono);
@@ -296,7 +296,7 @@ p.eyebrow {
 	display: flex;
 	align-items: flex-start;
 	gap: var(--sp-2);
-	/* STAR-166 F6: the eyebrow sits tight on its title, so the two read as one unit. */
+	/* F6: the eyebrow sits tight on its title, so the two read as one unit. */
 	margin-bottom: var(--sp-1);
 }
 p.eyebrow::before {
@@ -308,7 +308,7 @@ p.eyebrow::before {
 	background: var(--accent);
 }
 
-/* Chips (STAR-166 R11): a 1 px hairline frame, a tiny leading indicator square,
+/* Chips (R11): a 1 px hairline frame, a tiny leading indicator square,
    Plex Mono. No pill, no fill, no gradient. The text is verbatim either way. */
 .tag,
 .badge {
@@ -331,7 +331,7 @@ p.eyebrow::before {
 	height: 5px;
 	background: currentColor;
 }
-/* Status labels render verbatim: no uppercase, no tracking (STAR-142 m1). */
+/* Status labels render verbatim: no uppercase, no tracking (m1). */
 .tag[data-label] {
 	text-transform: none;
 	letter-spacing: normal;
@@ -374,7 +374,7 @@ p.eyebrow::before {
 	outline: 2px solid var(--focus);
 	outline-offset: 3px;
 }
-/* STAR-166 R9: a flat signal fill, not a gradient. The pill radius stays (R21). */
+/* R9: a flat signal fill, not a gradient. The pill radius stays (R21). */
 .btn-primary {
 	background: var(--accent);
 	color: var(--accent-ink);
@@ -393,7 +393,7 @@ p.eyebrow::before {
 	color: var(--text);
 }
 
-/* STAR-166 F4: one chamfer geometry for every chip and every secondary button.
+/* F4: one chamfer geometry for every chip and every secondary button.
    Square corners and a --chip-cut taken off the top-right corner, the same cut
    the panels use at a smaller size. clip-path removes the border along the cut,
    so ::after draws the cut's hairline back in, sitting on the border box. */
@@ -446,7 +446,7 @@ p.eyebrow::before {
 	margin: var(--sp-5) 0 0;
 }
 
-/* ═══ panels: hull plating (STAR-166 R6) ═══════════════════════════════════
+/* ═══ panels: hull plating (R6) ═══════════════════════════════════
    Every panel (cards, tiles, proof items, the closing band, the terminal card)
    is hard-edged: radius --radius-sm, a --chamfer cut off the top-right corner
    (clip-path), a flat --surface and a 1 px border. The cut edge gets its own
@@ -579,7 +579,7 @@ a.fleet-card:hover {
 }
 
 /* ═══ icon chip ═══════════════════════════════════════════════════════════ */
-/* STAR-166 F5: the capability icon is a plain glyph, no boxed tile behind it:
+/* F5: the capability icon is a plain glyph, no boxed tile behind it:
    the panel around it is already the frame. Same --chip slot height. */
 .chip-lg {
 	display: grid;
@@ -680,9 +680,9 @@ a.fleet-card:hover {
 }
 
 /* ═══ live state chip: text always, dot as a second cue, never colour alone ═ */
-/* STAR-166 R11: same hairline frame and indicator square as .tag; the semantic
+/* R11: same hairline frame and indicator square as .tag; the semantic
    colours and the words are unchanged. */
-/* STAR-166 F4: the live chip carries no frame (only the status labels do), just
+/* F4: the live chip carries no frame (only the status labels do), just
    its indicator square and the state word, so a label and a live chip never read
    as one run-together pill. */
 .state-chip {
@@ -797,7 +797,7 @@ a.fleet-card:hover {
 }
 
 /* ═══ closing band ════════════════════════════════════════════════════════ */
-/* STAR-166 R9: a flat surface panel; the accent appears only as the 2 px rule
+/* R9: a flat surface panel; the accent appears only as the 2 px rule
    along its left edge. No glow, no gradient, no shadow. */
 .band {
 	padding: var(--sp-7) var(--sp-5);
@@ -827,7 +827,7 @@ a.fleet-card:hover {
 .wordmark .solid {
 	color: var(--text);
 }
-/* STAR-166 R12: the hollow half sits tighter, so "Starhold" reads as one word
+/* R12: the hollow half sits tighter, so "Starhold" reads as one word
    at 390 px rather than "Star hold". */
 .wordmark .outline {
 	letter-spacing: -0.02em;
@@ -840,10 +840,10 @@ a.fleet-card:hover {
 @supports (-webkit-text-stroke: 1px currentColor) {
 	.wordmark .outline {
 		color: transparent;
-		/* STAR-166 R12: about 15 % lighter than --stroke-w, no glow. */
+		/* R12: about 15 % lighter than --stroke-w, no glow. */
 		-webkit-text-stroke: calc(var(--stroke-w) * 0.85) var(--accent);
 	}
-	/* STAR-166 F7: one extra pixel on the big hero word from 1200 px up. */
+	/* F7: one extra pixel on the big hero word from 1200 px up. */
 	@media (min-width: 1200px) {
 		.wordmark.hero .outline {
 			-webkit-text-stroke-width: calc(var(--stroke-w) * 0.85 + 1px);
@@ -867,7 +867,7 @@ a.fleet-card:hover {
 	color: var(--text);
 	text-decoration: none;
 }
-/* The mark: <img> of the operator's PNG (brand/mark/, served at /mark/), STAR-166. The square has
+/* The mark: <img> of the mark PNG (served at /mark/). The square has
    transparent padding beside the narrow gauntlet; the negative inline margins take it back so the
    gap to the wordmark stays the lockup gap. */
 .brand .mark {
@@ -881,7 +881,7 @@ a.fleet-card:hover {
 /* ═══ hero (storefront .hero, renamed so Starlight's .hero is untouched) ══
    Markup: section.fleet-hero > div.fleet-hero-art[aria-hidden] + div.fleet-hero-inner
    > p.eyebrow, div.fleet-hero-mark > span.wordmark.hero, div.fleet-hero-copy
-   > h1, p.lede, div.btn-row, p.byline. STAR-166 R4: no glow bloom and no
+   > h1, p.lede, div.btn-row, p.byline. R4: no glow bloom and no
    radial wash; the hero is flat --bg and the art carries the site colour.
    Optional first child: svg.starchart (R5), shown only under .has-starchart. */
 .fleet-hero {
@@ -900,7 +900,7 @@ a.fleet-card:hover {
 	margin: var(--sp-2) 0 var(--sp-4);
 }
 .fleet-hero-art {
-	/* STAR-166 F1, phones: a shallow band behind the wordmark and headline at 0.2,
+	/* F1, phones: a shallow band behind the wordmark and headline at 0.2,
 	   so the muted copy keeps its contrast. The SVG is xMinYMid slice, so it fills
 	   the band's width and crops top and bottom. */
 	position: absolute;
@@ -916,7 +916,7 @@ a.fleet-card:hover {
 	height: 100%;
 	overflow: hidden;
 }
-/* STAR-166 hero pools: a raster pick (brand/heroes, via /heroes/hero-pool.js or
+/* Hero pools: a raster pick (brand/heroes, via /heroes/hero-pool.js or
    the <noscript> fallback) fills the same box the drawing does, cropped like
    the drawing's slice fit. The generated images sit on their own near-black,
    a few steps off --bg (Gemini and Grok lighter, Grok's hangar pure black), so
@@ -939,7 +939,7 @@ a.fleet-card:hover {
 	.fleet-hero-copy {
 		max-width: 54%;
 	}
-	/* STAR-166 F1, desktop: the art is a place, not an icon. It starts one gutter
+	/* F1, desktop: the art is a place, not an icon. It starts one gutter
 	   right of the copy column (54% of the content box) or of the hero wordmark
 	   ("Starhold" in Michroma is ~5.46em wide), whichever ends later; spans the full hero height
 	   and runs a --sp-9 past the right viewport edge, where the hero's overflow
@@ -953,7 +953,7 @@ a.fleet-card:hover {
 		right: calc(-1 * var(--sp-9));
 		opacity: 1;
 	}
-	/* Corner brackets (STAR-166 R4): the art reads as a view through one
+	/* Corner brackets (R4): the art reads as a view through one
 	   instrument viewport on every site. Eight 1 px strokes, one pseudo-element;
 	   hidden below 900 px, where the art is only a faint backdrop. */
 	/* The brackets frame the visible part of the viewport (inset from the hero
@@ -976,7 +976,7 @@ a.fleet-card:hover {
 	}
 }
 
-/* ═══ star chart (STAR-166 R5) ════════════════════════════════════════════
+/* ═══ star chart (R5) ════════════════════════════════════════════
    <svg class="starchart" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice"
    aria-hidden="true" focusable="false"> as the hero's first child, holding
    g.chart-links (hairline paths) and g.chart-stars (circles). Sparse, static,
@@ -1048,7 +1048,7 @@ a.fleet-card:hover {
 .fleet-art .lights {
 	color: var(--accent);
 }
-/* STAR-166 F3: the faint site-specific technical grid drawn behind each motif
+/* F3: the faint site-specific technical grid drawn behind each motif
    (orbital arcs, bay-floor grid, dimension grid). Hairline, never animated. */
 .fleet-art .tech-grid {
 	color: var(--border);
@@ -1059,7 +1059,7 @@ a.fleet-card:hover {
 .fleet-art .far {
 	opacity: 0.8;
 }
-/* Two layers, three weights (STAR-166 R4): .far is the distant structure
+/* Two layers, three weights (R4): .far is the distant structure
    (dim, thin), .near the foreground at full weight, .fine the hatching and
    annotation lines. Weights in CSS so every motif shares one scale. */
 .fleet-art .far {

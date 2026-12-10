@@ -1,7 +1,7 @@
 // In-memory sliding-window limiter. Single container, modest traffic —
 // a Map is plenty; revisit if the sidecar ever scales horizontally.
 //
-// Privacy (STAR-305): "Spam-control IP addresses are held in memory for 10
+// Privacy: "Spam-control IP addresses are held in memory for 10
 // minutes and are lost on restart." So no address may outlive its window:
 // every check sweeps the whole map, and a timer set for the next expiry
 // sweeps it again when no one posts. The map only ever holds addresses

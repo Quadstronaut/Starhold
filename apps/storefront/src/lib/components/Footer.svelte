@@ -2,7 +2,7 @@
 	import { footerSite, legal, backTheWork, closingLine } from '#lib/nav.js';
 	import { site } from '#lib/content/copy.js';
 	import Brand from '#lib/components/Brand.svelte';
-	// STAR-301: false on /peridot/*, where Patreon appears only as a thank you, never an ask.
+	// False on /peridot/*, where Patreon appears only as a thank you, never an ask.
 	let { showBackTheWork = true }: { showBackTheWork?: boolean } = $props();
 </script>
 

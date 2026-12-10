@@ -8,7 +8,7 @@ describe('removed-path redirects', () => {
 	it('tolerates a trailing slash', () => {
 		expect(redirectFor('/rates/')).toBe('/');
 	});
-	it('covers the pages retired by STAR-145', () => {
+	it('covers the pages retired', () => {
 		for (const p of ['/cart', '/products/custom-bots', '/services/hosting', '/services/managed-ops',
 			'/services/automation', '/services/fullstack', '/capabilities', '/work', '/rates', '/operator', '/legal/services'])
 			expect(REMOVED_PATHS).toContain(p);

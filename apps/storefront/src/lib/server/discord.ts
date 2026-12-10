@@ -1,4 +1,4 @@
-// Discord webhook relay. Notice-only since STAR-145 (ledger Q23/Q47/Q65):
+// Discord webhook relay. Notice-only (ledger Q23/Q47/Q65):
 // Discord learns that a message exists, never who sent it or what it says.
 
 export async function postDiscord(webhookUrl: string, content: string): Promise<void> {

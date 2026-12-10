@@ -1,5 +1,5 @@
 /* ═════════════════════════════════════════════════════════════════════════
-   starhold.fyi: the Starlight layering and token map (STAR-27 spec §2.2).
+   starhold.fyi: the Starlight layering and token map (spec §2.2).
 
    Cascade layers, lowest to highest. Starlight's own styles all live under
    `starlight.*`, so anything in an sh.* layer wins without !important (which

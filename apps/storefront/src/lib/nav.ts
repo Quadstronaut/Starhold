@@ -1,6 +1,6 @@
 // Navigation SSOT. The header, the mobile drawer, and the footer all render
 // from these arrays — there is exactly one place to add or rename a link.
-// STAR-299 shape: one link per audience (read from the one audience list, so a
+// Shape: one link per audience (read from the one audience list, so a
 // new audience gets its link for free), then Pricing, Products and Docs.
 
 import { pick, ACCOUNT_URL } from './launch';
@@ -33,7 +33,7 @@ export const cta: NavItem = pick<NavItem>(
 /** "Create account" beside "Sign in", everywhere a header shows (operator, 2026-11-19: people who
  *  do not see a create button never make an account). Starhold Account has no separate sign-up
  *  step: the first Google sign-in creates the account, so both lead to the same place.
- *  Null before launch: no account link until sign-in works (STAR-145 ruling 7). */
+ *  Null before launch: no account link until sign-in works (ruling 7). */
 export const accountLinks: { create: NavItem; signIn: NavItem } | null = pick(null, {
 	create: { label: 'Create account', href: ACCOUNT_URL, external: true },
 	signIn: { label: 'Sign in', href: ACCOUNT_URL, external: true }
@@ -44,10 +44,10 @@ export const footerSite: NavItem[] = [
 	...primary,
 	{ label: 'Open source', href: '/#open-source' },
 	{ label: 'Fleet status', href: 'https://status.starhold.fyi', external: true },
-	// HELIO-6: reads the fleet's signed status posts from public relays when the status page is down. github.io,
+	// Reads the fleet's signed status posts from public relays when the status page is down. github.io,
 	// not a Starhold host, so the link still works when Starhold's own DNS does not.
 	{ label: 'Outage reader', href: 'https://starholdsoftware.github.io/status-reader/', external: true },
-	// STAR-310: what shipped, with an RSS feed.
+	// What shipped, with an RSS feed.
 	{ label: 'Changelog', href: '/changelog' },
 	{ label: 'Contact', href: '/contact' }
 ];

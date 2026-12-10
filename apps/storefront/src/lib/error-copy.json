@@ -1,5 +1,5 @@
 {
-  "$comment": "Error page copy. STAR-168 rules still hold (operator rulings 2026-10-24): never imply a page exists, no promises or timelines, 429 = a limit for now, 401 = sign-in not open (invitation only) until launch, contact = hello@starhold.dev (build.mjs links it). STAR-299 (operator, 2026-11-20): plain headlines and short sentences that say what happened and what to do next; the space titles live on in the art only. Every page also carries the four 'next' links below. build.mjs renders it into every page.",
+  "$comment": "Error page copy. The rules still hold (operator rulings 2026-10-24): never imply a page exists, no promises or timelines, 429 = a limit for now, 401 = sign-in not open (invitation only) until launch, contact = hello@starhold.dev (build.mjs links it). Operator, 2026-11-20: plain headlines and short sentences that say what happened and what to do next; the space titles live on in the art only. Every page also carries the four 'next' links below. build.mjs renders it into every page.",
   "links": {
     "back": "← Go back",
     "home": "Home →"
@@ -20,7 +20,7 @@
     "brand": "Starhold"
   },
   "launched": {
-    "$comment": "STAR-142 launch switch: when LAUNCHED is true (apps/storefront/src/lib/launch.ts) these entries replace the same code under codes. Nothing here renders while the switch is off.",
+    "$comment": "Launch switch: when LAUNCHED is true (apps/storefront/src/lib/launch.ts) these entries replace the same code under codes. Nothing here renders while the switch is off.",
     "401": {
       "title": "Please sign in to see this page",
       "explanation": "This page is for signed-in accounts. Please sign in with your Starhold Account at https://starship.starhold.app, then try again. Or start from the home page."

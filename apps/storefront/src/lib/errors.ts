@@ -1,4 +1,4 @@
-// STAR-168: the storefront renders the shared Starhold error set (brand/errors) itself.
+// The storefront renders the shared Starhold error set (brand/errors) itself.
 // Copy, manifests and images are byte copies written by `node brand/check-drift.mjs --write`:
 //   src/lib/error-copy.json              <- brand/errors/copy.json
 //   static/errors/<code>/manifest.json   <- brand/errors/pools/<code>/manifest.json
@@ -30,7 +30,7 @@ export type ErrCopy = { code: string; title: string; explanation: string };
 
 export const errLinks = copyJson.links;
 export const errContact = copyJson.contact;
-/** STAR-299: the four "where to go next" links, same labels as the fleet pages, site-relative here. */
+/** The four "where to go next" links, same labels as the fleet pages, site-relative here. */
 export const errNext: { label: string; links: { href: string; label: string; external?: boolean }[] } = {
 	label: copyJson.next.label,
 	links: [
@@ -44,7 +44,7 @@ export const errNext: { label: string; links: { href: string; label: string; ext
 /** Title and explanation for a status; any code without its own entry gets `default`. */
 export function copyFor(status: number): ErrCopy {
 	const codes = copyJson.codes as Record<string, { title: string; explanation: string }>;
-	// STAR-142: once LAUNCHED, copy.json's "launched" entries replace the same code (the 401 sign-in line).
+	// Once LAUNCHED, copy.json's "launched" entries replace the same code (the 401 sign-in line).
 	const launched = (copyJson as unknown as { launched?: Record<string, { title: string; explanation: string }> }).launched;
 	const c = (LAUNCHED ? launched?.[String(status)] : undefined) ?? codes[String(status)] ?? codes.default;
 	return { code: String(status), title: c.title, explanation: c.explanation };

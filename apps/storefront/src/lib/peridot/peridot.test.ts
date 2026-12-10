@@ -1,4 +1,4 @@
-// PERI-10: drift guard for the Peridot policy pages (Google Play privacy + deletion URLs).
+// Drift guard for the Peridot policy pages (Google Play privacy + deletion URLs).
 // privacy.md, delete.md and terms.md are word-for-word copies of Quadstronaut/Period docs/play/site/*.md.
 // The test parses each Markdown file on its own, renders the real route component, and fails if any
 // heading, paragraph or list item is missing, altered, extra, or out of order in the served HTML.
@@ -53,7 +53,7 @@ const PAGES = [
 	{ slug: 'terms', Page: TermsPage, title: 'Peridot terms of use', other: 'privacy', otherTitle: 'Peridot privacy policy' }
 ];
 
-describe.each(PAGES)('PERI-10 /peridot/$slug', ({ slug, Page, title, other, otherTitle }) => {
+describe.each(PAGES)('/peridot/$slug', ({ slug, Page, title, other, otherTitle }) => {
 	const md = readFileSync(mdPath(slug), 'utf8');
 	const { body, head } = render(Page);
 
@@ -80,7 +80,7 @@ describe.each(PAGES)('PERI-10 /peridot/$slug', ({ slug, Page, title, other, othe
 	});
 });
 
-describe('PERI-10 markdown subset', () => {
+describe('Markdown subset', () => {
 	it('keeps bold as <strong> and escapes angle brackets', () => {
 		expect(markdownToHtml('**Circles (optional).** Settings > Data')).toBe('<p><strong>Circles (optional).</strong> Settings &gt; Data</p>');
 	});

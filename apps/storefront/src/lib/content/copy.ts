@@ -2,7 +2,7 @@
 // Marketing copy, single source of truth.
 //
 // Rules this file is held to (and src/acceptance/a2-voice.test.ts enforces):
-//   • Voice is first person singular, "I" (STAR-302): Starhold is one person.
+//   • Voice is first person singular, "I": Starhold is one person.
 //     "We" survives only where the company speaks about data (privacy lines).
 //   • Metaphor budget. The register stays space/ops, but thin: <=8 metaphor
 //     words on the whole home page, <=2 in the hero.
@@ -17,7 +17,7 @@ import { ev } from './evidence';
 import stats from './stats.json';
 import { labelFor } from '../labels';
 import { availabilityFor, CHECKOUT_NOTICE, OPEN_MEANS } from '../availability';
-// STAR-142: pick(before launch, after launch) follows the one switch in ../launch.ts.
+// Pick(before launch, after launch) follows the one switch in ../launch.ts.
 import { pick, ACCOUNT_URL } from '../launch';
 import { STARBOT_AVAILABLE, STARBOT_ACTION, STARBOT_ADD_URL } from '../starbot';
 
@@ -66,7 +66,7 @@ export type Feature = {
 	card: { title: string; caption: string; lines: TermLine[] };
 };
 
-// STAR-145 home (design brief section 3, arbiter rulings 1-9). Voice is "we"
+// Home (design brief section 3, arbiter rulings 1-9). Voice is "we"
 // everywhere. Delivered pledges only; everything else is marked "coming soon".
 export const home = {
 	title: 'Starhold: useful software that leaves your privacy alone',
@@ -90,7 +90,7 @@ export const home = {
 		)
 	},
 
-	/** STAR-310: "type a domain, get a grade". A plain GET form to Zenithmark's landing page, which reads
+	/** "type a domain, get a grade". A plain GET form to Zenithmark's landing page, which reads
 	 *  ?domain= and fills its own scan form in. Zenithmark validates the name and runs the bot check there;
 	 *  this page loads nothing from it. Each sentence of `note` was checked against Zenithmark's code and its
 	 *  privacy page (2026-11-21): the free scan needs no account, the report gives a letter grade, and the
@@ -136,7 +136,7 @@ export const home = {
 		evidence: ev('automated-tests')
 	},
 
-	/** Section 3 (STAR-299). One product list, two views: by who it is for, and everything in one table.
+	/** Section 3. One product list, two views: by who it is for, and everything in one table.
 	 *  The lists themselves live in ./catalog.ts. */
 	work: {
 		eyebrow: 'Products',
@@ -147,7 +147,7 @@ export const home = {
 		pricing: { label: 'See every price', href: '/pricing' }
 	},
 
-	/** Open source is its own section: outside both product views and outside every audience (STAR-299). */
+	/** Open source is its own section: outside both product views and outside every audience. */
 	openSource: {
 		eyebrow: 'Open source',
 		h2: { pre: 'Open source.', em: 'Free.' },
@@ -237,12 +237,12 @@ export const principles: Principle[] = [
 ];
 
 /** Not built yet. Listed so nobody has to guess what is missing. */
-// 'One public price table.' left this list with STAR-299: /pricing is that table.
+// 'One public price table.' left this list: /pricing is that table.
 const NOT_BUILT = [
 	'Notification controls you can switch off.',
 	'Offline, on-your-machine tiers.'
 ];
-// Export and delete moves out of this list at launch: Starhold Account has them (STAR-136).
+// Export and delete moves out of this list at launch: Starhold Account has them.
 export const comingSoon: string[] = pick(['Export and delete your own data from your account.', ...NOT_BUILT], NOT_BUILT);
 
 // ── The services ─────────────────────────────────────────────────────────────
@@ -522,7 +522,7 @@ export const contact = {
 	emailLabel: 'Email'
 };
 
-// ── Form notices (STAR-145, ledger Q23/Q47/Q48/Q65/Q66) ──────────────────────
+// ── Form notices (ledger Q23/Q47/Q48/Q65/Q66) ──────────────────────
 // Shown directly under each form, where the data is collected.
 export const formNotices = {
 	contact: {
@@ -552,7 +552,7 @@ export const dysonsphere = {
 	description: 'DysonSphere: personal hosting, built to be hard to break. In development; register interest on its page.',
 	eyebrow: labelFor('dysonsphere'),
 	h1: 'DysonSphere',
-	// QNIX-45: the rename tagline, verbatim from the plan.
+	// The rename tagline, verbatim from the plan.
 	tagline:
 		'Your Starship can take you to Starhold services or the DysonSphere for self-provisioned managed private services/containers/clusters.',
 	lede: 'Personal hosting, built to be hard to break.'

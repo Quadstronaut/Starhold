@@ -2,7 +2,7 @@
 	import { services } from '#lib/content/copy.js';
 	import { serviceFor, type AudienceItem } from '#lib/content/catalog.js';
 
-	// STAR-299: one product as an audience meets it. The outcome in plain words leads; the
+	// One product as an audience meets it. The outcome in plain words leads; the
 	// product name, its status label, its one availability line (which is also its price
 	// line) and its one action all come from the product list in copy.ts, unchanged.
 	let { item }: { item: AudienceItem } = $props();

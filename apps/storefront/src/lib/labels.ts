@@ -1,4 +1,4 @@
-// Shared product status labels (STAR-145, ledger Q15/Q33/Q59/Q61).
+// Shared product status labels (ledger Q15/Q33/Q59/Q61).
 // One fixed vocabulary of five labels (four once LAUNCHED, see launch.ts), used everywhere a product shows a status.
 // Mirror of docs/shared/labels.json (vendored by the docs and Hangar builders);
 // src/lib/labels.test.ts fails if the two drift apart.
@@ -7,7 +7,7 @@ import { STARBOT_AVAILABLE } from './starbot';
 
 export const LABEL_OPEN_FREE = 'Open · free';
 export const LABEL_OPEN_PAID = 'Open · early access, paid plans';
-export const LABEL_OPEN = 'Open'; // launch wording (STAR-142): replaces the invitation and early-access labels
+export const LABEL_OPEN = 'Open'; // launch wording: replaces the invitation and early-access labels
 export const LABEL_OPEN_PAID_LAUNCHED = 'Open · paid plans'; // launch wording for products that sell paid plans (operator, 2026-11-13)
 export const LABEL_INVITE_ONLY = 'Invitation only';
 export const LABEL_IN_DEVELOPMENT = 'In development';

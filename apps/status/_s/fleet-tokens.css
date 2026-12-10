@@ -79,7 +79,7 @@
 	   viewport (306px of text + 2 x 24px gutters) and clipped below that. The
 	   min() caps the size at what fits: (100vw - 48px) / 5.6. At >= 354px the
 	   clamp() is the smaller term, so phones from 360px up and every desktop
-	   render exactly as before (STAR-28). */
+	   render exactly as before. */
 	--fs-display: min(clamp(56px, 10vw, 112px), calc((100vw - 48px) / 5.6));
 	/* outline weight for the hollow "hold" in the wordmark */
 	--stroke-w: 1.5px;
@@ -100,8 +100,8 @@
 	--page: 1080px;
 	--header-h: 60px;
 
-	/* ── panel geometry (STAR-166 R6/R8): hull-plate chamfer, orbit-rule ticks ── */
-	/* Top-right corner cut on every panel (STAR-166 F7): 14 px from 900 px up, 10 px
+	/* ── panel geometry (R6/R8): hull-plate chamfer, orbit-rule ticks ── */
+	/* Top-right corner cut on every panel (F7): 14 px from 900 px up, 10 px
 	   below. A step function, not a media query, because :root is copied verbatim
 	   into fleet-tokens.css and only its first block travels: the calc() is huge and
 	   negative under 900 px and huge and positive from 900 px, so clamp() picks an end. */

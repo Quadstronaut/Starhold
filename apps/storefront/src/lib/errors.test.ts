@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { copyFor, errFallbackSrc, errSrcset, errSvg, pickErr, poolFor } from './errors';
 
-describe('shared error set (STAR-168)', () => {
+describe('shared error set', () => {
 	it('has the shared copy for 404 and 500, and the default for unknown codes', () => {
 		expect(copyFor(404)).toMatchObject({ code: '404', title: 'I cannot find that page' });
 		expect(copyFor(500).title.length).toBeGreaterThan(3);

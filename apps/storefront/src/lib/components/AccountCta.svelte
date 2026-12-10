@@ -2,7 +2,7 @@
 	import Heading from '#lib/components/Heading.svelte';
 	import { ACCOUNT_CTA } from '#lib/content/catalog.js';
 	import { accountLinks, cta } from '#lib/nav.js';
-	// STAR-299: "Create a free account", with the one line for returning people under it.
+	// "Create a free account", with the one line for returning people under it.
 	// Before launch there is no sign-in, so the band offers the one pre-launch action instead.
 </script>
 

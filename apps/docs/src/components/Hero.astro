@@ -1,6 +1,6 @@
 ---
 /**
- * Hero override (STAR-27 spec §2.3). On the splash template it renders the
+ * Hero override (spec §2.3). On the splash template it renders the
  * storefront hero order: eyebrow → wordmark → promise h1 → lede → pills →
  * byline, with the Blueprint motif on the right. Every other page that sets a
  * `hero` gets Starlight's default Hero untouched.
@@ -11,7 +11,7 @@
  */
 import Default from '@astrojs/starlight/components/Hero.astro';
 import BlueprintArt from './BlueprintArt.astro';
-// STAR-166 hero pool (operator decision 2026-10-24): brand/heroes/fyi/manifest.json, copied here by
+// Hero pool (operator decision 2026-10-24): brand/heroes/fyi/manifest.json, copied here by
 // check-drift --write. /heroes/hero-pool.js (same origin, runs straight after the box) picks one entry
 // at random per load; ?hero=<id> forces one; without JS the <noscript> shows the first entry.
 import heroManifest from '../hero-pool.json';
@@ -37,7 +37,7 @@ const pill = { primary: 'btn-primary', secondary: 'btn-secondary', minimal: 'btn
 {
 	isSplash ? (
 		<section class="fleet-hero fleet-scope fyi-hero">
-			{/* STAR-166 R5 star chart, off by default since round 2 (F3: the grid paper is this
+			{/* R5 star chart, off by default since round 2 (F3: the grid paper is this
 			    hero's technical layer). Starlight owns <body>, so to show it add has-starchart to
 			    this section; the CSS matches it as an ancestor either way. */}
 			<svg class="starchart" viewBox="0 0 1440 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">

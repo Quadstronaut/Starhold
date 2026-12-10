@@ -1,5 +1,5 @@
 <script lang="ts">
-	// One small block of plain lines shown directly under a form (STAR-145, Q48).
+	// One small block of plain lines shown directly under a form (Q48).
 	let { lines }: { lines: string[] } = $props();
 </script>
 

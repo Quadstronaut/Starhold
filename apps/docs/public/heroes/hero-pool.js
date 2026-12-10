@@ -1,6 +1,6 @@
 /* ─────────────────────────────────────────────────────────────────────────────
-   Hero pool picker (STAR-166, operator hero decision 2026-10-24). Source:
-   brand/heroes/hero-pool.js; every site gets a byte copy from check-drift --write.
+   Hero pool picker, served at /heroes/hero-pool.js. Generated copy: every
+   site serves the same bytes, so do not edit it in place.
 
    A classic script, loaded synchronously straight after its hero art box, so it
    runs while the page is still parsing and before the art region is painted.

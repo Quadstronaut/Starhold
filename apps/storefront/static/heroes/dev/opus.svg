@@ -1,4 +1,4 @@
-<!-- dev · orbital station, round-2 bolder drawing (STAR-166, Opus seat). Two layers: .far (planet limb, distant ring station, orbit lane) and the near station at three weights plus a 3-unit silhouette. currentColor only; finite motion via the shared .drift and .lights classes. -->
+<!-- dev · orbital station, round-2 bolder drawing (Opus seat). Two layers: .far (planet limb, distant ring station, orbit lane) and the near station at three weights plus a 3-unit silhouette. currentColor only; finite motion via the shared .drift and .lights classes. -->
 <svg xmlns="http://www.w3.org/2000/svg" class="fleet-art dev-art" viewBox="0 0 480 480" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
 	<!-- far: planet limb with its atmosphere line, a distant ring station, the long orbit lane -->
 	<g class="far">

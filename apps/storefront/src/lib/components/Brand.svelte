@@ -1,7 +1,7 @@
 <script lang="ts">
 	import Wordmark from '#lib/components/Wordmark.svelte';
 
-	// The brand lockup: the mark (the operator's PNG, brand/mark/, STAR-166) + wordmark, as one home link.
+	// The brand lockup: the mark (the operator's PNG, brand/mark/) + wordmark, as one home link.
 	// Header and Footer both render this, so the logo can only ever change in
 	// one place. aria-label is passed only where the visible text alone would
 	// not name the link well (the footer).

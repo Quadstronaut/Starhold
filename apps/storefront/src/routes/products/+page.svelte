@@ -3,8 +3,10 @@
 	import PageHero from '#lib/components/PageHero.svelte';
 	import { home, serviceItems } from '#lib/content/copy.js';
 	import { PRODUCTS_PAGE } from '#lib/content/catalog.js';
+	import { LAUNCHED, ACCOUNT_URL } from '#lib/launch.js';
+	import { SUITE_LINE } from '#lib/availability.js';
 
-	// STAR-299: the Products page (operator, 2026-11-20; first built as "How it runs", the
+	// The Products page (operator, 2026-11-20; first built as "How it runs", the
 	// Hangar folded into this site). It leads with the products themselves, read from the one
 	// product list in copy.ts: name, one plain line, status label, availability line and the
 	// one action. No new facts and no prices typed here. Starbot follows its own switch, so
@@ -46,6 +48,11 @@
 			</article>
 		{/each}
 	</div>
+	{#if LAUNCHED}
+		<p class="suite-line" data-testid="suite-line" data-price>
+			<a href={`${ACCOUNT_URL}/account/subscriptions`} rel="noopener">{SUITE_LINE}.</a>
+		</p>
+	{/if}
 </section>
 
 <!-- Supporting: what is running, and the address each product answers on. -->
@@ -106,6 +113,10 @@
 </section>
 
 <style>
+	.suite-line {
+		margin: var(--sp-5) 0 0;
+		color: var(--text-muted);
+	}
 	.list {
 		margin-top: var(--sp-5);
 		display: grid;

@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// CHANGELOG (STAR-310). The one source for /changelog and /changelog/rss.xml.
+// CHANGELOG. The one source for /changelog and /changelog/rss.xml.
 //
 // How to add an entry (also in docs/changelog.md):
 //   • Add it at the TOP of CHANGELOG, in the same PR that ships the customer-visible change.
@@ -25,6 +25,18 @@ export type ChangelogEntry = {
 export const SITE_URL = 'https://starhold.dev';
 
 export const CHANGELOG: ChangelogEntry[] = [
+	{
+		date: '2026-12-04',
+		product: 'Starhold',
+		title: 'Link previews with a picture for this site and the docs',
+		body: 'A link to starhold.dev or starhold.fyi shared in Discord, Slack, Mastodon or another app now shows a preview card with a picture and the page title. Peridot, DysonSphere and Shush links show their own card. The picture is served from the same site as the page.'
+	},
+	{
+		date: '2026-12-03',
+		product: 'Starhold',
+		title: 'New artwork on the Peridot, DysonSphere and Shush pages',
+		body: 'The Peridot, DysonSphere and Shush pages now open with their own artwork beside the text. The picture changes from visit to visit, loads from this site only, and the words on each page are unchanged.'
+	},
 	{
 		date: '2026-12-02',
 		product: 'Starbot',

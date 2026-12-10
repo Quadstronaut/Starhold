@@ -1,4 +1,4 @@
-// Static checks over the built site (STAR-27 spec §5.2). No dependencies.
+// Static checks over the built site (spec §5.2). No dependencies.
 //   npm run build && npm run test:fleet
 // The browser half lives in brand/e2e/docs.spec.ts; these catch the same
 // regressions without a browser, straight from dist/ and src/.
@@ -36,7 +36,7 @@ test('no third-party hosts anywhere in dist (B3)', () => {
 	}
 });
 
-// STAR-166 added the two IBM Plex faces; the wordmark face is still the only preload-critical one under 30 KB.
+// added the two IBM Plex faces; the wordmark face is still the only preload-critical one under 30 KB.
 test('the font files are the three fleet faces; michroma is under 30 KB (B2)', () => {
 	const fonts = walk(DIST).filter((f) => /\.(woff2?|ttf|otf|eot)$/.test(f));
 	assert.deepEqual(
@@ -121,7 +121,7 @@ const proseText = (html) =>
 		.replace(/\s+/g, ' ');
 const pages = () => walk(DIST).filter((f) => f.endsWith('index.html') && !f.includes(join(DIST, 'pagefind')));
 
-// STAR-302: Starhold is one person, so a team "we" for who builds or runs it is the banned form.
+// Starhold is one person, so a team "we" for who builds or runs it is the banned form.
 // "We" stays only where the company speaks about data or refunds. Dated log entries before 2026-10-24 are history (Q41).
 test('no team we on any page', () => {
 	for (const f of pages().filter((f) => !/2026-0[67]-/.test(f))) {
@@ -157,7 +157,7 @@ test('every checked page has an accent-word h2 (R29) and no accent word in an h1
 	}
 });
 
-// STAR-142 pass 1 -----------------------------------------------------------
+// pass 1 -----------------------------------------------------------
 // One availability line per service, read from docs/shared/availability.json
 // (the storefront mirrors it; hangar and docs carry it as text, and this test
 // is the drift check on the docs side).
@@ -186,7 +186,7 @@ test('the services table and the splash shelf show every product availability li
 	for (const line of Object.values(AVAIL.products)) assert.ok(table.includes(line), `services table: ${line}`);
 	const shelf = [...page('').matchAll(/<p class="availability">([^<]+)<\/p>/g)].map((m) => m[1]);
 	const expected = Object.values(AVAIL.products);
-	assert.deepEqual(shelf.sort(), expected.sort(), 'one availability line per shelf tile (DysonSphere has a tile, QNIX-45 F3)');
+	assert.deepEqual(shelf.sort(), expected.sort(), 'one availability line per shelf tile (DysonSphere has a tile, F3)');
 });
 
 test('purchase and plan sentences carry the checkout state (B1)', () => {
@@ -204,7 +204,7 @@ test('export, delete and sign-in are described as they are today (B2)', () => {
 	}
 	for (const route of ['services/render', 'services/status', 'services/umbermark']) {
 		const prose = proseText(page(route)).replace(/ ([,.;])/g, '$1');
-		// STAR-142: once LAUNCHED (apps/storefront/src/lib/launch.ts), export and delete live in Starhold Account.
+		// once LAUNCHED (apps/storefront/src/lib/launch.ts), export and delete live in Starhold Account.
 		if (readLaunched()) assert.ok(prose.includes('Starhold Account') && !prose.includes('by hand'), route);
 		else assert.ok(prose.includes('by request to privacy@starhold.dev, done by hand within 30 days'), route);
 	}
@@ -231,11 +231,31 @@ test('no Patreon, no who-runs-it, no "Starhold Software" outside dated history (
 	}
 });
 
-test('Starbot says what it keeps and deletes, for the one shared bot (M11, STARBOT-28)', () => {
+test('Starbot says what it keeps and deletes, for the one shared bot (M11)', () => {
 	const text = proseText(page('services/starbot'));
 	assert.doesNotMatch(text, /keeps nothing/i);
 	assert.match(text, /What Starbot keeps and deletes/);
 	assert.match(text, /Starbot never asks for your bot token/);
 	assert.match(text, /stops working there at once and that server['’]s data, including its backup copy, is deleted within about five minutes/);
 	assert.doesNotMatch(text, /48 hours/);
+});
+// Share card: every built page (redirect stubs aside) carries the full Open Graph / Twitter tag set,
+// with og:image an absolute URL on starhold.fyi that the built site serves as a 1200x630 PNG.
+test('every page carries the share card and its image is served from this site', () => {
+	const need = ['og:type', 'og:site_name', 'og:title', 'og:description', 'og:url', 'og:image', 'og:image:width', 'og:image:height', 'og:image:alt', 'twitter:card', 'twitter:image'];
+	const pages = walk(DIST).filter((f) => f.endsWith('.html') && !/http-equiv="refresh"/.test(read(f)));
+	assert.ok(pages.length > 10, 'fewer built pages than expected');
+	for (const f of pages) {
+		const html = read(f);
+		const meta = (k) => html.match(new RegExp(`<meta (?:property|name)="${k.replace(/[.:]/g, '\\$&')}" content="([^"]*)"`))?.[1];
+		for (const k of need) assert.ok(meta(k), `${f}: no ${k}`);
+		assert.equal(meta('og:image'), 'https://starhold.fyi/og/fyi.png', f);
+		assert.equal(meta('twitter:image'), meta('og:image'), f);
+		assert.equal(meta('og:image:width'), '1200', f);
+		assert.equal(meta('og:image:height'), '630', f);
+		assert.equal(meta('twitter:card'), 'summary_large_image', f);
+	}
+	const png = readFileSync(join(DIST, 'og', 'fyi.png'));
+	assert.equal(png.subarray(1, 4).toString('latin1'), 'PNG');
+	assert.deepEqual([png.readUInt32BE(16), png.readUInt32BE(20)], [1200, 630]);
 });

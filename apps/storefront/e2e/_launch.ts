@@ -1,4 +1,4 @@
-// STAR-271: the browser specs follow the one launch switch (src/lib/launch.ts), the same way
+// The browser specs follow the one launch switch (src/lib/launch.ts), the same way
 // the pages do. Playwright builds and serves the current source, so a spec that reads the
 // switch from that source always describes the build it is looking at.
 //

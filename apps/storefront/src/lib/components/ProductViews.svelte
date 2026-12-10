@@ -4,7 +4,7 @@
 	import { AUDIENCES, audienceHref, productRows } from '#lib/content/catalog.js';
 	import ProductCard from '#lib/components/ProductCard.svelte';
 
-	// STAR-299 (operator ruling 2026-11-19): two views of the same product list on the same
+	// Operator ruling 2026-11-19: two views of the same product list on the same
 	// page, and the visitor chooses.
 	//   #by-audience   one section per entry in AUDIENCES
 	//   #all-products  one table of every product

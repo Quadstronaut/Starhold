@@ -1,7 +1,7 @@
-// STAR-301: everything on /peridot that waits on a person's answer lives here, so filling it in
+// Everything on /peridot that waits on a person's answer lives here, so filling it in
 // later is a one-line edit in this file and nowhere else.
 //
-// Owner ruling 2026-12-01 (PERI-10): the page names no one. The thanks goes to "the patrons" and the
+// Owner ruling 2026-12-01: the page names no one. The thanks goes to "the patrons" and the
 // dedication stays unnamed. Never add, guess or infer a name, of a patron or of the person who inspired the app.
 
 /** The dedication line. Same default as the app (about_content.dart). Change only on the owner's instruction. */
@@ -11,10 +11,10 @@ export const PERIDOT_DEDICATION = 'For the friend who asked me to build this.';
 export const PATREON_URL = 'https://www.patreon.com/cw/Quadstronaut';
 export const PATREON_LINK_TEXT = 'Starhold on Patreon';
 
-/** Google Play address. Null until the app is listed (PERI-10); the page then says "Coming to Google Play." */
+/** Google Play address. Null until the app is listed; the page then says "Coming to Google Play." */
 export const PERIDOT_PLAY_URL: string | null = null;
 
-// PERI-15: download + "official sources" section. OFF until the owner says go (new icon PERI-10,
+// Download + "official sources" section. OFF until the owner says go (new icon,
 // release go-ahead, Play Console key check). While false, /peridot renders exactly as before; a
 // test pins that against a captured copy. Turning it on needs every value below filled in: a
 // test refuses `true` while any is still null.

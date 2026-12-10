@@ -7,7 +7,7 @@
 	import AccountCta from '#lib/components/AccountCta.svelte';
 	import { audienceFor, PRICING } from '#lib/content/catalog.js';
 
-	// STAR-299: the page for one audience, built from its entry in the one audience list.
+	// The page for one audience, built from its entry in the one audience list.
 	let { data } = $props();
 	const a = $derived(audienceFor(data.audience)!);
 </script>

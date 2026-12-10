@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test';
 import { LAUNCHED, pick, ACCOUNT_URL } from './_launch';
 
-// Home structure after the STAR-145 redesign (brief section 3).
+// Home structure after the redesign (brief section 3).
 
 test('home sections follow the brief order and carry the anchors', async ({ page }) => {
 	await page.goto('/');
@@ -9,7 +9,7 @@ test('home sections follow the brief order and carry the anchors', async ({ page
 	expect(ids).toEqual(['services', 'open-source', 'access', 'principles', 'fleet', 'operator', 'faq', 'start']);
 });
 
-// STAR-299: the products section groups by audience (Home, Small business, Teams).
+// The products section groups by audience (Home, Small business, Teams).
 test('products: one section per audience, a label chip on every card, every product present', async ({ page }) => {
 	await page.goto('/');
 	const groups = await page.locator('#by-audience .audience .who').allInnerTexts();
@@ -35,7 +35,7 @@ test('products: one section per audience, a label chip on every card, every prod
 	await expect(page.locator('#by-audience article[data-product="shushgame"]')).toHaveCount(1);
 });
 
-// STAR-299 (operator ruling 2026-11-19): two views of one product list, and the visitor chooses.
+// Operator ruling 2026-11-19: two views of one product list, and the visitor chooses.
 test('product views: the switch shows one view, remembers it, and puts it in the link', async ({ page }) => {
 	await page.goto('/');
 	const sw = page.getByTestId('view-switch');
@@ -165,7 +165,7 @@ test('header and footer follow the brief; Sign in shows only once sign-in works'
 	await page.goto('/');
 	const header = page.locator('header nav');
 	await expect(header.locator('ul.primary > li a')).toHaveText(['For home', 'Small business', 'Teams', 'Pricing', 'Products', 'Docs']);
-	// STAR-299: "Create account" sits beside "Sign in" in the header, at every width, never behind the menu.
+	// "Create account" sits beside "Sign in" in the header, at every width, never behind the menu.
 	const entry = page.getByTestId('header-entry').getByRole('link');
 	await expect(entry).toHaveText(pick(['Request an invite'], ['Create account', 'Sign in']));
 	await expect(entry.first()).toHaveAttribute('href', pick('/invite', ACCOUNT_URL));
@@ -191,7 +191,7 @@ test('404 shows the shared Starhold error page', async ({ page }) => {
 	await expect(page.locator('main .err-band').getByRole('link')).toHaveText(['← Go back', 'Home →']);
 	// the headline is ordinary text, not the red used for form errors (a global .err rule used to leak in)
 	expect(await page.locator('h1').evaluate((e) => getComputedStyle(e).color)).toBe('rgb(230, 233, 240)');
-	// STAR-299: every error page says where to go next
+	// Every error page says where to go next
 	const next = page.locator('main nav.err-next a');
 	await expect(next).toHaveText(['Home', 'Products', 'Status page', 'Contact']);
 	expect(await next.evaluateAll((els) => els.map((e) => e.getAttribute('href')))).toEqual(['/', '/products', 'https://status.starhold.fyi', '/contact']);

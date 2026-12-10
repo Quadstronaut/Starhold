@@ -1,4 +1,4 @@
-// Admin read path (STAR-145): bundle ciphertext rows as an age-armored file.
+// Admin read path: bundle ciphertext rows as an age-armored file.
 // The storefront never decrypts. The quad42 console, holding the private key,
 // armor-decodes the bundle, decrypts it, then decrypts each row's `ciphertext` (base64).
 import type { Db } from './contact-store';

@@ -1,4 +1,4 @@
-// Permanent redirects for every page removed in STAR-145 (ledger Q9/Q14/Q25/Q38).
+// Permanent redirects for every page removed (ledger Q9/Q14/Q25/Q38).
 // Single source of truth; hooks.server.ts consumes it. All go to the home page.
 export const REMOVED_PATHS: readonly string[] = [
 	'/cart',
@@ -20,16 +20,16 @@ export const REMOVED_PATHS: readonly string[] = [
 	'/api/stripe/webhook'
 ];
 
-// Moved pages that have a real new home (ledger Q34/Q50): old QNix URLs (QNIX-45 rename to DysonSphere) -> /dysonsphere, the old Shush page -> /shush.
+// Moved pages that have a real new home (ledger Q34/Q50): old QNix URLs (rename to DysonSphere) -> /dysonsphere, the old Shush page -> /shush.
 export const MOVED_PATHS: Readonly<Record<string, string>> = {
 	'/qnix': '/dysonsphere',
 	'/services/qnix': '/dysonsphere',
 	'/products/qnix': '/dysonsphere',
 	'/services/dysonsphere': '/dysonsphere',
 	'/products/dysonsphere': '/dysonsphere',
-	// Shush moved from /products/shushgame to /shush (STAR-145).
+	// Shush moved from /products/shushgame to /shush.
 	'/products/shushgame': '/shush',
-	// STAR-299: the page first built as "How it runs" is the Products page (operator, 2026-11-20). It also
+	// The page first built as "How it runs" is the Products page (operator, 2026-11-20). It also
 	// takes over from the Hangar, so the Hangar's name lands there too.
 	'/how-it-runs': '/products',
 	'/hangar': '/products'

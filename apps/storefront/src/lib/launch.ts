@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// THE LAUNCH SWITCH (STAR-142). One constant, the only place to flip.
+// THE LAUNCH SWITCH. One constant, the only place to flip.
 //
 //   LAUNCHED = false  today's wording: invitation only, checkout paused.
 //   LAUNCHED = true   launch wording: every gate open, sign in, paid plans on sale.

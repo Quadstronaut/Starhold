@@ -1,4 +1,4 @@
-// Retention rules for the contact inbox and QNix list (STAR-145, ledger Q23/Q47/Q66).
+// Retention rules for the contact inbox and QNix list (ledger Q23/Q47/Q66).
 //   messages:      90 days after closed_at, and never more than 12 months from created_at
 //   qnix_interest: 24 months from created_at (the one notice email deletes it sooner, later)
 // Pure over (db, now) so tests can run it on a fake clock. Returns counts only.

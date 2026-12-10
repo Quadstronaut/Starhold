@@ -1,5 +1,5 @@
 // ─────────────────────────────────────────────────────────────────────────────
-// THE STARBOT SWITCH (STARBOT-28). One constant, the only place to flip.
+// THE STARBOT SWITCH. One constant, the only place to flip.
 //
 //   STARBOT_AVAILABLE = false   Starbot is not open: the card says "Not open yet." and its button is disabled.
 //   STARBOT_AVAILABLE = true    Starbot is open: "Add to Discord" links to the dashboard.

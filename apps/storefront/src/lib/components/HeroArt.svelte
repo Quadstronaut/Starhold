@@ -2,7 +2,7 @@
 	// Original line-art of "the hold": an orbital station over a planet limb.
 	// Pure decoration, so it is hidden from assistive tech and carries no text.
 	//
-	// STAR-166 round 2 (Opus drawing, wired by F1): two layers and scale contrast.
+	// Round 2 (Opus drawing, wired by F1): two layers and scale contrast.
 	//   .tech-grid  faint orbital arcs behind everything (F3, replaces the star chart)
 	//   .far        the planet limb, a distant ring station and the long orbit lane
 	//   .quiet      structure; the hab prism and the near solar array carry a
@@ -21,7 +21,7 @@
 </script>
 
 <svg class="art" viewBox="0 0 480 480" preserveAspectRatio="xMinYMid slice" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
-	<!-- STAR-166 F3: orbital arcs, the faint technical grid behind the station -->
+	<!-- F3: orbital arcs, the faint technical grid behind the station -->
 	<g class="tech-grid"><ellipse cx="240" cy="250" rx="130" ry="41.6" transform="rotate(-28 240 250)"/><ellipse cx="240" cy="250" rx="210" ry="67.2" transform="rotate(-28 240 250)"/><ellipse cx="240" cy="250" rx="290" ry="92.8" transform="rotate(-28 240 250)"/><ellipse cx="240" cy="250" rx="370" ry="118.4" transform="rotate(-28 240 250)"/><path d="M620.0 250.0 L640.0 250.0 M569.1 310.8 L586.4 314.0 M430.0 355.3 L440.0 360.9 M240.0 371.6 L240.0 378.0 M50.0 355.3 L40.0 360.9 M-89.1 310.8 L-106.4 314.0 M-140.0 250.0 L-160.0 250.0 M-89.1 189.2 L-106.4 186.0 M50.0 144.7 L40.0 139.1 M240.0 128.4 L240.0 122.0 M430.0 144.7 L440.0 139.1 M569.1 189.2 L586.4 186.0" transform="rotate(-28 240 250)"/></g>
 	<!-- far: planet limb with its atmosphere line, a distant ring station, the long orbit lane -->
 	<g class="far">

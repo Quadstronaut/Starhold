@@ -1,17 +1,14 @@
 {
 	"site": "dev",
 	"host": "starhold.dev",
-	"motif": "orbital station",
-	"note": "First entry = the no-JS / <noscript> fallback. ?hero=<id> forces one entry. Built by brand/heroes/build.mjs; shipped by brand/check-drift.mjs --write.",
 	"entries": [
 		{
 			"id": "chatgpt",
 			"seat": "chatgpt",
-			"model": "ChatGPT image generation (chatgpt.com, operator account)",
+			"model": "OpenAI",
 			"kind": "raster",
 			"file": "chatgpt.png",
 			"generated": "2026-10-24",
-			"prompt_ref": "brand/heroes/README.md#prompt-chatgpt-dev",
 			"width": 1672,
 			"height": 940,
 			"widths": [
@@ -22,11 +19,10 @@
 		{
 			"id": "gemini",
 			"seat": "gemini",
-			"model": "Gemini image generation (gemini.google.com, operator account)",
+			"model": "Google",
 			"kind": "raster",
 			"file": "gemini.png",
 			"generated": "2026-10-24",
-			"prompt_ref": "brand/heroes/README.md#prompt-gemini-dev",
 			"width": 1376,
 			"height": 768,
 			"widths": [
@@ -37,11 +33,10 @@
 		{
 			"id": "opus",
 			"seat": "opus",
-			"model": "Claude Opus (hand-written SVG, STAR-166 round-2 seat)",
+			"model": "Anthropic",
 			"kind": "svg",
 			"file": "opus.svg",
 			"generated": "2026-10-24",
-			"prompt_ref": "brand/heroes/README.md#prompt-opus-dev",
 			"width": 480,
 			"height": 480
 		}

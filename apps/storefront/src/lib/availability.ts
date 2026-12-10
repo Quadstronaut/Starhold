@@ -1,4 +1,4 @@
-// One availability line per service (STAR-142 pass 1, B1).
+// One availability line per service (pass 1, B1).
 // Mirror of docs/shared/availability.json (vendored by the docs and Hangar pages);
 // src/lib/availability.test.ts fails if the two drift apart.
 import { pick } from './launch';

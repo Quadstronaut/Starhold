@@ -1,5 +1,5 @@
-// SHIP-6: yearly plans on /pricing, behind YEARLY_PLANS (lib/yearly.ts).
-//   * Switch off (today): the rendered page is byte-identical to the page before SHIP-6. golden/pricing-switch-off.json
+// Yearly plans on /pricing, behind YEARLY_PLANS (lib/yearly.ts).
+//   * Switch off (today): the rendered page is byte-identical to the page before. golden/pricing-switch-off.json
 //     was rendered from origin/master 710bb74 with the same props, before this change.
 //   * Switch on: every product with yearly plans gets one honest line (amount, "charged once a year", the saving
 //     as a fact, renewal), the Suite line gets its yearly price, and nothing nudges toward yearly.
@@ -15,18 +15,18 @@ import { TIER_USD } from '#lib/content/catalog.js';
 const golden = JSON.parse(readFileSync(join(__dirname, 'golden', 'pricing-switch-off.json'), 'utf8'));
 const props = { data: { hero: heroPool[0].id } };
 
-describe('SHIP-6 yearly switch', () => {
+describe('Yearly switch', () => {
 	it('is on (operator approved the prices 2026-11-21; Terms and Refund Policy published the same day)', () => {
 		expect(yearly.YEARLY_PLANS).toBe(true);
 	});
 });
 
-// Mock hygiene (STAR-315): vi.doMock only QUEUES a registration; the queue is applied at the next import, and
+// Mock hygiene: vi.doMock only QUEUES a registration; the queue is applied at the next import, and
 // consecutive mocks of one module are resolved in parallel, so the last one to finish wins. A test that queues a
 // mock and never imports leaves it pending to race the next describe's mock (this file failed about one run in
 // five that way: the 'on' render came out with the 'off' mock). So every test under a doMock beforeEach imports
 // the page, and the unmock is queued in afterEach, which also runs when an assertion fails.
-describe('SHIP-6 yearly switch off (forced off): the rollback renders /pricing byte for byte as before', () => {
+describe('Yearly switch off (forced off): the rollback renders /pricing byte for byte as before', () => {
 	beforeEach(() => {
 		vi.resetModules();
 		vi.doMock('#lib/yearly.js', async (orig) => {
@@ -50,7 +50,7 @@ describe('SHIP-6 yearly switch off (forced off): the rollback renders /pricing b
 	});
 });
 
-describe('SHIP-6 yearly switch off: the helpers', () => {
+describe('Yearly switch off: the helpers', () => {
 	it('adds nothing while off', () => {
 		expect(yearly.noteWithYearly('umbermark', undefined, false)).toBeUndefined();
 		expect(yearly.noteWithYearly('umbermark', 'a note', false)).toBe('a note');
@@ -58,7 +58,7 @@ describe('SHIP-6 yearly switch off: the helpers', () => {
 	});
 });
 
-describe('SHIP-6 yearly prices are configuration that agrees with the monthly lines', () => {
+describe('Yearly prices are configuration that agrees with the monthly lines', () => {
 	it('every yearly price is ten months of its monthly price (working default)', () => {
 		for (const plans of Object.values(yearly.YEARLY_PRICES)) {
 			for (const p of plans) expect(p.yearly).toBe(p.monthly * 10);
@@ -87,7 +87,7 @@ describe('SHIP-6 yearly prices are configuration that agrees with the monthly li
 	});
 });
 
-describe('SHIP-6 yearly switch on (rendered with the switch forced on)', () => {
+describe('Yearly switch on (rendered with the switch forced on)', () => {
 	beforeEach(() => {
 		vi.resetModules();
 		vi.doMock('#lib/yearly.js', async (orig) => {

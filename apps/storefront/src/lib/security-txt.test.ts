@@ -1,4 +1,4 @@
-// STAR-303: /.well-known/security.txt (RFC 9116). The file is static; this test keeps it valid and stops it
+// /.well-known/security.txt (RFC 9116). The file is static; this test keeps it valid and stops it
 // going stale unnoticed. RFC 9116 section 2.5.5: Expires MUST be present, once, and SHOULD be under a year away.
 // Renewing: bump Expires (keep it under one year), then redeploy the storefront (deploy/DEPLOY.md).
 import { describe, it, expect } from 'vitest';
