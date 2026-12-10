@@ -25,8 +25,8 @@ describe.each(Object.keys(pages) as (keyof typeof pages)[])('%s hero pool', (slu
 	const pool = HERO_POOLS[slug as HeroPoolName];
 	const { Page, load } = pages[slug];
 
-	it('has three entries, the manifest in static/ matches, and the server picks one of them', () => {
-		expect(pool.length).toBe(3);
+	it('has four entries, the manifest in static/ matches, and the server picks one of them', () => {
+		expect(pool.length).toBe(4);
 		const manifest = JSON.parse(readFileSync(join('static', 'heroes', slug, 'manifest.json'), 'utf8'));
 		expect(manifest.entries.map((e: { id: string }) => e.id)).toEqual(pool.map((e) => e.id));
 		const ids = new Set<string>();
