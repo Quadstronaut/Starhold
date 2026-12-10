@@ -11,7 +11,7 @@ Describes the code as it is, not as planned. Verified against the code at the co
 
 ## 1. Summary
 
-This repo holds the public Starhold websites. It is a read-only mirror: a bot copies `apps/` and `README.md` from a private source repo on every change; the mirror also strips ticket keys from code comments (README.md:216; commit subjects "chore(mirror): sync apps/ and README from private source @ <sha>").
+This repo holds the public Starhold websites. It is a read-only mirror: a bot copies `apps/` and `README.md` from a private source repo on every change; per README.md:216 the repo is generated and problems go to hello@starhold.dev (commit subjects "chore(mirror): sync apps/ and README from private source @ <sha>").
 
 - **Storefront** (`apps/storefront`): starhold.dev. SvelteKit app (`@sveltejs/kit ^3.1.1`, Svelte 5) on `adapter-node`. Live. It sells nothing itself; it lists products, prices and legal text, and takes contact messages. Every page also carries a link-preview (share) card.
 - **Docs** (`apps/docs`): starhold.fyi. Astro Starlight static site. Live (per README).
@@ -288,7 +288,7 @@ Outbound links and services (no server call except Discord): Discord webhook, St
 - No analytics or third-party scripts on the storefront; acceptance A6 and A1.10 enforce it.
 - Legal text gate: legal pages have a `.txt` twin hashed by Starship. `legal.test.ts:76` pins hashes that must be updated with Starship on any text change.
 - Policy text (privacy.launched.svelte, dated 2026-12-01) describes more than this repo does: Nostr sign-in, a Discord support bot, Starbot, Echo, Lunascribe and Blackhole. Accuracy against those systems is UNVERIFIED here.
-- Public-repo hygiene: the mirror strips ticket keys from code comments, and the changelog test blocks ticket keys, internal host names, private addresses, and security-fix detail.
+- Public-repo hygiene: the changelog test (`apps/storefront/src/lib/content/changelog.test.ts:49-52`) blocks ticket keys, internal host names, private addresses, and security-fix detail. Ticket keys are not stripped from code comments (e.g. `apps/storefront/src/lib/legal/index.ts:1`).
 - `security.txt` contact is `security@starhold.dev`; expiry 2027-11-20 and a test guards renewal.
 
 ## 12. Non-functional requirements
