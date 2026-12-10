@@ -1,7 +1,11 @@
-// starhold.app live chips (spec §4.4). Reads /_status on this origin: the dedi
-// Caddy proxies that one path to the fleet page's status.json (served by Heliostat); the legacy Gatus array is still accepted.
+// starhold.app live chips (spec §4.4). Reads the fleet page's status.json (Heliostat) at STATUS_URL. That name is
+// answered by whichever machine is up (local instance, the peer, or a static page that is not JSON and so reads
+// Unknown), it is a public page with CORS *, and it answers 200 before and after the two-machine cutover. The legacy
+// Gatus array shape is still accepted.
 // Rules: "Up" only when the latest result passed AND is fresh; anything missing,
 // failed to load or stale reads "Unknown", never green. No storage, no cookies.
+
+const STATUS_URL = 'https://status.starhold.fyi/fleet/fleet/status.json';
 
 // Tile → Gatus key. Only services with a Gatus monitor get a chip; the rest
 // (Zenithmark, Solatype, Heliostat, Starbot, DysonSphere) show their state tag alone until
@@ -30,7 +34,7 @@ const hhmm = (ts) => new Date(ts).toISOString().slice(11, 16) + ' UTC';
 
 // Freshness (spec §3.4): fresh if within 3 × the median gap between results,
 // the gap clamped to [3, 15] min. With fewer than 2 results there is no gap to
-// measure (always the case here: /_status carries one result per endpoint), so
+// measure (always the case here: the legacy array carries one result per endpoint), so
 // the window is a flat 15 min = 3 × the slowest Gatus interval (300 s). Using
 // 3 × the 15-min clamp instead would let a chip read "Up" for 45 min after the
 // last check, which breaks the page's own "never Up without a recent check".
@@ -99,7 +103,7 @@ async function poll() {
 	const ctl = new AbortController();
 	const cut = setTimeout(() => ctl.abort(), TIMEOUT);
 	try {
-		const res = await fetch('/_status', { signal: ctl.signal, cache: 'no-store', credentials: 'omit' });
+		const res = await fetch(STATUS_URL, { signal: ctl.signal, cache: 'no-store', credentials: 'omit' });
 		if (!res.ok) throw new Error(`HTTP ${res.status}`);
 		const data = await res.json();
 		if (Array.isArray(data)) render(data);
