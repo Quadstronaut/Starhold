@@ -539,9 +539,9 @@ export const formNotices = {
 	// from data-flow-inventory: storefront.dysonsphere (sf-dysonsphere-interest), wording per ledger Q66
 	dysonsphere: {
 		line: 'DysonSphere: personal hosting, built to be hard to break.',
-		heading: 'Notify me when DysonSphere opens. One email, then we delete your address.',
+		heading: 'Notify me when DysonSphere opens. One email.',
 		notice:
-			'We store your address encrypted, email you once when DysonSphere opens, then delete it. If DysonSphere never opens we delete it after 24 months.',
+			'We store your address encrypted and email you once when DysonSphere opens. We delete it after 24 months, or sooner if you write to ask.',
 		cta: 'Notify me'
 	}
 };
