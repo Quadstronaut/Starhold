@@ -49,6 +49,7 @@
 //               Amended 2026-12-10 (STAR-319, operator ruling "reword to the truth"; NOT YET APPROVED OR PUBLISHED: needs the operator's approval of this text, the storefront deploy and the gate re-approval in one sitting): Privacy only. The DysonSphere notice list is kept
 //               24 months, or sooner if you write to ask (table row and section 8); the "one notice, then delete" promise had no code behind it. Previously approved privacy hash: 1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4.
 //               Amended 2026-12-10 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot retention: expired sign-in sessions and form security tokens are deleted within one hour after expiry; Starbot billing records are kept seven years after the account's last billing event, then deleted (STARBOT-47 retention sweep, live 2026-12-10). The DysonSphere text above ships in the same change. Previously approved privacy hash: 1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4.
+//               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot: a credential a server manager gives a paid module is stored encrypted, never shown again, used only for that module in that server, listed by name and date in the data export, and deleted with the module's data after the payment grace period or with the server's data (STARBOT-47 dashboard secrets form, PR 104); a data-sync key goes to the data source the sync is set up for. Section 6 row: Discord bot admin audit records, help-desk ticket events and the published-posts list are deleted automatically after 1 year (QNOT-7). Previously approved privacy hash: 0b17f1d9cf282b14a1df84c23348c0a2034edb76307f5c8dd4f6832dd63106b3.
 //   both      : /legal/<name>.txt is the same document as the HTML page, deterministic, text/plain.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -79,7 +80,7 @@ const PRELAUNCH_SOURCE_SHA: Record<(typeof KEYS)[number], string> = {
 // that is the point. Re-approve, then update the hashes here and on production Starship (deploy/DEPLOY.md, Launch day).
 const APPROVED_LAUNCH_HASH: Record<(typeof KEYS)[number], string> = {
 	terms: '21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372',
-	privacy: '0b17f1d9cf282b14a1df84c23348c0a2034edb76307f5c8dd4f6832dd63106b3',
+	privacy: '8bf57fc9a928b71c868c6822c93deddf6d1d6dd902f5ca3ca8ec0ecaf7e4a986',
 	refunds: '41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877'
 };
 
