@@ -50,6 +50,7 @@
 //               24 months, or sooner if you write to ask (table row and section 8); the "one notice, then delete" promise had no code behind it. Previously approved privacy hash: 1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4.
 //               Amended 2026-12-10 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot retention: expired sign-in sessions and form security tokens are deleted within one hour after expiry; Starbot billing records are kept seven years after the account's last billing event, then deleted (STARBOT-47 retention sweep, live 2026-12-10). The DysonSphere text above ships in the same change. Previously approved privacy hash: 1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4.
 //               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot: a credential a server manager gives a paid module is stored encrypted, never shown again, used only for that module in that server, listed by name and date in the data export, and deleted with the module's data after the payment grace period or with the server's data (STARBOT-47 dashboard secrets form, PR 104); a data-sync key goes to the data source the sync is set up for. Section 6 row: Discord bot admin audit records, help-desk ticket events and the published-posts list are deleted automatically after 1 year (QNOT-7). Previously approved privacy hash: 0b17f1d9cf282b14a1df84c23348c0a2034edb76307f5c8dd4f6832dd63106b3.
+//               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Only the two `Last updated` stamps change, 2026-12-01 to 2026-12-11 (the text had changed on 2026-12-10 and 2026-12-11 without it). Guard: PRIVACY_VERSIONS pins date + date-neutral body hash together. Previously approved privacy hash: 8bf57fc9a928b71c868c6822c93deddf6d1d6dd902f5ca3ca8ec0ecaf7e4a986.
 //   both      : /legal/<name>.txt is the same document as the HTML page, deterministic, text/plain.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -80,9 +81,15 @@ const PRELAUNCH_SOURCE_SHA: Record<(typeof KEYS)[number], string> = {
 // that is the point. Re-approve, then update the hashes here and on production Starship (deploy/DEPLOY.md, Launch day).
 const APPROVED_LAUNCH_HASH: Record<(typeof KEYS)[number], string> = {
 	terms: '21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372',
-	privacy: '8bf57fc9a928b71c868c6822c93deddf6d1d6dd902f5ca3ca8ec0ecaf7e4a986',
+	privacy: '8fbc0a1e53d588fd4d29deae8863876e7e2563e6b355b7c4b665c0784f4f4045',
 	refunds: '41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877'
 };
+
+// Privacy versions, oldest first (see the guard test in 'launched state').
+const PRIVACY_VERSIONS: { date: string; body: string }[] = [
+	{ date: '2026-12-01', body: 'ef69c52955af827ef1c3827733d28294ae9bc18735e6765e2c96b84db9b52eb5' }, // 695063d, STAR-305
+	{ date: '2026-12-11', body: '99cf484a1fc60c89406e951713bbeca43d441be4d65df92883fc70486a81bf3c' } // STAR-319, PR 354 + 362 wording
+];
 
 const textOf = (state: 'prelaunch' | 'launched', k: (typeof KEYS)[number]) =>
 	htmlToText(render(documentsByState[state][k]).body);
@@ -127,14 +134,31 @@ describe('legal documents · launched state', () => {
 		});
 	}
 	// SHIP-6 (yearly plans, DRAFT held for the operator's yearly refund ruling): Terms and Refunds dated 2026-11-21.
-	const LAUNCHED_DATE: Record<(typeof KEYS)[number], string> = { terms: '2026-11-21', privacy: '2026-12-01', refunds: '2026-11-21' };
+	const LAUNCHED_DATE: Record<(typeof KEYS)[number], string> = { terms: '2026-11-21', privacy: PRIVACY_VERSIONS[PRIVACY_VERSIONS.length - 1].date, refunds: '2026-11-21' };
 	it('dated (LEGAL-4, SHIP-6); pre-launch keeps master\'s date', () => {
 		for (const k of KEYS) {
 			expect(textOf('launched', k)).toContain('Last updated ' + LAUNCHED_DATE[k]);
 			expect(textOf('prelaunch', k)).toContain('Last updated 2026-10-24');
 		}
 	});
-	it('the privacy policy names Google as the sign-in provider', () => {
+	// STAR-319 (2026-12-11): the privacy text changed on 2026-12-10 and 2026-12-11 while its "Last updated" stayed 2026-12-01.
+	// Guard: every privacy version is pinned as { date, body } where body = sha256 of privacy.launched.svelte (LF) with the date
+	// stamps neutralised. Editing the wording changes the body hash, so the newest entry must be replaced by a NEW entry with
+	// a LATER date (the old entry stays); the page must carry that date.
+	const LAUNCHED_DATE_RE = /Last updated \d{4}-\d{2}-\d{2}/g;
+	const privacyBodyHash = () =>
+		sha(readFileSync(join(APP_ROOT, 'src/lib/legal/privacy.launched.svelte'), 'utf8').replace(/\r\n/g, '\n').replace(LAUNCHED_DATE_RE, 'Last updated DATE'));
+	it('privacy: wording and "Last updated" move together (pinned date + body pair)', () => {
+		const dates = PRIVACY_VERSIONS.map((v) => v.date);
+		expect([...dates].sort()).toEqual(dates);
+		expect(new Set(dates).size).toBe(dates.length);
+		expect(new Set(PRIVACY_VERSIONS.map((v) => v.body)).size).toBe(PRIVACY_VERSIONS.length);
+		const latest = PRIVACY_VERSIONS[PRIVACY_VERSIONS.length - 1];
+		expect(privacyBodyHash(), 'privacy wording changed: add a new { date, body } entry with a later date and re-date the page').toBe(latest.body);
+		const stamps = readFileSync(join(APP_ROOT, 'src/lib/legal/privacy.launched.svelte'), 'utf8').match(LAUNCHED_DATE_RE) ?? [];
+		expect(stamps).toHaveLength(2);
+		for (const s of stamps) expect(s).toBe('Last updated ' + latest.date);
+	});	it('the privacy policy names Google as the sign-in provider', () => {
 		expect(textOf('launched', 'privacy')).toContain('Google | Sign-in provider for the Starhold Account.');
 		expect(textOf('prelaunch', 'privacy')).not.toContain('Sign-in provider');
 	});

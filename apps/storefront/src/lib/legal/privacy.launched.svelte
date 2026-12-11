@@ -1,7 +1,7 @@
 <svelte:head><title>Privacy Policy · Starhold</title></svelte:head>
 
 <section class="section legal">
-	<div class="label">Last updated 2026-12-01</div>
+	<div class="label">Last updated 2026-12-11</div>
 	<h1>Privacy Policy</h1>
 
 	<p>This policy says what personal data Starhold collects, why, on what legal basis, who receives it, how long we keep it, and how to use your rights. It covers the Starhold Account, our websites (starhold.dev, starhold.fyi, starhold.app), the contact form and our Discord server. Each product (Umbermark, Zenithmark, Heliostat, Solatype, Lunascribe and Blackhole) has its own privacy notice for what it adds. Peridot has its own privacy policy.</p>
@@ -154,7 +154,7 @@
 	<h2>14. Contact</h2>
 	<p>Copper Jerky LLC, doing business as Starhold — <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>.</p>
 
-	<p class="label">Last updated 2026-12-01.</p>
+	<p class="label">Last updated 2026-12-11.</p>
 </section>
 
 <style>
