@@ -167,10 +167,10 @@ describe('A4 · information architecture', () => {
 		for (const href of ['href="/"', 'href="/products"', 'href="https://status.starhold.fyi"', 'href="/contact"']) expect(last, href).toContain(href);
 	});
 
-	it('A4.13 /account is one honest stub with its status chip, and the header links to Starhold Account itself, never to the stub', () => {
+	it('A4.13 /account is one honest stub with its status chip, and the header links to Starship itself, never to the stub', () => {
 		const page = read('src/routes/account/+page.svelte');
 		expect(page).toMatch(/labelFor\('account'\)/);
-		expect(copy.account.lede).toBe(LAUNCHED ? 'One account for every Starhold service.' : 'Starhold Account is in development.');
+		expect(copy.account.lede).toBe(LAUNCHED ? 'One account for every Starhold service.' : 'Starship is in development.');
 		expect(page).not.toMatch(/<form|<input/);
 		expect(read('src/lib/components/Header.svelte')).not.toMatch(/["'`]\/account/);
 	});

@@ -174,7 +174,7 @@ test('header and footer follow the brief; Sign in shows only once sign-in works'
 	await page.setViewportSize({ width: 1280, height: 800 });
 	const signIn = page.getByRole('link', { name: /sign in/i });
 	if (LAUNCHED) {
-		// Every Sign in link goes to the Starhold Account, and there is at least one.
+		// Every Sign in link goes to Starship, and there is at least one.
 		expect(await signIn.count()).toBeGreaterThan(0);
 		for (const a of await signIn.all()) await expect(a).toHaveAttribute('href', ACCOUNT_URL);
 	} else await expect(signIn).toHaveCount(0);
@@ -207,7 +207,7 @@ test('/shush says what the game really does and does not cross-promote', async (
 
 test('/account states the real state of the account, with its chip and no form', async ({ page }) => {
 	await page.goto('/account');
-	await expect(page.getByText(pick('Starhold Account is in development.', 'One account for every Starhold service.'))).toBeVisible();
+	await expect(page.getByText(pick('Starship is in development.', 'One account for every Starhold service.'))).toBeVisible();
 	await expect(page.locator('main .tag')).toHaveText(pick('In development', 'Open'));
 	await expect(page.locator('main .btn-primary')).toHaveText(pick('Request an invite', 'Sign in'));
 	await expect(page.locator('main .btn-primary')).toHaveAttribute('href', pick('/invite', ACCOUNT_URL));

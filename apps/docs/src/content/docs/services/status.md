@@ -15,7 +15,7 @@ Heliostat was called Status until 2026-11-14. Only the name changed: the address
 
 ## How to get in
 
-Sign in with your [Starhold Account](https://starship.starhold.app) and create a status page. The free tier is open, and Private ($5 a month) and MSP ($19 a month) are paid plans. Paid plans are on sale. These rules apply to every purchase.
+Sign in with [Starship](https://starship.starhold.app) and create a status page. The free tier is open, and Private ($5 a month) and MSP ($19 a month) are paid plans. Paid plans are on sale. These rules apply to every purchase.
 
 ## What works today
 
@@ -41,9 +41,9 @@ The free plan's 10,000 page views in 7 days is a soft limit for each page. Nothi
 
 - **No trackers,** including on your customers' pages.
 - **Your content is never logged:** incident text, passwords, tokens and check bodies stay out of the logs.
-- **Export and delete:** from your [Starhold Account](https://starship.starhold.app): sign in, then export your data or delete your account.
+- **Export and delete:** from your [Starship account](https://starship.starhold.app): sign in, then export your data or delete your account.
 - **Hard caps, clear messages:** every limit names itself and its value.
 
 ## Cancel any time
 
-- **Paid plans** are cancelled from the Subscription Management page of your Starhold Account. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+- **Paid plans** are cancelled from the Subscription Management page of your Starship account. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).

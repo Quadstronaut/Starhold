@@ -20,5 +20,5 @@ export function pick<T>(off: T, on: T): T {
 	return LAUNCHED ? on : off;
 }
 
-/** Starhold Account (the Starship service): Google sign-in, plans, export, delete. */
+/** Starship: Google sign-in, plans, export, delete. */
 export const ACCOUNT_URL = 'https://starship.starhold.app';

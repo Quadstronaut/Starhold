@@ -41,6 +41,8 @@ const countTerms = (text: string, terms: string[]) =>
 	);
 
 const bodyText = (page: Page) => page.locator('body').innerText();
+/** Starship, with a capital, is the sign-in product's name (STAR-330), not a metaphor. */
+const withoutNames = (s: string) => s.replace(/\bStarship\b/g, ' ');
 
 /** Page text with each service's availability line removed. Those lines are the one place a price
  *  may stand once paid plans are on sale; they are checked word for word against
@@ -158,9 +160,9 @@ test('B2.2b no LinkedIn anchor renders anywhere on the site', async ({ page }) =
 
 test('B2.3 metaphor density: <=8 on the home page, <=2 in the hero', async ({ page }) => {
 	await page.goto('/');
-	expect(countTerms(await bodyText(page), METAPHORS)).toBeLessThanOrEqual(8);
+	expect(countTerms(withoutNames(await bodyText(page)), METAPHORS)).toBeLessThanOrEqual(8);
 	const hero = await page.locator('main > section').first().innerText();
-	expect(countTerms(hero, METAPHORS)).toBeLessThanOrEqual(2);
+	expect(countTerms(withoutNames(hero), METAPHORS)).toBeLessThanOrEqual(2);
 });
 
 test('B2.6 Quadstronaut is named on the home page', async ({ page }) => {

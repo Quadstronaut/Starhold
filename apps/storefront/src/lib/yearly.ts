@@ -5,9 +5,9 @@
 //                          (src/routes/pricing/pricing.yearly.test.ts holds it to a golden copy).
 //   YEARLY_PLANS = true    the pricing page adds one line per product with the yearly price, "charged once
 //                          a year", and the saving as a plain fact. No badge, no pre-selection: buying
-//                          happens on the Starhold Account, where monthly stays the first button.
+//                          happens on Starship, where monthly stays the first button.
 //
-// Switch on only together with the Starhold Account (Starship STARSHIP_YEARLY_PLANS=1 and the yearly
+// Switch on only together with Starship (STARSHIP_YEARLY_PLANS=1 and the yearly
 // Polar products in STARSHIP_POLAR_PRODUCTS_YEARLY), and only once the operator has confirmed the prices
 // and the yearly refund rule is in the published Terms and Refund Policy. Keep the shape
 // `export const YEARLY_PLANS = <bool>;`.

@@ -45,13 +45,13 @@ Four tools for builders, sysadmins and teams. Each one says what it does, what i
 
 Prices are in US dollars. The pricing page of each service is the authority, and [starhold.dev/pricing](https://starhold.dev/pricing) lists every price on one page. The tables below were last checked against them on 2026-11-20.
 
-The **Starhold Suite** is one plan at $49 a month. It includes the middle plan of every tool. You buy it from your [Starhold Account](https://starship.starhold.app/account/subscriptions); single plans stay available.
+The **Starhold Suite** is one plan at $49 a month. It includes the middle plan of every tool. You buy it from your [Starship account](https://starship.starhold.app/account/subscriptions); single plans stay available.
 
 ```mermaid
 flowchart LR
     You(["You"]) --> Store["starhold.dev<br/>pick a service"]
     Store --> Product["Solatype, Heliostat,<br/>Umbermark or Zenithmark"]
-    Product -->|Sign in| Account["Starhold Account<br/>Google sign-in"]
+    Product -->|Sign in| Account["Starship<br/>Google sign-in"]
     Account -->|Paid plan| Polar["Polar<br/>merchant of record"]
     Account -->|Any time| Data["Export your data<br/>or delete your account"]
     Polar -->|Cancel any time| Refund["Run out the period<br/>or a prorated refund"]
@@ -136,7 +136,7 @@ Enter a domain and get a report on SPF, DKIM, DMARC, MX, MTA-STS, TLS, DNSSEC, C
 
 <a id="account"></a>
 
-## 🔑 Starhold Account
+## 🔑 Starship
 
 One sign-in for every service, at [starship.starhold.app](https://starship.starhold.app).
 
@@ -161,7 +161,7 @@ One sign-in for every service, at [starship.starhold.app](https://starship.starh
 - **No third-party trackers.** No cookie banner on the Starhold sites, because they set no cookies.
 - **We never sell data.**
 - **We keep only what each service needs,** for a stated period, then delete it.
-- **Export and delete are self-serve** in your Starhold Account.
+- **Export and delete are self-serve** in your Starship account.
 
 The [privacy policy](https://starhold.dev/legal/privacy) has the details, and each product has its own notice for what it adds.
 

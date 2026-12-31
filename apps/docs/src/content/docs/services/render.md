@@ -15,7 +15,7 @@ Solatype was called Render until 2026-11-14. Only the name changed: the address,
 
 ## How to get in
 
-Sign in with your [Starhold Account](https://starship.starhold.app), then use the API on the free tier or buy a paid plan. The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase.
+Sign in with [Starship](https://starship.starhold.app), then use the API on the free tier or buy a paid plan. The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase.
 
 ## Using the API
 
@@ -41,10 +41,10 @@ A cache hit and a failed request are not counted. Allowances reset on the first 
 
 - **Your content is not kept:** the pages, HTML and images you render live in a cache for at most 24 hours. Logs hold no page content, URL paths, queries or parameter values.
 - **No trackers.**
-- **Export and delete:** from your [Starhold Account](https://starship.starhold.app): sign in, then export your data or delete your account.
+- **Export and delete:** from your [Starship account](https://starship.starhold.app): sign in, then export your data or delete your account.
 - **Hard limits, clear errors:** over a limit you get a 4xx with the limit named. No plan jumps the queue; plans differ in how many renders run at once.
 - **No surprise charges:** at your allowance renders stop; nothing upgrades without your click.
 
 ## Cancel any time
 
-- **Cancel** from the Subscription Management page of your Starhold Account: run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+- **Cancel** from the Subscription Management page of your Starship account: run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).

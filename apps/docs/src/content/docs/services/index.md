@@ -5,7 +5,7 @@ sidebar:
   order: 1
 ---
 
-Starhold hosts and operates these services for people who care where their data goes. Most of it is **open**; the rest is **in development**. Open means you can use it now. Sign in with a Starhold Account; free tiers are available and paid plans are on sale. Each page says what the service does today, how to get in, and which of the [Starhold rules](/) it already meets.
+Starhold hosts and operates these services for people who care where their data goes. Most of it is **open**; the rest is **in development**. Open means you can use it now. Sign in with Starship; free tiers are available and paid plans are on sale. Each page says what the service does today, how to get in, and which of the [Starhold rules](/) it already meets.
 
 | Service | What it is | State today | Availability |
 |---|---|---|---|
@@ -20,10 +20,10 @@ Starhold hosts and operates these services for people who care where their data 
 
 ## Starhold Suite
 
-The Starhold Suite is one plan at $49 a month. It includes the middle plan of every tool: Umbermark Pro, Zenithmark Monitor 5, Heliostat MSP, Solatype Pro, and Starbot Pro (two servers). You buy it from the [Starhold Account page](https://starship.starhold.app/account/subscriptions). Single plans stay available.
+The Starhold Suite is one plan at $49 a month. It includes the middle plan of every tool: Umbermark Pro, Zenithmark Monitor 5, Heliostat MSP, Solatype Pro, and Starbot Pro (two servers). You buy it from the [Starship page](https://starship.starhold.app/account/subscriptions). Single plans stay available.
 
 ## Getting in
 
-Sign in with your [Starhold Account](https://starship.starhold.app) with Google. Free tiers are open. Paid plans are on sale. These rules apply to every purchase. Questions: use the contact form at [starhold.dev/contact](https://starhold.dev/contact) or write to [hello@starhold.dev](mailto:hello@starhold.dev).
+Sign in with [Starship](https://starship.starhold.app) with Google. Free tiers are open. Paid plans are on sale. These rules apply to every purchase. Questions: use the contact form at [starhold.dev/contact](https://starhold.dev/contact) or write to [hello@starhold.dev](mailto:hello@starhold.dev).
 
 Whether each service is up right now: [Fleet status](https://status.starhold.fyi).

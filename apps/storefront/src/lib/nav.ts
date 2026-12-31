@@ -31,7 +31,7 @@ export const cta: NavItem = pick<NavItem>(
 );
 
 /** "Create account" beside "Sign in", everywhere a header shows (operator, 2026-11-19: people who
- *  do not see a create button never make an account). Starhold Account has no separate sign-up
+ *  do not see a create button never make an account). Starship has no separate sign-up
  *  step: the first Google sign-in creates the account, so both lead to the same place.
  *  Null before launch: no account link until sign-in works (ruling 7). */
 export const accountLinks: { create: NavItem; signIn: NavItem } | null = pick(null, {

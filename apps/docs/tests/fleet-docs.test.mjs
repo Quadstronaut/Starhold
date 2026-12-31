@@ -204,8 +204,8 @@ test('export, delete and sign-in are described as they are today (B2)', () => {
 	}
 	for (const route of ['services/render', 'services/status', 'services/umbermark']) {
 		const prose = proseText(page(route)).replace(/ ([,.;])/g, '$1');
-		// once LAUNCHED (apps/storefront/src/lib/launch.ts), export and delete live in Starhold Account.
-		if (readLaunched()) assert.ok(prose.includes('Starhold Account') && !prose.includes('by hand'), route);
+		// once LAUNCHED (apps/storefront/src/lib/launch.ts), export and delete live in Starship.
+		if (readLaunched()) assert.ok(prose.includes('Starship') && !prose.includes('by hand'), route);
 		else assert.ok(prose.includes('by request to privacy@starhold.dev, done by hand within 30 days'), route);
 	}
 });

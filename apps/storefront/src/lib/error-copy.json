@@ -23,7 +23,7 @@
     "$comment": "Launch switch: when LAUNCHED is true (apps/storefront/src/lib/launch.ts) these entries replace the same code under codes. Nothing here renders while the switch is off.",
     "401": {
       "title": "Please sign in to see this page",
-      "explanation": "This page is for signed-in accounts. Please sign in with your Starhold Account at https://starship.starhold.app, then try again. Or start from the home page."
+      "explanation": "This page is for signed-in accounts. Please sign in with Starship at https://starship.starhold.app, then try again. Or start from the home page."
     }
   },
   "codes": {

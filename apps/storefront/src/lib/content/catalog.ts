@@ -362,6 +362,6 @@ export const PRICING = {
 
 export const ACCOUNT_CTA = {
 	heading: { pre: 'Start with a free', em: 'account' },
-	body: 'One Starhold Account works for every product. Creating it is free and needs no card. You sign in with Google, so there is no new password.',
+	body: 'One Starship account works for every product. Creating it is free and needs no card. You sign in with Google, so there is no new password.',
 	already: 'Already have an account?'
 };

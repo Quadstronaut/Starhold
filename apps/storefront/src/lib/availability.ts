@@ -10,7 +10,7 @@ export const CHECKOUT_NOTICE = pick(
 );
 export const OPEN_MEANS = pick(
 	'Open means you can use it now, during testing; it is still under development.',
-	'Open means you can use it now. Sign in with a Starhold Account; free tiers are available and paid plans are on sale.'
+	'Open means you can use it now. Sign in with Starship; free tiers are available and paid plans are on sale.'
 );
 /** The Suite is a plan, not a product: its line lives beside the product lines, not in them.
  * Mirror of the "suite" key in docs/shared/availability.json. */
