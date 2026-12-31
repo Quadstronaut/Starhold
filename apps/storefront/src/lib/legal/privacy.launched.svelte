@@ -14,7 +14,7 @@
 	</ul>
 
 	<h2>2. Our approach</h2>
-	<p>We keep only what each service needs, for a stated period, and delete it automatically after that. We never sell your data, and we are not authorized to. We use no third-party tracking and no per-person behaviour analytics. We keep a limited set of first-party operational counts, described below.</p>
+	<p>We keep only what each service needs. Most data has a stated period and is then deleted automatically. Help-desk tickets have no fixed period yet; we delete them when you ask. We never sell your data, and we are not authorized to. We use no third-party tracking and no per-person behaviour analytics. We keep a limited set of first-party operational counts, described below.</p>
 	<p>Two words we use carefully:</p>
 	<ul>
 		<li><strong>Anonymous</strong> means we cannot tie it to a person, even by looking it up. Our daily visit tallies are anonymous.</li>
@@ -65,7 +65,7 @@
 		</thead>
 		<tbody>
 			<tr><td>Discord</td><td>Our Discord server and apps. It receives the ticket notice for a contact message, and whatever you post in Discord. If you buy a Starbot plan inside Discord, Discord takes the payment. All of this is under <a href="https://discord.com/privacy" target="_blank" rel="noopener">Discord's Privacy Policy</a>.</td><td>Its own controller, under its own privacy policy</td></tr>
-			<tr><td>Polar</td><td>Payment provider and merchant of record for sales. It takes your payment and keeps its own records, under <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">its privacy policy</a>. Polar is the seller (merchant of record) and uses Stripe to process card payments. Starhold never sees your card number. We keep only the order reference and plan.</td><td>Its own controller, under its own privacy policy</td></tr>
+			<tr><td>Polar</td><td>Payment provider and merchant of record for sales. It takes your payment and keeps its own records, under <a href="https://polar.sh/legal/privacy" target="_blank" rel="noopener">its privacy policy</a>. Polar is the seller (merchant of record) and uses Stripe to process card payments. Starhold never sees your card number. We keep the order reference, plan, amount and dates.</td><td>Its own controller, under its own privacy policy</td></tr>
 			<tr><td>Google</td><td>Sign-in provider for Starship. Google learns that you signed in to Starhold, under <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google's Privacy Policy</a>. We ask Google only to confirm who you are, and we receive Google's account identifier for you. We receive your Google account email address only if you tick the optional box to share it, and we keep it only if Google confirms it is verified. We do not request your name, and we never receive your password. Google also provides the mailbox and voicemail that receive messages you send us, under its own privacy policy.</td><td>Its own controller, under its own privacy policy</td></tr>
 			<tr><td>Porkbun</td><td>Forwards email sent to our starhold addresses, under its own privacy policy.</td><td>Its own controller, under its own privacy policy</td></tr>
 			<tr><td>Patreon</td><td>Payment platform for people who choose to back our work. We receive from it the membership details listed in section 3. If you connect Discord to Patreon, Patreon gives you a role in the Starhold Discord named after your tier. Backing buys nothing else: no product access, no discounts and no special support.</td><td>Its own controller, under its own privacy policy</td></tr>
@@ -115,7 +115,7 @@
 	<h2>7. Deleting your data</h2>
 	<p>Deletion works in three layers.</p>
 	<ol>
-		<li>Live data is gone when the delete runs: at once, after 24 hours if you have a paid plan, or at the end of your period if you chose that. Keys and sessions stop working.</li>
+		<li>Your Starship account data is gone when the delete runs: at once, after 24 hours if you have a paid plan, or at the end of your period if you chose that. Each product is then asked to delete its data, and its keys and sessions stop working when it does.</li>
 		<li>Backups drop it within 30 days.</li>
 		<li>Only the bare purchase record (amount, date, provider reference, no content) is kept, as tax law requires, for up to 7 years.</li>
 	</ol>

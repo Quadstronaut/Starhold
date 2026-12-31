@@ -52,7 +52,8 @@
 //               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot: a credential a server manager gives a paid module is stored encrypted, never shown again, used only for that module in that server, listed by name and date in the data export, and deleted with the module's data after the payment grace period or with the server's data (STARBOT-47 dashboard secrets form, PR 104); a data-sync key goes to the data source the sync is set up for. Section 6 row: Discord bot admin audit records, help-desk ticket events and the published-posts list are deleted automatically after 1 year (QNOT-7). Previously approved privacy hash: 0b17f1d9cf282b14a1df84c23348c0a2034edb76307f5c8dd4f6832dd63106b3.
 //               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Only the two `Last updated` stamps change, 2026-12-01 to 2026-12-11 (the text had changed on 2026-12-10 and 2026-12-11 without it). Guard: PRIVACY_VERSIONS pins date + date-neutral body hash together. Previously approved privacy hash: 8bf57fc9a928b71c868c6822c93deddf6d1d6dd902f5ca3ca8ec0ecaf7e4a986.
 //               Amended 2026-12-31 (STAR-330, approved by the operator 2026-12-31; published with the gate re-approval in one sitting): all three. The sign-in product's name only, "Starhold Account" to "Starship", and the dates. Previously approved hashes: terms 21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372, privacy 8fbc0a1e53d588fd4d29deae8863876e7e2563e6b355b7c4b665c0784f4f4045, refunds 41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877.
-//               Amended 2026-12-31 (STAR-331, approved with its spec; NOT YET PUBLISHED: needs the storefront deploy and the gate re-approval in one sitting): all three. No word changes: the places already named (account page, Subscription Management page) are links to Starship. Same day as STAR-330, so the date and the newest PRIVACY_VERSIONS entry's date stay. Previously approved hashes: terms 1a474e78cc54584947946528a6c40b2c14b7cc948c904f9468641324a5a7cded, privacy 146beca7f4dfe0a50eee3f7c83195a1e4122d55d76139c297b1fcb82ddfc2614, refunds abd1b1192e747015b00d875ba8e45e3c3697e10e6838fa5cbb16f0638c3fd3e1.
+//               Amended 2026-12-31 (STAR-331, approved with its spec; published 2026-12-31): all three. No word changes: the places already named (account page, Subscription Management page) are links to Starship. Same day as STAR-330, so the date and the newest PRIVACY_VERSIONS entry's date stay. Previously approved hashes: terms 1a474e78cc54584947946528a6c40b2c14b7cc948c904f9468641324a5a7cded, privacy 146beca7f4dfe0a50eee3f7c83195a1e4122d55d76139c297b1fcb82ddfc2614, refunds abd1b1192e747015b00d875ba8e45e3c3697e10e6838fa5cbb16f0638c3fd3e1.
+//               Amended 2026-12-31 (STAR-334, approved with its spec; NOT YET PUBLISHED: needs the storefront deploy and the gate re-approval in one sitting): all three. Terms and Refunds: the yearly reminder names its condition, and cancel says where each plan is cancelled. Terms: sign-in is with Google or a Nostr key. Privacy: help-desk tickets have no fixed period, and the Polar row names amount and dates. Privacy and Refunds: Starship account data goes first, then each product is asked to delete its data. Same day as STAR-330 and STAR-331, so the date and the newest PRIVACY_VERSIONS entry's date stay. Previously approved hashes: terms cb9e2b2799140aceea82e7f04467c34956dfe0f552d1a9669caedd9e7dfd3c29, privacy 200070c59a3c05dc66a4b0ac32e38c892bb9bdf0d38d5c7886fff0a1e0631687, refunds cc49dc02cfe0b5c13ed4b8371cbd9a07ad1ee9cb5f6599a78b5b0f2a21e5bdd0.
 //   both      : /legal/<name>.txt is the same document as the HTML page, deterministic, text/plain.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -82,16 +83,16 @@ const PRELAUNCH_SOURCE_SHA: Record<(typeof KEYS)[number], string> = {
 // The approved launch text, as legal_hash sees the served /legal/<name>.txt. Changing the wording changes these:
 // that is the point. Re-approve, then update the hashes here and on production Starship (deploy/DEPLOY.md, Launch day).
 const APPROVED_LAUNCH_HASH: Record<(typeof KEYS)[number], string> = {
-	terms: 'cb9e2b2799140aceea82e7f04467c34956dfe0f552d1a9669caedd9e7dfd3c29',
-	privacy: '200070c59a3c05dc66a4b0ac32e38c892bb9bdf0d38d5c7886fff0a1e0631687',
-	refunds: 'cc49dc02cfe0b5c13ed4b8371cbd9a07ad1ee9cb5f6599a78b5b0f2a21e5bdd0'
+	terms: '6cae25cee0f94a97e2a2fc26277ca1fb5c13fbcaf955a5ac29f22b64b8c06fcc',
+	privacy: '82a773f581630fb6435e418d62ca6f374405787731da096918d0fbe4b832d87a',
+	refunds: 'a309be063c2541e449f0fab0a18c6bc2903590c8d51bad6712bacff9eda99716'
 };
 
 // Privacy versions, oldest first (see the guard test in 'launched state').
 const PRIVACY_VERSIONS: { date: string; body: string }[] = [
 	{ date: '2026-12-01', body: 'ef69c52955af827ef1c3827733d28294ae9bc18735e6765e2c96b84db9b52eb5' }, // 695063d, STAR-305
 	{ date: '2026-12-11', body: '99cf484a1fc60c89406e951713bbeca43d441be4d65df92883fc70486a81bf3c' }, // STAR-319, PR 354 + 362 wording
-	{ date: '2026-12-31', body: '654cd79075651f8e99bc105f360dc2c68d487bf2a6a8ddad12414df18765b23e' } // STAR-330 name, then STAR-331 links, same day
+	{ date: '2026-12-31', body: '41818a8cd0bc0c52fe0c4ef626a5557d67aee35c939dc5870217bc6b19223532' } // STAR-330 name, STAR-331 links, then STAR-334 sentences, same day
 ];
 
 const textOf = (state: 'prelaunch' | 'launched', k: (typeof KEYS)[number]) =>

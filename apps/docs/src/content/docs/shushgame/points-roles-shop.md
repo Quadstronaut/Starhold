@@ -1,6 +1,6 @@
 ---
 title: Points, Roles & the Shop
-description: How points are earned, what they buy, the glamour ladder, and the free name colours.
+description: How points are earned, what they buy, the glamour ladder, and the name colours.
 sidebar:
   order: 4
 ---
@@ -24,7 +24,8 @@ Check `/points me` and `/leaderboard`.
 
 ## Spending points
 
-In **#the-exchange**: `/shop` for the 21 name colours, which are free,
+In **#the-exchange**: `/shop` for the 21 name colours, which cost 300 points
+each (never money),
 lottery entries when Management opens one, or your own resurrection via
 `/redeem buyback`.
 

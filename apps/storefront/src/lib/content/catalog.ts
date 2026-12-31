@@ -315,8 +315,8 @@ export const NOT_YET = {
 	heading: { pre: 'What I don’t do', em: 'yet' },
 	sub: 'Better you read this here than find out later.',
 	items: [
-		// copy.ts home.how: "Sign in with Google ... There is no separate password."
-		'Sign-in is with a Google account only. There is no email and password sign-in.',
+		// copy.ts home.how: Starship's sign-in page offers both ways.
+		'Sign-in is with a Google account or a Nostr key. There is no email and password sign-in.',
 		// lib/site-links.ts: the phone line is voicemail only and is answered by email.
 		'No live phone support. I answer by email and through the contact form.',
 		// copy.ts home.fleet: "it does not guarantee uninterrupted availability".
@@ -333,11 +333,11 @@ export const NOT_YET = {
 // detail; every checkable line carries an evidence id where it renders.
 export const PRODUCTS_PAGE = {
 	title: 'Products · Starhold',
-	description: 'Every Starhold product: what it is, whether you can use it today, and where to open it.',
+	description: 'Starhold products: what each one is, whether you can use it today, and where to open it.',
 	eyebrow: 'Products',
 	h1: 'Products',
-	lede: 'Everything I make: what each product is, whether you can use it today, and where to open it.',
-	list: { pre: 'Every', em: 'product' },
+	lede: 'What each product here is, whether you can use it today, and where to open it.',
+	list: { pre: 'The', em: 'products' },
 	listSub: 'One line each. The status label says whether you can use it today.',
 	running: { pre: 'What is', em: 'running' },
 	runningSub: 'Each product, with its status and the address it answers on.',
@@ -348,11 +348,11 @@ export const PRODUCTS_PAGE = {
 // ── Pricing page and the account call to action ──────────────────────────────
 export const PRICING = {
 	title: 'Pricing · Starhold',
-	description: 'Every Starhold product, its free tier and its paid plans, on one page.',
+	description: 'Starhold products, their free tiers and paid plans, on one page.',
 	eyebrow: 'Pricing',
 	h1: 'Simple prices',
 	lede: 'Most products have a free tier. Paid plans use the same price steps everywhere, and you can cancel any time.',
-	tableHeading: { pre: 'Every product, one', em: 'table' },
+	tableHeading: { pre: 'Prices in one', em: 'table' },
 	packagesHeading: { pre: 'Recommended', em: 'sets' },
 	packagesSub: 'A set is a suggestion, not a product. Each line is a plan that already exists, at its own price, on its own bill.',
 	paymentHeading: { pre: 'Paying and', em: 'refunds' },
@@ -362,6 +362,6 @@ export const PRICING = {
 
 export const ACCOUNT_CTA = {
 	heading: { pre: 'Start with a free', em: 'account' },
-	body: 'One Starship account works for every product. Creating it is free and needs no card. You sign in with Google, so there is no new password.',
+	body: 'One Starship account works for every product. Creating it is free and needs no card. You sign in with Google or a Nostr key, so there is no new password.',
 	already: 'Already have an account?'
 };

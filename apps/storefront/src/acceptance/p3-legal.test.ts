@@ -25,7 +25,7 @@ const POLAR_USES_STRIPE = 'uses Stripe to process card payments';
 describe('legal pages · all three', () => {
 	for (const k of Object.keys(PAGES) as (keyof typeof PAGES)[]) {
 		// All three amended 2026-11-17 and again 2026-11-19 (operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
-		// STAR-330: all three re-dated with the sign-in product's new name.
+		// STAR-330: all three re-dated with the sign-in product's new name. STAR-331 and STAR-334 changed them on the same day.
 		const dated = '2026-12-31';
 		it(`${k}: dated ${dated}, says Starhold not Starhold Software`, () => {
 			expect(text(k)).toContain(`Last updated ${dated}`);
@@ -47,6 +47,69 @@ describe('legal pages · all three', () => {
 			expect(raw(k).match(/Stripe/g)).toHaveLength(1);
 		});
 	}
+});
+
+// STAR-334: the sentences that were not so. Facts in this repository are tied in code; facts from the products name their row in specs/STAR-334-true-statements/bugfix.md, which gives the source file and line.
+describe('legal pages · statements match the code (STAR-334)', () => {
+	// The words a reader sees: link tags add no space (templateText puts one before "." and ";").
+	const CANCEL =
+		'You can cancel at any time. A Starbot plan bought on the Starbot dashboard is cancelled from its Manage billing link, and one bought in Discord is cancelled in Discord; for a prorated refund of a dashboard plan, write to hello@starhold.dev. Other plans are cancelled on the Subscription Management page of your Starship account.';
+
+	// FR-TRUE-01. Row store-1: Starship's own yearly subscriptions, only with an address.
+	it('the yearly reminder names its condition', () => {
+		expect(text('refunds')).toContain(
+			'A yearly plan is charged once, in advance, for the next 12 months. If you bought it on Starship and your Starship account holds your email address, we email you the date and amount about 30 days before it renews.'
+		);
+		expect(text('terms')).toContain(
+			'If you bought a yearly plan on Starship and your Starship account holds your email address, we email you the renewal date and the amount about 30 days before it renews.'
+		);
+		for (const k of ['terms', 'refunds'] as const) expect(text(k)).not.toMatch(/about 30 days before (it|a yearly plan) renews,? we email/i);
+	});
+
+	// FR-TRUE-02. Row store-2: Manage billing link, refund by hand.
+	it('cancel says where each plan is cancelled, and keeps the link to the plans page', () => {
+		for (const k of ['terms', 'refunds'] as const) {
+			expect(text(k), k).toContain(CANCEL);
+			expect(raw(k), k).toContain('Other plans are cancelled on the <a href="https://starship.starhold.app/account/subscriptions">Subscription Management page</a>');
+		}
+	});
+
+	// FR-TRUE-03.
+	it('the retention summary names the exception its own table has', () => {
+		const p = text('privacy');
+		expect(raw('privacy')).toMatch(/<td>Help-desk tickets:[^<]*<\/td><td>No fixed period yet\./);
+		expect(p).toContain(
+			'We keep only what each service needs. Most data has a stated period and is then deleted automatically. Help-desk tickets have no fixed period yet; we delete them when you ask.'
+		);
+		expect(p).not.toContain('delete it automatically after that');
+	});
+	it('the Polar row agrees with the purchase record row', () => {
+		expect(raw('privacy')).toContain('<td>Purchase record: amount, date, provider reference.');
+		expect(text('privacy')).toContain('We keep the order reference, plan, amount and dates.');
+		expect(text('privacy')).not.toContain('We keep only the order reference and plan.');
+	});
+
+	// FR-TRUE-04.
+	it('the terms name both ways to sign in, as the privacy policy does', () => {
+		expect(raw('privacy')).toContain('If you sign in to Starship with a Nostr key instead of Google');
+		expect(text('terms')).toContain('Starship is how you sign in to Starhold services (with Google or a Nostr key) and manage plans, exports and deletion.');
+		expect(text('terms')).not.toContain('through Google sign-in');
+	});
+
+	// FR-TRUE-09. Row store-16: Starship removes its own rows, then queues one delete job per product.
+	it('delete now: Starship data goes first, then each product is asked; the refund rule is unchanged', () => {
+		const r = text('refunds');
+		expect(r).toContain(
+			'With no paid plan, your Starship account data is removed as soon as you confirm. With a paid plan, it is removed after 24 hours, and we refund the unused time, pro rata, less the payment processing cost. Each product is then asked to delete its data.'
+		);
+		expect(r).toContain('your Starship account data is gone when the delete runs and each product is then asked to delete its data, backups drop it within 30 days');
+		expect(r).not.toMatch(/removed from live systems|live data is gone/);
+		const p = text('privacy');
+		expect(p).toContain(
+			'Your Starship account data is gone when the delete runs: at once, after 24 hours if you have a paid plan, or at the end of your period if you chose that. Each product is then asked to delete its data, and its keys and sessions stop working when it does.'
+		);
+		expect(p).not.toMatch(/live data is gone/i);
+	});
 });
 
 describe('terms', () => {

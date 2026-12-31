@@ -108,6 +108,6 @@ describe('catalog · open source and the not-yet list', () => {
 	it('the not-yet list is short and repeats no claim the site makes elsewhere as built', () => {
 		expect(NOT_YET.items.length).toBeLessThanOrEqual(6);
 		expect(NOT_YET.items).not.toContain('One public price table.');
-		expect(NOT_YET.items.join('\n')).toMatch(/Google account only/);
+		expect(NOT_YET.items.join('\n')).toMatch(/Google account or a Nostr key/);
 	});
 });

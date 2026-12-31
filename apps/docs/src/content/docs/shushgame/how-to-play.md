@@ -27,7 +27,7 @@ freely among themselves.
   resurrection.
 - **`/redeem gauntlet`** — compose a plea of 40+ words in 10 minutes where
   *nothing* is lethal under current substring rules. Fail and you wait
-  24 hours to try again.
+  24 hours to try again. Not during the Apocalypse.
 - **Community vote** — sometimes Management lets the living vote on your soul.
 - **The Zombie Apocalypse** — mid-month, the graveyard cracks open. See
   [the Apocalypse](/shushgame/zombie-apocalypse/).
@@ -44,8 +44,8 @@ days later the favor moves on. You cannot apply. You cannot decline.
 Eight house rules govern the server — the only words that can never be
 banned. The short version: be kind, keep it PG-13, no slurs or harassment
 (no second chances), no spam, no personal info, no evading the Shush with
-alts or workarounds, purchases are 18+ and cosmetic only, and Management's
-word is final. Losing gracefully is the brand.
+alts or workarounds, and Management's word is final. Shush is free: nothing is
+for sale. Losing gracefully is the brand.
 
 *The machine remembers which words you use, by day, to choose its bans and
 crown Patient Zero. It does not store your messages.*

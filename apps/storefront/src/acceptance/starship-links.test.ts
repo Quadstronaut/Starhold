@@ -37,7 +37,7 @@ describe('FR-SF-14 /account leads to each section', () => {
 
 	it('says what the buttons do', () => {
 		expect(body).toContain(
-			'Each button below opens that part of your Starship account. Sign in with Google first if you are asked to. Write to me if something is wrong.'
+			'Each button below opens that part of your Starship account. Sign in first if you are asked to. Write to me if something is wrong.'
 		);
 	});
 });

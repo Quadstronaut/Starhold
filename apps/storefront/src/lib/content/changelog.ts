@@ -28,6 +28,13 @@ export const CHANGELOG: ChangelogEntry[] = [
 	{
 		date: '2026-12-31',
 		product: 'Starhold',
+		title: 'Terms, refunds, privacy and docs now say what the services do',
+		body: 'We corrected statements about cancelling, renewal reminders, how long data is kept, account deletion, signing in, Starbot and Shush. Prices, refunds and the way the services work did not change.',
+		link: { href: '/legal/refunds', label: 'Refund policy' }
+	},
+	{
+		date: '2026-12-31',
+		product: 'Starhold',
 		title: 'Buttons and links now take you to the page they name',
 		body: 'The account page now has a button for each part of your Starship account: plans, receipts, your data, export and delete. Places named on this site and in the docs are now links, and the forms say so when they cannot send.',
 		link: { href: '/account', label: 'Account page' }

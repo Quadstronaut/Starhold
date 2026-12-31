@@ -43,7 +43,7 @@ Tools for builders, sysadmins and teams. Each one says what it does, what it cos
 | 🛡️ | [**Umbermark**](https://serverscanner.starhold.app) | A scored hardening report for a Linux server, with a link you can share | Scans | $5 report; $5, $19 or $49 a month |
 | ✉️ | [**Zenithmark**](https://domainscanner.starhold.app) | A mail and DNS scorecard for a domain, with daily monitoring as a paid plan | Scorecard | $5 or $19 a month |
 
-Prices are in US dollars, per month unless stated. Every paid plan is also sold yearly at 10 times the monthly price. The pricing page of each service is the authority, and [starhold.dev/pricing](https://starhold.dev/pricing) lists every price on one page. The tables below were last checked against them on 2026-11-20.
+Prices are in US dollars, per month unless stated. Every paid plan except Starbot's is also sold yearly at 10 times the monthly price. The pricing page of each service is the authority, and [starhold.dev/pricing](https://starhold.dev/pricing) lists these prices on one page. The tables below were last checked against them on 2026-11-20.
 
 The **Starhold Suite** is one plan at $49 a month. It includes the middle plan of every tool. You buy it from your [Starship account](https://starship.starhold.app/account/subscriptions); single plans stay available.
 
@@ -51,7 +51,7 @@ The **Starhold Suite** is one plan at $49 a month. It includes the middle plan o
 flowchart LR
     You(["You"]) --> Store["starhold.dev<br/>pick a service"]
     Store --> Product["Solatype, Heliostat,<br/>Umbermark or Zenithmark"]
-    Product -->|Sign in| Account["Starship<br/>Google sign-in"]
+    Product -->|Sign in| Account["Starship<br/>Google or a Nostr key"]
     Account -->|Paid plan| Polar["Polar<br/>merchant of record"]
     Account -->|Any time| Data["Export your data<br/>or delete your account"]
     Polar -->|Cancel any time| Refund["Run out the period<br/>or a prorated refund"]
@@ -143,7 +143,7 @@ Starbot is free to add; Plus is $5 and Pro $19 a month, two servers each.
 
 One sign-in for every service, at [starship.starhold.app](https://starship.starhold.app).
 
-- **Google sign-in, no separate password.** By default Starhold asks Google for an identifier and nothing else: no email, no name, no picture. Sharing your email address is optional.
+- **Google or a Nostr key, no separate password.** By default Starhold asks Google for an identifier and nothing else: no email, no name, no picture. Sharing your email address is optional.
 - **Export.** Download what Starhold holds on you.
 - **Delete.** Delete your account yourself. You choose now or at the end of the paid period, and every delete asks you to confirm first.
 
@@ -152,7 +152,7 @@ One sign-in for every service, at [starship.starhold.app](https://starship.starh
 ## 💳 Billing
 
 - Paid plans are sold through [Polar](https://polar.sh), the merchant of record. Polar handles the payment and the sales tax, and uses Stripe to process cards. Starhold never sees card numbers.
-- **Cancel any time.** Run out the period you paid for, or take a prorated refund now, less the payment processing cost. There are no cancellation fees.
+- **Cancel any time.** Run out the period you paid for, or take a prorated refund now, less the payment processing cost. For a refund of a Starbot plan bought on its dashboard, write to [hello@starhold.dev](mailto:hello@starhold.dev); a Discord purchase follows Discord’s rules. There are no cancellation fees.
 - **The $5 Umbermark report** is refunded in full if it fails or is not what we described and you ask within 14 days.
 - On Solatype and Heliostat, hitting a limit stops the action: nothing upgrades without your click, and nothing is billed beyond your plan.
 - Local consumer rights still apply. The full text: [refund policy](https://starhold.dev/legal/refunds) and [terms](https://starhold.dev/legal/terms).
@@ -163,7 +163,7 @@ One sign-in for every service, at [starship.starhold.app](https://starship.starh
 
 - **No third-party trackers.** No cookie banner on the Starhold sites, because they set no cookies.
 - **We never sell data.**
-- **We keep only what each service needs,** for a stated period, then delete it.
+- **We keep only what each service needs.** Most of it is deleted after a stated period; help-desk tickets are deleted when you ask.
 - **Export and delete are self-serve** in your Starship account.
 
 The [privacy policy](https://starhold.dev/legal/privacy) has the details, and each product has its own notice for what it adds.
@@ -178,8 +178,8 @@ The [privacy policy](https://starhold.dev/legal/privacy) has the details, and ea
 | | |
 |---|---|
 | 📡 **Fleet status** | [status.starhold.fyi](https://status.starhold.fyi): whether each service is up right now |
-| 📚 **Docs** | [starhold.fyi](https://starhold.fyi): how each service works, what it supports today, where its limits are, and a dated build log |
-| 🚀 **Products** | [starhold.dev/products](https://starhold.dev/products): every service on one page |
+| 📚 **Docs** | [starhold.fyi](https://starhold.fyi): what each service does, how to get in, and a dated build log |
+| 🚀 **Products** | [starhold.dev/products](https://starhold.dev/products): what each product is and whether you can use it today |
 | 💬 **Discord** | [discord.gg/Ug8CM86Bxv](https://discord.gg/Ug8CM86Bxv): a place to hang out and ask questions |
 
 <a id="backing"></a>

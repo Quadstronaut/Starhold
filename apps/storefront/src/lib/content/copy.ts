@@ -61,6 +61,15 @@ export type Link = { label: string; href: string };
 /** One home step; `links` are the places its body names. */
 export type Step = { title: string; body: string; links?: Link[] };
 
+/** Starbot bills itself, not through Starship, so a dashboard plan is refunded by hand. */
+const STARBOT_REFUND = pick(
+	'',
+	' For a refund of a Starbot plan bought on its dashboard, write to hello@starhold.dev; a Discord purchase follows Discord’s rules.'
+);
+/** Help-desk tickets are the one row of the privacy policy with no fixed period. */
+const RETENTION =
+	'We keep only what each service needs. Most of it is deleted after a stated period; help-desk tickets are deleted when you ask.';
+
 /** Shown wherever "cancel any time" is said, once there is a plan to cancel. */
 export const cancelLink: Link | undefined = pick(undefined, {
 	label: 'Cancel or change a plan',
@@ -177,7 +186,7 @@ export const home = {
 			],
 			[
 				{ title: 'Choose a product', body: 'Pick the one you need. Each shows what it does and its price.' },
-				{ title: 'Create a free account', body: 'Sign in with Google through Starship. The first sign-in creates the account. There is no separate password.' },
+				{ title: 'Create a free account', body: 'Sign in through Starship with Google or a Nostr key. The first sign-in creates the account. There is no password.' },
 				{
 					title: 'Use it',
 					body: 'Start on the free tier, or buy a paid plan when you need more. Export your data or delete your account from your Starship account.',
@@ -245,12 +254,12 @@ export const principles: Principle[] = [
 	},
 	{
 		title: 'We never sell data.',
-		detail: 'We keep only what each service needs, for a stated period, then delete it.',
+		detail: pick('We keep only what each service needs, for a stated period, then delete it.', RETENTION),
 		link: { href: '/legal/privacy', label: 'What we keep' }
 	},
 	{
 		title: 'Cancel any time.',
-		detail: `${CHECKOUT_NOTICE} Run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the Refund Policy. Local consumer rights still apply.`,
+		detail: `${CHECKOUT_NOTICE} Run out the period or take a prorated refund now.${STARBOT_REFUND} Refunds are paid less the payment processing cost. Full details in the Refund Policy. Local consumer rights still apply.`,
 		evidence: ev('refund-policy'),
 		link: { href: '/legal/refunds', label: 'Refund policy' },
 		more: cancelLink
@@ -437,18 +446,18 @@ export const faq = {
 			q: 'Is Starship available?',
 			a: pick(
 				'Not yet. Until sign-in exists, request access through the invite form. No Sign in link appears until it works.',
-				'Yes. Sign in with Google at starship.starhold.app to manage your plans, export your data and delete your account.'
+				'Yes. Sign in with Google or a Nostr key at starship.starhold.app to manage your plans, export your data and delete your account.'
 			),
 			link: pick(undefined, { href: ACCOUNT_URL, label: 'Sign in' })
 		},
 		{
 			q: 'What do you keep?',
-			a: 'Only what each service needs, for a stated period, then it’s deleted. We never sell data. Details are in the privacy policy.',
+			a: `${pick('Only what each service needs, for a stated period, then it’s deleted.', RETENTION)} We never sell data. Details are in the privacy policy.`,
 			link: { href: '/legal/privacy', label: 'Privacy policy' }
 		},
 		{
 			q: 'How do payments and refunds work?',
-			a: `${CHECKOUT_NOTICE} Paid plans ${pick('will go', 'go')} through Polar, the seller (merchant of record), which uses Stripe to process cards. Starhold never sees card numbers. Cancel any time: run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the Refund Policy. Local consumer rights still apply.`,
+			a: `${CHECKOUT_NOTICE} Paid plans ${pick('will go', 'go')} through Polar, the seller (merchant of record), which uses Stripe to process cards. Starhold never sees card numbers. Cancel any time: run out the period or take a prorated refund now.${STARBOT_REFUND} Refunds are paid less the payment processing cost. Full details in the Refund Policy. Local consumer rights still apply.`,
 			evidence: ev('refund-policy'),
 			link: { href: '/legal/refunds', label: 'Refund policy' }
 		},
@@ -498,7 +507,7 @@ export const account = {
 	title: 'Starship · Starhold',
 	description: pick(
 		'Starship is in development. Until sign-in exists, request access through the invite form.',
-		'Sign in with Google to manage your Starhold plans, export your data and delete your account.'
+		'Sign in with Google or a Nostr key to manage your Starhold plans, export your data and delete your account.'
 	),
 	eyebrow: 'Account',
 	h1: 'Starship',
@@ -508,7 +517,7 @@ export const account = {
 			'There is no sign-in yet, and nothing on this page is a control. Until sign-in exists, request access through the invite form, and write to me if something is wrong.'
 		],
 		[
-			'Each button below opens that part of your Starship account. Sign in with Google first if you are asked to. Write to me if something is wrong.'
+			'Each button below opens that part of your Starship account. Sign in first if you are asked to. Write to me if something is wrong.'
 		]
 	),
 	/** The buttons, the first one primary. The header already has "Sign in". */
