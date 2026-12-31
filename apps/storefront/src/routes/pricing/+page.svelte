@@ -4,7 +4,7 @@
 	import Packages from '#lib/components/Packages.svelte';
 	import NotYet from '#lib/components/NotYet.svelte';
 	import AccountCta from '#lib/components/AccountCta.svelte';
-	import { serviceItems, faq } from '#lib/content/copy.js';
+	import { serviceItems, faq, cancelLink } from '#lib/content/copy.js';
 	import { AUDIENCES, PRICING } from '#lib/content/catalog.js';
 	import { SUITE_LINE } from '#lib/availability.js';
 	import { LAUNCHED, ACCOUNT_URL } from '#lib/launch.js';
@@ -89,6 +89,7 @@
 		<div class="prose">
 			<p>{payment.a}</p>
 			{#if payment.link}<p><a href={payment.link.href}>{payment.link.label} →</a></p>{/if}
+			{#if cancelLink}<p><a href={cancelLink.href} rel="noopener">{cancelLink.label} →</a></p>{/if}
 		</div>
 	</section>
 {/if}

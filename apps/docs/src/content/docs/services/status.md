@@ -41,9 +41,9 @@ The free plan's 10,000 page views in 7 days is a soft limit for each page. Nothi
 
 - **No trackers,** including on your customers' pages.
 - **Your content is never logged:** incident text, passwords, tokens and check bodies stay out of the logs.
-- **Export and delete:** from your [Starship account](https://starship.starhold.app): sign in, then export your data or delete your account.
+- **Export and delete:** from your Starship account: sign in, then [export your data](https://starship.starhold.app/account/export) or [delete your account](https://starship.starhold.app/account/delete).
 - **Hard caps, clear messages:** every limit names itself and its value.
 
 ## Cancel any time
 
-- **Paid plans** are cancelled from the Subscription Management page of your Starship account. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+- **Paid plans** are cancelled from the [Subscription Management page](https://starship.starhold.app/account/subscriptions) of your Starship account. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).

@@ -67,6 +67,8 @@ describe('launch switch', () => {
 			expect(m.labels.labelFor('account')).toBe('In development');
 			expect(m.nav.cta).toEqual({ label: 'Request an invite', href: '/invite' });
 			expect(m.copy.home.hero.ctaPrimary).toEqual({ label: 'Request an invite', href: '/invite' });
+			expect(m.copy.account.actions.map((a) => a.href)).toEqual(['/invite', '/contact']);
+			expect(m.copy.cancelLink).toBeUndefined();
 			expect(m.errors.copyFor(401).explanation).toContain('access is by invitation only');
 			expect(m.copy.comingSoon[0]).toBe('Export and delete your own data from your account.');
 			const render = m.copy.serviceItems.find((s) => s.id === 'render')!;
@@ -108,9 +110,10 @@ describe('launch switch', () => {
 			expect(nav.cta).toEqual({ label: 'Get started', href: '/#services' });
 			expect(copy.home.hero.ctaPrimary).toEqual({ label: 'Get started', href: '/#services' });
 			expect(copy.home.hero.ctaSecondary).toEqual({ label: 'Sign in', href: 'https://starship.starhold.app' });
-			expect(copy.account.cta).toEqual({ label: 'Sign in', href: 'https://starship.starhold.app' });
-			expect(copy.account.body.join(' ')).toContain('Sign in with Google at starship.starhold.app');
-			expect(errors.copyFor(401).explanation).toContain('https://starship.starhold.app');
+			expect(copy.account.actions[0]).toEqual({ label: 'Manage or cancel plans', href: 'https://starship.starhold.app/account/subscriptions' });
+			expect(copy.account.actions.map((a) => a.label)).not.toContain('Sign in');
+			expect(copy.account.body.join(' ')).toContain('Each button below opens that part of your Starship account.');
+			expect(errors.signInLine(errors.copyFor(401).explanation)).toMatchObject({ words: 'Sign in with Starship', href: 'https://starship.starhold.app/' });
 			for (const id of ['render', 'status']) {
 				const s = copy.serviceItems.find((x) => x.id === id)!;
 				expect(s.invite).toBe(false);

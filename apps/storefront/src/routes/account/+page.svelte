@@ -20,7 +20,8 @@
 		{/each}
 	</div>
 	<div class="btn-row">
-		<a class="btn btn-primary" href={account.cta.href}>{account.cta.label}</a>
-		<a class="btn btn-secondary" href={account.secondary.href}>{account.secondary.label}</a>
+		{#each account.actions as action, i (action.href)}
+			<a class={['btn', i === 0 ? 'btn-primary' : 'btn-secondary']} href={action.href}>{action.label}</a>
+		{/each}
 	</div>
 </section>

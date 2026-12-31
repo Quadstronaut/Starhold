@@ -8,7 +8,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "astro": "astro",
-    "test:fleet": "node --test tests/fleet-docs.test.mjs"
+    "test:fleet": "node --test tests/fleet-docs.test.mjs tests/dead-ends.test.mjs"
   },
   "dependencies": {
     "@astrojs/starlight": "^0.41.3",

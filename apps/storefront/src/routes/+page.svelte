@@ -114,6 +114,13 @@
 			<li class="reveal">
 				<h3>{s.title}</h3>
 				<p>{s.body}</p>
+				{#if s.links}
+					<p>
+						{#each s.links as l (l.href)}
+							<a href={l.href} rel="noopener">{l.label} →</a>{' '}
+						{/each}
+					</p>
+				{/if}
 			</li>
 		{/each}
 	</ol>
@@ -133,6 +140,9 @@
 					{p.detail}
 					{#if p.link}
 						<a href={p.link.href}>{p.link.label} →</a>
+					{/if}
+					{#if p.more}
+						<a href={p.more.href} rel="noopener">{p.more.label} →</a>
 					{/if}
 				</span>
 			</li>

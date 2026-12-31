@@ -209,7 +209,7 @@ test('/account states the real state of the account, with its chip and no form',
 	await page.goto('/account');
 	await expect(page.getByText(pick('Starship is in development.', 'One account for every Starhold service.'))).toBeVisible();
 	await expect(page.locator('main .tag')).toHaveText(pick('In development', 'Open'));
-	await expect(page.locator('main .btn-primary')).toHaveText(pick('Request an invite', 'Sign in'));
-	await expect(page.locator('main .btn-primary')).toHaveAttribute('href', pick('/invite', ACCOUNT_URL));
+	await expect(page.locator('main .btn-primary')).toHaveText(pick('Request an invite', 'Manage or cancel plans'));
+	await expect(page.locator('main .btn-primary')).toHaveAttribute('href', pick('/invite', `${ACCOUNT_URL}/account/subscriptions`));
 	await expect(page.locator('main form')).toHaveCount(0);
 });

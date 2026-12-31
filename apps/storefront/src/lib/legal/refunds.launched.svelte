@@ -10,7 +10,7 @@
 	<p>If the report fails or isn't what we described, ask within 14 days and we refund it in full. EU/UK buyers keep their legal withdrawal rights.</p>
 
 	<h2>Subscriptions</h2>
-	<p>A monthly plan renews automatically each month, and a yearly plan once a year on the date you started it, until you cancel. A yearly plan is charged once, in advance, for the next 12 months, and about 30 days before it renews we email you the date and the amount. Moving up takes effect at once: when you upgrade to a higher plan (a higher tier, monthly to yearly, or the Starhold Suite in place of plans it covers), the new plan is charged in full and starts that day, and once that payment goes through we end your old plan and refund its unused part pro rata, with nothing held back. To move from yearly to monthly, cancel your plan, then start the monthly one once it has ended. You can cancel at any time on the Subscription Management page of your Starship account. You choose how to end a plan, and there are no cancellation fees. Cancelling and deleting your account are two separate actions. A plan bought inside Discord is refunded under Discord's rules, through Discord.</p>
+	<p>A monthly plan renews automatically each month, and a yearly plan once a year on the date you started it, until you cancel. A yearly plan is charged once, in advance, for the next 12 months, and about 30 days before it renews we email you the date and the amount. Moving up takes effect at once: when you upgrade to a higher plan (a higher tier, monthly to yearly, or the Starhold Suite in place of plans it covers), the new plan is charged in full and starts that day, and once that payment goes through we end your old plan and refund its unused part pro rata, with nothing held back. To move from yearly to monthly, cancel your plan, then start the monthly one once it has ended. You can cancel at any time on the <a href="https://starship.starhold.app/account/subscriptions">Subscription Management page</a> of your Starship account. You choose how to end a plan, and there are no cancellation fees. Cancelling and deleting your account are two separate actions. A plan bought inside Discord is refunded under Discord's rules, through Discord.</p>
 
 	<h3>Cancel</h3>
 	<p>Cancel stops renewal. Your account and your data stay. You choose:</p>
@@ -21,7 +21,7 @@
 	<p>If you are in the EU or UK, you may also withdraw from a new subscription within 14 days of buying it. Tell us, and we refund the unused part of the period with nothing held back.</p>
 
 	<h3>Delete your account</h3>
-	<p>You can delete your account yourself from the account page. If you cannot, write to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> and we will do it within one month.</p>
+	<p>You can delete your account yourself from the <a href="https://starship.starhold.app/account/delete">account page</a>. If you cannot, write to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> and we will do it within one month.</p>
 	<p>You choose when it happens:</p>
 	<ul>
 		<li><strong>Delete now.</strong> With no paid plan, your account and data are removed from live systems as soon as you confirm. With a paid plan, they are removed after 24 hours, and we refund the unused time, pro rata, less the payment processing cost.</li>

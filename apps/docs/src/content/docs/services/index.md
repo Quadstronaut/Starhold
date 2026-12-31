@@ -24,6 +24,6 @@ The Starhold Suite is one plan at $49 a month. It includes the middle plan of ev
 
 ## Getting in
 
-Sign in with [Starship](https://starship.starhold.app) with Google. Free tiers are open. Paid plans are on sale. These rules apply to every purchase. Questions: use the contact form at [starhold.dev/contact](https://starhold.dev/contact) or write to [hello@starhold.dev](mailto:hello@starhold.dev).
+Sign in with [Starship](https://starship.starhold.app) with Google. Free tiers are open. Paid plans are on sale. These rules apply to every purchase. Full details in the [Refund Policy](https://starhold.dev/legal/refunds). Questions: use the contact form at [starhold.dev/contact](https://starhold.dev/contact) or write to [hello@starhold.dev](mailto:hello@starhold.dev).
 
 Whether each service is up right now: [Fleet status](https://status.starhold.fyi).

@@ -80,6 +80,35 @@ describe.each(PAGES)('/peridot/$slug', ({ slug, Page, title, other, otherTitle }
 	});
 });
 
+// STAR-331 (FR-PER-04): the addresses the pages print are links, and the printed words do not change.
+describe('addresses in the Peridot pages are links', () => {
+	const anchors = (html: string) => [...html.matchAll(/<a href="([^"]*)">([^<]*)<\/a>/g)].map((m) => [m[1], m[2]]);
+
+	it('links a starhold.dev address to the same path here, and an email address with mailto:', () => {
+		expect(anchors(markdownToHtml('Email: hello@starhold.dev. Website: https://starhold.dev'))).toEqual([
+			['mailto:hello@starhold.dev', 'hello@starhold.dev'],
+			['/', 'https://starhold.dev']
+		]);
+		expect(anchors(markdownToHtml('The form at https://starhold.dev/peridot/feedback. Read https://starhold.dev/peridot/privacy now.'))).toEqual([
+			['/peridot/feedback', 'https://starhold.dev/peridot/feedback'],
+			['/peridot/privacy', 'https://starhold.dev/peridot/privacy']
+		]);
+	});
+
+	it('leaves other addresses and look-alikes as text', () => {
+		for (const text of ['wss:// relays, https:// Google', 'https://starhold.dev.example.com', 'https://starhold.devx', 'https://example.com'])
+			expect(anchors(markdownToHtml(text)), text).toEqual([]);
+	});
+
+	it.each(PAGES)('/peridot/$slug prints no starhold.dev or email address outside a link', ({ slug, Page }) => {
+		const { body } = render(Page);
+		const md = readFileSync(mdPath(slug), 'utf8');
+		const printed = md.match(/https:\/\/starhold\.dev[a-z/-]*|[a-z]+@starhold\.dev/g) ?? [];
+		expect(anchors(body).filter(([, text]) => /https:|@/.test(text)).map(([, text]) => text)).toEqual(printed);
+		expect(decode(body.replace(/<a\b[^>]*>[\s\S]*?<\/a>/g, ''))).not.toMatch(/https:\/\/starhold\.dev|@starhold\.dev/);
+	});
+});
+
 describe('Markdown subset', () => {
 	it('keeps bold as <strong> and escapes angle brackets', () => {
 		expect(markdownToHtml('**Circles (optional).** Settings > Data')).toBe('<p><strong>Circles (optional).</strong> Settings &gt; Data</p>');

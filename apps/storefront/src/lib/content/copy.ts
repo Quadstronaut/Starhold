@@ -56,6 +56,17 @@ export type TermLine = {
 	evidence?: string;
 };
 
+/** A link to a place a sentence names. */
+export type Link = { label: string; href: string };
+/** One home step; `links` are the places its body names. */
+export type Step = { title: string; body: string; links?: Link[] };
+
+/** Shown wherever "cancel any time" is said, once there is a plan to cancel. */
+export const cancelLink: Link | undefined = pick(undefined, {
+	label: 'Cancel or change a plan',
+	href: `${ACCOUNT_URL}/account/subscriptions`
+});
+
 export type Feature = {
 	id: string;
 	eyebrow: string;
@@ -158,7 +169,7 @@ export const home = {
 	how: {
 		eyebrow: 'Access',
 		h2: { pre: 'Access should be clear before you', em: pick('ask', 'start') },
-		steps: pick(
+		steps: pick<Step[]>(
 			[
 				{ title: 'Choose a service', body: 'Pick the one you need. Each shows whether you can use it today. Open services need no invite.' },
 				{ title: 'Request an invite', body: "Give me an email and the service you want. A line about your use helps but isn't required." },
@@ -167,7 +178,14 @@ export const home = {
 			[
 				{ title: 'Choose a product', body: 'Pick the one you need. Each shows what it does and its price.' },
 				{ title: 'Create a free account', body: 'Sign in with Google through Starship. The first sign-in creates the account. There is no separate password.' },
-				{ title: 'Use it', body: 'Start on the free tier, or buy a paid plan when you need more. Manage plans, export your data or delete your account from your Starship account.' }
+				{
+					title: 'Use it',
+					body: 'Start on the free tier, or buy a paid plan when you need more. Export your data or delete your account from your Starship account.',
+					links: [
+						{ label: 'Export your data', href: `${ACCOUNT_URL}/account/export` },
+						{ label: 'Delete your account', href: `${ACCOUNT_URL}/account/delete` }
+					]
+				}
 			]
 		)
 	},
@@ -213,7 +231,9 @@ export type Principle = {
 	detail: string;
 	/** Evidence id when the claim is checkable. */
 	evidence?: string;
-	link?: { href: string; label: string };
+	link?: Link;
+	/** A second place the pledge names. */
+	more?: Link;
 };
 
 export const principles: Principle[] = [
@@ -232,7 +252,8 @@ export const principles: Principle[] = [
 		title: 'Cancel any time.',
 		detail: `${CHECKOUT_NOTICE} Run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the Refund Policy. Local consumer rights still apply.`,
 		evidence: ev('refund-policy'),
-		link: { href: '/legal/refunds', label: 'Refund policy' }
+		link: { href: '/legal/refunds', label: 'Refund policy' },
+		more: cancelLink
 	}
 ];
 
@@ -487,11 +508,23 @@ export const account = {
 			'There is no sign-in yet, and nothing on this page is a control. Until sign-in exists, request access through the invite form, and write to me if something is wrong.'
 		],
 		[
-			'Sign in with Google at starship.starhold.app. From there you manage your plans, export your data and delete your account. Write to me if something is wrong.'
+			'Each button below opens that part of your Starship account. Sign in with Google first if you are asked to. Write to me if something is wrong.'
 		]
 	),
-	cta: pick({ label: 'Request an invite', href: '/invite' }, { label: 'Sign in', href: ACCOUNT_URL }),
-	secondary: { label: 'Contact', href: '/contact' }
+	/** The buttons, the first one primary. The header already has "Sign in". */
+	actions: [
+		...pick<Link[]>(
+			[{ label: 'Request an invite', href: '/invite' }],
+			[
+				{ label: 'Manage or cancel plans', href: `${ACCOUNT_URL}/account/subscriptions` },
+				{ label: 'Receipts and refunds', href: `${ACCOUNT_URL}/account/billing` },
+				{ label: 'What Starhold holds', href: `${ACCOUNT_URL}/data` },
+				{ label: 'Export my data', href: `${ACCOUNT_URL}/account/export` },
+				{ label: 'Delete account', href: `${ACCOUNT_URL}/account/delete` }
+			]
+		),
+		{ label: 'Contact', href: '/contact' }
+	] as Link[]
 };
 
 // ── Contact ──────────────────────────────────────────────────────────────────

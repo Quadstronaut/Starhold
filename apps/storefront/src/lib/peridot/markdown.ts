@@ -7,12 +7,20 @@
 
 const escapeHtml = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
-/** Inline: escape first, then turn **bold** into <strong>. */
+// This site's own address and email addresses, as the pages print them. A dot that ends the sentence
+// stays outside the link; a longer host name (starhold.dev.example) is not this site.
+const ADDRESS = /https:\/\/starhold\.dev(\/[A-Za-z0-9/-]*)?(?![A-Za-z0-9-]|\.[A-Za-z0-9])|[A-Za-z0-9.+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)+/g;
+
+/** Link an address: the same path on this site, or mailto:. The printed words stay. */
+const linkAddresses = (html: string) =>
+	html.replace(ADDRESS, (found, path) => `<a href="${found.startsWith('https:') ? (path ?? '/') : `mailto:${found}`}">${found}</a>`);
+
+/** Inline: escape first, then link the addresses and turn **bold** into <strong>. */
 export function inline(text: string): string {
 	if (/[*_`[\]]/.test(text.replace(/\*\*/g, ''))) {
 		throw new Error(`Unsupported Markdown inline syntax in: ${text.slice(0, 60)}`);
 	}
-	return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+	return linkAddresses(escapeHtml(text)).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
 }
 
 export function markdownToHtml(md: string): string {

@@ -55,7 +55,8 @@ describe('Section content (rendered directly)', () => {
 		expect(dlText).toContain('The direct download is not available yet.');
 		expect(dl.body).not.toMatch(/<(img|script|form|iframe|link|style)\b/i);
 		expect(dl.body).not.toMatch(/\.(png|jpg|svg|webp|ico)/i);
-		expect(dl.body.match(/<a\b/g) ?? []).toHaveLength(0);
+		// the one link on the page is our own mail address (STAR-331: a named address is a link)
+		expect(dl.body.match(/<a\b[^>]*>/g)).toEqual(['<a href="mailto:hello@starhold.dev">']);
 	});
 
 	it('uses no em dash or exclamation mark', () => {

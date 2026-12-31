@@ -1,5 +1,6 @@
 <script lang="ts">
 	// DysonSphere "notify me" form: email only, posts to /api/dysonsphere (Q48/Q66).
+	import { onMount } from 'svelte';
 	import { formNotices } from '#lib/content/copy.js';
 	import FormNotice from './FormNotice.svelte';
 
@@ -7,6 +8,11 @@
 	let website = $state(''); // honeypot — humans never fill it
 	let status = $state<'idle' | 'busy' | 'sent' | 'error'>('idle');
 	let errorMsg = $state('');
+	// The server sends the button disabled: without the page script a press would drop the typed text.
+	let ready = $state(false);
+	onMount(() => {
+		ready = true;
+	});
 
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
@@ -39,11 +45,12 @@
 			<input type="email" bind:value={email} required maxlength="254" autocomplete="email" />
 		</label>
 		<input class="hp" type="text" bind:value={website} name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-		<button class="btn btn-primary" disabled={status === 'busy'}>
+		<button class="btn btn-primary" disabled={!ready || status === 'busy'}>
 			{status === 'busy' ? 'Sending…' : formNotices.dysonsphere.cta}
 		</button>
 		{#if status === 'error'}<p class="err">{errorMsg}</p>{/if}
 	</form>
+	<noscript><p>JavaScript is off, so this form cannot send. Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a> instead.</p></noscript>
 {/if}
 <FormNotice lines={[formNotices.dysonsphere.notice]} />
 

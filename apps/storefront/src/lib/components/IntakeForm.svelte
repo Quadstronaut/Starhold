@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { onMount } from 'svelte';
+
 	type Choice = { id: string; label: string };
 	let {
 		kind,
@@ -26,6 +28,11 @@
 	let website = $state(''); // honeypot — visually hidden, humans never fill it
 	let status = $state<'idle' | 'busy' | 'sent' | 'error'>('idle');
 	let errorMsg = $state('');
+	// The server sends the button disabled: without the page script a press would drop the typed text.
+	let ready = $state(false);
+	onMount(() => {
+		ready = true;
+	});
 
 	async function submit(e: SubmitEvent) {
 		e.preventDefault();
@@ -91,11 +98,12 @@
 			autocomplete="off"
 			aria-hidden="true"
 		/>
-		<button class="btn btn-primary" disabled={status === 'busy'}>
+		<button class="btn btn-primary" disabled={!ready || status === 'busy'}>
 			{status === 'busy' ? 'Sending…' : cta}
 		</button>
 		{#if status === 'error'}<p class="err">{errorMsg}</p>{/if}
 	</form>
+	<noscript><p>JavaScript is off, so this form cannot send. Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a> instead.</p></noscript>
 {/if}
 
 <style>

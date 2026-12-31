@@ -119,7 +119,7 @@
 		<li>Backups drop it within 30 days.</li>
 		<li>Only the bare purchase record (amount, date, provider reference, no content) is kept, as tax law requires, for up to 7 years.</li>
 	</ol>
-	<p>You can export and delete your data yourself from the account page. If you cannot, write to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> and we will do it within one month. Every destructive action asks you to confirm first.</p>
+	<p>You can export and delete your data yourself from the <a href="https://starship.starhold.app/data">account page</a>. If you cannot, write to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> and we will do it within one month. Every destructive action asks you to confirm first.</p>
 
 	<h2>8. The contact form and DysonSphere notice</h2>
 	<p>Your message is encrypted with a public key before it is stored; only an offline key held by the operator can read it. Discord receives only the ticket number, in a short notice reading "New message #id", with no message body and no email address. We delete the stored message 90 days after we close the conversation, and never later than 12 months after we received it. Our backups drop it within 30 days after that. Discord keeps its own copy of the short notice under its policy. Please do not send passwords or secrets in a message.</p>
@@ -139,7 +139,7 @@
 		<li>give you your data in a portable format;</li>
 		<li>stop relying on your consent.</li>
 	</ul>
-	<p>Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>, or to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> for export and delete if you cannot do them from the account page. We answer within one month. We may need to confirm it is you, and we will not ask for more than we need. We make no decisions about you by automated means that have legal or similar effects.</p>
+	<p>Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>, or to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> for export and delete if you cannot do them from the <a href="https://starship.starhold.app/data">account page</a>. We answer within one month. We may need to confirm it is you, and we will not ask for more than we need. We make no decisions about you by automated means that have legal or similar effects.</p>
 	<p>If you are unhappy with our answer, you can complain to your local data protection authority, or in the United States to the Arizona Attorney General. We would like the chance to fix it first.</p>
 
 	<h2>11. Children</h2>

@@ -39,5 +39,5 @@
 <ol>
 	<li>File checksum. On Windows, in PowerShell: <code>Get-FileHash peridot-*.apk</code>. On Linux or Mac: <code>sha256sum peridot-*.apk</code>. The result must equal the SHA-256 shown above.</li>
 	<li>Signer. With the Android SDK build tools: <code>apksigner verify --print-certs peridot-*.apk</code>. The signer SHA-256 must equal the certificate fingerprint above.</li>
-	<li>If either does not match, do not install the file, and tell us at hello@starhold.dev.</li>
+	<li>If either does not match, do not install the file, and tell us at <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>.</li>
 </ol>

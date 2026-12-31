@@ -15,11 +15,11 @@ Solatype was called Render until 2026-11-14. Only the name changed: the address,
 
 ## How to get in
 
-Sign in with [Starship](https://starship.starhold.app), then use the API on the free tier or buy a paid plan. The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase.
+Sign in with [Starship](https://starship.starhold.app), then use the API on the free tier or [buy a paid plan](https://starship.starhold.app/account/subscriptions). The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase.
 
 ## Using the API
 
-1. Sign in, then create an API key on your dashboard. The key is shown once.
+1. Sign in, then create an API key on [your dashboard](https://render.starhold.app/dashboard). The key is shown once.
 2. Send a `POST` with `Authorization: Bearer YOUR_API_KEY` and a JSON body to `https://render.starhold.app/v1/og`, `/v1/pdf` or `/v1/screenshot`. The file comes back as the response body.
 3. Errors come back as JSON with a code. Use a client timeout of 35 seconds: a render may wait up to 10 seconds for a free slot and then run for up to 20.
 
@@ -41,10 +41,10 @@ A cache hit and a failed request are not counted. Allowances reset on the first 
 
 - **Your content is not kept:** the pages, HTML and images you render live in a cache for at most 24 hours. Logs hold no page content, URL paths, queries or parameter values.
 - **No trackers.**
-- **Export and delete:** from your [Starship account](https://starship.starhold.app): sign in, then export your data or delete your account.
+- **Export and delete:** from your Starship account: sign in, then [export your data](https://starship.starhold.app/account/export) or [delete your account](https://starship.starhold.app/account/delete).
 - **Hard limits, clear errors:** over a limit you get a 4xx with the limit named. No plan jumps the queue; plans differ in how many renders run at once.
 - **No surprise charges:** at your allowance renders stop; nothing upgrades without your click.
 
 ## Cancel any time
 
-- **Cancel** from the Subscription Management page of your Starship account: run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+- **Cancel** from the [Subscription Management page](https://starship.starhold.app/account/subscriptions) of your Starship account: run out the period or take a prorated refund now. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
