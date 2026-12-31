@@ -21,35 +21,43 @@ Source: [github.com/Quadstronaut/QuadClicker](https://github.com/Quadstronaut/Qu
 
 | Platform | Release status | Notes |
 |---|---|---|
-| Windows x64 | **v0.1.1 — shipped** | Self-contained single-file EXE, no .NET install required |
-| macOS | **Unreleased** — builds and unit tests pass in CI, never run by a person | Compiled and unit-tested on a GitHub macOS runner; never launched on a real Mac, unsigned, no download |
-| Linux | **Unreleased** — build verified, no package yet | Verified on Ubuntu 24.04 (Qt 6.4.2); no `.deb` / AppImage published yet |
+| Windows x64 | **v0.2.3, released** | Portable zip or single EXE, no .NET install required. Also installs with Scoop |
+| Linux x86_64 | **v0.2.3, released** | `.deb`, `.rpm`, AppImage and tarball, plus signed apt and dnf repositories |
+| macOS (Apple Silicon) | **v0.2.3, preview** | Unsigned zip. Builds and tests in CI, never used on a physical Mac |
 
 ---
 
 ## Install
 
+Downloads are on [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/releases/latest), with a `SHA256SUMS.txt` to check them against. No QuadClicker binary is code-signed.
+
 ### Windows
 
-Download `QuadClicker.exe` from [GitHub Releases](https://github.com/Quadstronaut/QuadClicker/releases/latest) and run it — no installer, no .NET runtime required (self-contained single-file build). Minimum OS: Windows 10 22H2.
+With Scoop:
 
-**SmartScreen note:** The binary is currently unsigned. Windows SmartScreen will show "Windows protected your PC" on first launch. Click **More info → Run anyway**. An Authenticode certificate is in progress; see [CODE_SIGNING.md](https://github.com/Quadstronaut/QuadClicker/blob/master/CODE_SIGNING.md).
+```powershell
+scoop bucket add quadclicker https://github.com/Quadstronaut/QuadClicker
+scoop install quadclicker/quadclicker
+```
 
-**Package managers (in flight — not yet published):**
+Or download `QuadClicker.exe` or the zip and run it. There is no installer. Minimum OS: Windows 10 22H2.
 
-| Channel | Command once live |
-|---|---|
-| Chocolatey | `choco install quadclicker` |
-| Scoop | `scoop install quadclicker` |
-| winget | `winget install Quadstronaut.QuadClicker` |
+**SmartScreen note:** Windows SmartScreen may show "Windows protected your PC" on first launch. Click **More info**, then **Run anyway**. On Windows 11, Smart App Control can block unsigned apps outright. See [CODE_SIGNING.md](https://github.com/Quadstronaut/QuadClicker/blob/master/CODE_SIGNING.md).
 
-### macOS
-
-No release yet. Planned: direct DMG download and a Homebrew cask. Accessibility permission will be required (for `CGEventPost` and global hotkeys).
+winget and Chocolatey are not offered yet.
 
 ### Linux
 
-No package yet. Build from source — see the [Building-from-Source](https://github.com/Quadstronaut/QuadClicker/wiki/Building-from-Source) wiki page.
+```bash
+sudo apt install ./quadclicker_0.2.3_amd64.deb      # Ubuntu 24.04 or newer, Debian 13
+sudo dnf install ./quadclicker-0.2.3-1.x86_64.rpm   # Fedora
+```
+
+The apt and dnf repository setup, the AppImage and the extra Wayland step are in the [README](https://github.com/Quadstronaut/QuadClicker#readme). The AUR package is not published.
+
+### macOS
+
+Download `QuadClicker-0.2.3-macos-arm64.zip` and move `QuadClicker.app` to `/Applications`. Gatekeeper blocks the first launch: right-click the app and choose **Open**. Accessibility permission is required. Intel Macs and Homebrew are not covered.
 
 ---
 
@@ -65,13 +73,15 @@ Choose **Delay** (how long to wait between clicks) or **Frequency** (clicks per 
 
 ### Mouse button and click type
 
-Left, Right, or Middle — with Single or Double click. Double-click uses the OS double-click interval.
+Left, Right, or Middle — with Single or Double click. A double-click counts as one click toward the rate and the stop limits.
 
 ### Location modes
 
 - **Current cursor** — click wherever the cursor is
 - **Fixed XY** — set a coordinate (`--location x,y` in CLI, or type it in the GUI)
 - **Visual picker** — click anywhere on screen in the GUI to capture coordinates
+
+On Linux Wayland, only the current cursor position works.
 
 ### Stop conditions
 
@@ -88,13 +98,13 @@ Start and stop hotkeys are independently configurable, global (fire when the app
 **Platform notes:**
 
 - **Windows** — Win32 `RegisterHotKey`; no special permissions required
-- **macOS** — Requires Accessibility permission in System Settings; the macOS app builds in CI but has never been run on a real Mac, so this is taken from the Swift source
+- **macOS** — Requires Accessibility permission in System Settings; the macOS app has never been used on a physical Mac, so this is taken from the Swift source
 - **Linux (X11)** — `XGrabKey` on X11; works on any X session
-- **Linux (Wayland)** — Global hotkeys are **not supported**. `HotkeyManager` detects Wayland at startup and disables itself entirely. **There is no KDE D-Bus fallback** — the X11 path is the only implementation. Use the Start/Stop button or the system tray instead. XWayland does work (hotkeys function normally under XWayland's X11 compatibility layer)
+- **Linux (Wayland)** — Global hotkeys are **not supported**. Use the Start/Stop button or the system tray instead
 
 ### System tray and persistence
 
-QuadClicker minimizes to the system tray. All settings are saved automatically on exit and restored on launch.
+Windows and Linux hide to the system tray on minimize. On macOS the window goes to the Dock and the app also has a menu bar item. All settings are saved automatically on exit and restored on launch.
 
 | Platform | Settings path |
 |---|---|
@@ -106,7 +116,7 @@ QuadClicker minimizes to the system tray. All settings are saved automatically o
 
 ## CLI quick reference
 
-When any flag other than `--minimized`, `--no-update-check`, or `--post-update` is passed, QuadClicker runs headless with no GUI.
+When any argument other than `--minimized`, `--no-update-check`, or `--post-update` is passed, QuadClicker runs headless with no GUI.
 
 | Flag | Default | Description |
 |---|---|---|
@@ -117,6 +127,9 @@ When any flag other than `--minimized`, `--no-update-check`, or `--post-update` 
 | `--stop-after-clicks <n>` | `0` (unlimited) | Stop after N clicks |
 | `--stop-after-seconds <n>` | `0` (unlimited) | Stop after N seconds |
 | `--idle-wait <n>` | `0` (disabled) | Wait for N seconds of system idle before starting |
+| `--no-gui` | off | Force headless mode |
+| `--no-update-check` | off | Skip the launch-time update check (Windows only) |
+| `--check-update` | — | Check for an update, print the result and exit (Windows only) |
 | `--minimized` | off | Launch GUI minimized to tray (not CLI mode) |
 | `--version` / `-v` | — | Print version and exit |
 | `--help` / `-h` | — | Print usage and exit |

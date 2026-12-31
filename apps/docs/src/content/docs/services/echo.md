@@ -197,13 +197,13 @@ try { Invoke-RestMethod https://echo.starhold.app/status/503/plain } catch { $_.
 |---|---|
 | `/ip` | Your public IP address. JSON also says whether it is IPv4 or IPv6 |
 | `/ua` | Your user agent |
-| `/headers` | The request headers Echo received. The values of `Cookie` and `Authorization` are hidden, and headers that Starhold's own server adds for Echo (names starting `X-Echo-`) are left out |
+| `/headers` | The request headers Echo received. The values of `Cookie`, `Authorization` and `Proxy-Authorization` are hidden, and headers with names starting `X-Echo-` or `X-Forwarded-` are left out |
 | `/tls` | TLS version, cipher, protocol and HTTP version of your connection |
 | `/time` | Current UTC time. JSON adds Unix seconds and milliseconds |
 | `/uuid` | A fresh random version 4 UUID |
 | `/status/<code>` | Answers with that HTTP status, to test how a client handles errors. Safe codes only (200 to 204, 400 to 406, 408 to 410, 418, 422, 429, 451, 500 to 504). It never redirects |
 
-Each service has three forms: `/ip` (a page in a browser, plain text in a program), `/ip/plain` (plain text, one line, ending in a newline) and `/ip/json` (one JSON object). A program that asks for `/ip` with no `/plain` still gets plain text, because only browsers ask for a web page. Use the explicit `/plain` and `/json` forms in scripts.
+Each service has three forms: `/ip` (a page in a browser, plain text in a program), `/ip/plain` (plain text ending in a newline: one line, or one line per header for `/headers`) and `/ip/json` (one JSON object). A program that asks for `/ip` with no `/plain` still gets plain text, because only browsers ask for a web page. Use the explicit `/plain` and `/json` forms in scripts.
 
 ## Limits
 

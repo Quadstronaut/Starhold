@@ -20,7 +20,7 @@ Starhold hosts and operates these services for people who care where their data 
 
 ## Starhold Suite
 
-The Starhold Suite is one plan at $49 a month. It includes the middle plan of every tool: Umbermark Pro, Zenithmark Monitor 5, Heliostat MSP, Solatype Pro, and Starbot Pro (two servers). You buy it from the [Starship page](https://starship.starhold.app/account/subscriptions). Single plans stay available.
+The Starhold Suite is one plan at $49 a month. It includes the middle plan of every tool: Umbermark Pro, Zenithmark Monitor 5, Heliostat MSP, Solatype Pro, and Starbot Pro (two servers). You buy it from the [Starship page](https://starship.starhold.app/account/subscriptions). It is also sold yearly at $490. Single plans stay available. The Umbermark, Zenithmark, Solatype and Heliostat plans can also be paid yearly, at ten times the monthly price.
 
 ## Getting in
 

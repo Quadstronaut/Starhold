@@ -16,7 +16,7 @@ always free.
 
 1. You talk in **#shushchat**. Every word is counted.
 2. At **midnight UTC**, the machine studies yesterday's ten most-used words
-   and bans one at random. The decree lands in **#daily-decree**; the full
+   and bans one at random, preferring words related to the day's conversation topic. The decree lands in **#daily-decree**; the full
    list of banned words lives in **#kill-list**.
 3. The banned list only grows. Every day of the round is deadlier than the
    last.

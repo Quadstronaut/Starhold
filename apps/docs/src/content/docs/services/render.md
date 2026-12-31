@@ -15,7 +15,7 @@ Solatype was called Render until 2026-11-14. Only the name changed: the address,
 
 ## How to get in
 
-Sign in with [Starship](https://starship.starhold.app), then use the API on the free tier or [buy a paid plan](https://starship.starhold.app/account/subscriptions). The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase.
+Sign in with [Starship](https://starship.starhold.app), then use the API on the free tier or [buy a paid plan](https://starship.starhold.app/account/subscriptions). The four plans are Free, Hobby $5, Pro $19 and Scale $49 a month, on the [pricing page](https://render.starhold.app/pricing); Free is 50 renders a month with a small watermark. Paid plans are on sale. These rules apply to every purchase. Paid plans can also be paid yearly: Hobby $50, Pro $190, Scale $490.
 
 ## Using the API
 

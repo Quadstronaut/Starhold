@@ -19,7 +19,7 @@ Sign in with [Starship](https://starship.starhold.app) and create a status page.
 
 ## What works today
 
-A free public page with components, incidents, scheduled maintenance and monitors, plus RSS, Atom, a JSON endpoint and a badge. Monitors can take webhook and heartbeat check-ins. Pages can be password-protected. Visitors can subscribe to a page by email: we send a confirmation first and nothing more until they confirm, and every message has a one-click unsubscribe.
+A free public page with components, incidents, scheduled maintenance and monitors, plus RSS, Atom, a JSON endpoint and a badge. Monitors can take webhook and heartbeat check-ins. On Private and MSP, a page can be password-protected. Visitors can subscribe to a page by email: we send a confirmation first and nothing more until they confirm, and every message has a one-click unsubscribe.
 
 ## Plans and limits
 
@@ -47,3 +47,4 @@ The free plan's 10,000 page views in 7 days is a soft limit for each page. Nothi
 ## Cancel any time
 
 - **Paid plans** are cancelled from the [Subscription Management page](https://starship.starhold.app/account/subscriptions) of your Starship account. Refunds are paid less the payment processing cost. Full details in the [Refund Policy](https://starhold.dev/legal/refunds).
+- **Yearly billing:** Private is also $50 a year and MSP $190 a year.
