@@ -68,9 +68,10 @@
 		window.addEventListener('resize', measure);
 
 		// The link wins over the remembered choice; the remembered choice wins over the default.
+		// Opening a link shows its view but remembers nothing: only the visitor's own click in the page does.
 		const fromHash = () => {
 			const h = location.hash.slice(1);
-			if (isView(h)) choose(h, { save: true, reveal: 'always' });
+			if (isView(h)) choose(h, { reveal: 'always' });
 			return isView(h);
 		};
 		if (!fromHash()) {

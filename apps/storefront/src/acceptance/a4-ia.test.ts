@@ -186,5 +186,9 @@ describe('A4 · information architecture', () => {
 		// the two views are in the server HTML: hidden only once the script has run (no-JS shows both)
 		expect(views).toMatch(/class:off=\{enhanced && view !== 'by-audience'\}/);
 		expect(views).toMatch(/try \{\s*localStorage\.setItem/);
+		// opening a link that names a view writes nothing to the browser; only a choice made in the page is remembered
+		expect(views).toMatch(/choose\(h, \{ reveal: 'always' \}\)/);
+		expect(views).toMatch(/addEventListener\('hashchange', fromHash\)/);
+		expect(views.match(/save: true/g)).toHaveLength(2); // the click and the arrow keys
 	});
 });

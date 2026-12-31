@@ -37,10 +37,19 @@ test('products: one section per audience, a label chip on every card, every prod
 
 // Operator ruling 2026-11-19: two views of one product list, and the visitor chooses.
 test('product views: the switch shows one view, remembers it, and puts it in the link', async ({ page }) => {
-	await page.goto('/');
 	const sw = page.getByTestId('view-switch');
 	const audience = page.locator('#by-audience');
 	const everything = page.locator('#all-products');
+	// opening a link that names a view stores nothing: only a choice made in the page is remembered
+	await page.goto('/#all-products');
+	await expect(audience).toBeHidden();
+	expect(await page.evaluate(() => localStorage.length)).toBe(0);
+	// the same for a link followed while the page is open, which only changes the hash
+	await page.evaluate(() => (location.hash = 'by-audience'));
+	await expect(everything).toBeHidden();
+	expect(await page.evaluate(() => localStorage.length)).toBe(0);
+	await page.goto('/contact');
+	await page.goto('/');
 	await expect(audience).toBeVisible();
 	await expect(everything).toBeHidden();
 	await expect(sw.getByRole('link', { name: 'By who it’s for' })).toHaveAttribute('aria-current', 'true');
