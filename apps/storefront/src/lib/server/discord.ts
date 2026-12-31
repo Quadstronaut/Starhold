@@ -17,5 +17,5 @@ export async function postDiscord(webhookUrl: string, content: string): Promise<
  */
 export function noticeText(kind: string, id: number, productLabel = ''): string {
 	if (kind === 'invite') return `New invite request #${id}` + (productLabel ? ` · ${productLabel}` : '');
-	return `New message #${id}`;
+	return `Starhold: New message #${id}`;
 }

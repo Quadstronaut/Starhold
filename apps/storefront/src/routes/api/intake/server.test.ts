@@ -79,7 +79,7 @@ describe('POST /api/intake', () => {
 		expect(postDiscord).toHaveBeenCalledOnce();
 		const [url, text] = postDiscord.mock.calls[0] as any[];
 		expect(url).toBe('https://discord.test/intake');
-		expect(text).toMatch(/^New message #\d+$/);
+		expect(text).toMatch(/^Starhold: New message #\d+$/);
 		for (const pii of ['alex@example.com', 'Alex', 'bot please']) expect(text).not.toContain(pii);
 	});
 
@@ -100,7 +100,7 @@ describe('POST /api/intake', () => {
 		expect(await status(call({ ...good, kind: 'invite', product: 'unsure' }))).toBe(400);
 		await call({ ...good, kind: 'contact', product: '<script>' });
 		const [, text] = postDiscord.mock.calls[0] as any[];
-		expect(text).toMatch(/^New message #\d+$/);
+		expect(text).toMatch(/^Starhold: New message #\d+$/);
 	});
 
 	it('accepts an invite with an email and a service but no use line', async () => {
