@@ -51,6 +51,7 @@
 //               Amended 2026-12-10 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot retention: expired sign-in sessions and form security tokens are deleted within one hour after expiry; Starbot billing records are kept seven years after the account's last billing event, then deleted (STARBOT-47 retention sweep, live 2026-12-10). The DysonSphere text above ships in the same change. Previously approved privacy hash: 1f00c4bd7d201c70f9b31f867811b5785ae78b4478ecb394e1d4c72ec285aed4.
 //               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Starbot: a credential a server manager gives a paid module is stored encrypted, never shown again, used only for that module in that server, listed by name and date in the data export, and deleted with the module's data after the payment grace period or with the server's data (STARBOT-47 dashboard secrets form, PR 104); a data-sync key goes to the data source the sync is set up for. Section 6 row: Discord bot admin audit records, help-desk ticket events and the published-posts list are deleted automatically after 1 year (QNOT-7). Previously approved privacy hash: 0b17f1d9cf282b14a1df84c23348c0a2034edb76307f5c8dd4f6832dd63106b3.
 //               Amended 2026-12-11 (STAR-319, same standing rule; published with the gate re-approval in one sitting): Privacy only. Only the two `Last updated` stamps change, 2026-12-01 to 2026-12-11 (the text had changed on 2026-12-10 and 2026-12-11 without it). Guard: PRIVACY_VERSIONS pins date + date-neutral body hash together. Previously approved privacy hash: 8bf57fc9a928b71c868c6822c93deddf6d1d6dd902f5ca3ca8ec0ecaf7e4a986.
+//               Amended 2026-12-31 (STAR-330, approved by the operator 2026-12-31; published with the gate re-approval in one sitting): all three. The sign-in product's name only, "Starhold Account" to "Starship", and the dates. Previously approved hashes: terms 21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372, privacy 8fbc0a1e53d588fd4d29deae8863876e7e2563e6b355b7c4b665c0784f4f4045, refunds 41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877.
 //   both      : /legal/<name>.txt is the same document as the HTML page, deterministic, text/plain.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { createHash } from 'node:crypto';
@@ -72,23 +73,24 @@ const sha = (s: string) => createHash('sha256').update(s, 'utf8').digest('hex');
 
 // sha256 of the pre-launch page source (LF) as it stands on origin/master.
 const PRELAUNCH_SOURCE_SHA: Record<(typeof KEYS)[number], string> = {
-	terms: 'ab4ffa80499a67b737feb24277ca6c090f5cd521cbe3ad078103678b99068dac',
-	privacy: 'f580fb408c315315df0d9ab65232b5084c0f0e4fa910c8e8e089c29d1819082c',
-	refunds: '1f79596fef555af5d147845c626bce0c979d338393ee489491fb7ed9237b579b'
+	terms: '8aa1646e74c7c346a6b1e7d65f1d7891ac4dcf6b3d53cdf8da246d58cbbeb458',
+	privacy: '66adc0065a873d607bfef0029457460a200264f71e568ca0388e30f046ae2911',
+	refunds: '89a9f2257aee0430bc95e35bf54aa8d148d9b9ffa09ef58b33c306a0c91e7eec'
 };
 
 // The approved launch text, as legal_hash sees the served /legal/<name>.txt. Changing the wording changes these:
 // that is the point. Re-approve, then update the hashes here and on production Starship (deploy/DEPLOY.md, Launch day).
 const APPROVED_LAUNCH_HASH: Record<(typeof KEYS)[number], string> = {
-	terms: '21e50247c66fedaa8ce65a2e6532629f73de01779f140183914736606be6f372',
-	privacy: '8fbc0a1e53d588fd4d29deae8863876e7e2563e6b355b7c4b665c0784f4f4045',
-	refunds: '41d8837e8e4cd9a6f639a7f6776d45beee9a02c0cee93da7cf4d29a091bc6877'
+	terms: '1a474e78cc54584947946528a6c40b2c14b7cc948c904f9468641324a5a7cded',
+	privacy: '146beca7f4dfe0a50eee3f7c83195a1e4122d55d76139c297b1fcb82ddfc2614',
+	refunds: 'abd1b1192e747015b00d875ba8e45e3c3697e10e6838fa5cbb16f0638c3fd3e1'
 };
 
 // Privacy versions, oldest first (see the guard test in 'launched state').
 const PRIVACY_VERSIONS: { date: string; body: string }[] = [
 	{ date: '2026-12-01', body: 'ef69c52955af827ef1c3827733d28294ae9bc18735e6765e2c96b84db9b52eb5' }, // 695063d, STAR-305
-	{ date: '2026-12-11', body: '99cf484a1fc60c89406e951713bbeca43d441be4d65df92883fc70486a81bf3c' } // STAR-319, PR 354 + 362 wording
+	{ date: '2026-12-11', body: '99cf484a1fc60c89406e951713bbeca43d441be4d65df92883fc70486a81bf3c' }, // STAR-319, PR 354 + 362 wording
+	{ date: '2026-12-31', body: '4935742a2cc24f046d70c02789048f34ef02362a54e3013c7597ba7b05f37bd3' } // STAR-330
 ];
 
 const textOf = (state: 'prelaunch' | 'launched', k: (typeof KEYS)[number]) =>
@@ -133,8 +135,8 @@ describe('legal documents · launched state', () => {
 				expect(t, w).not.toMatch(new RegExp('\\b' + w + '\\b', 'i'));
 		});
 	}
-	// SHIP-6 (yearly plans, DRAFT held for the operator's yearly refund ruling): Terms and Refunds dated 2026-11-21.
-	const LAUNCHED_DATE: Record<(typeof KEYS)[number], string> = { terms: '2026-11-21', privacy: PRIVACY_VERSIONS[PRIVACY_VERSIONS.length - 1].date, refunds: '2026-11-21' };
+	// STAR-330 (sign-in product renamed to Starship, approved 2026-12-31): Terms and Refunds re-dated with it. Before: 2026-11-21, SHIP-6.
+	const LAUNCHED_DATE: Record<(typeof KEYS)[number], string> = { terms: '2026-12-31', privacy: PRIVACY_VERSIONS[PRIVACY_VERSIONS.length - 1].date, refunds: '2026-12-31' };
 	it('dated (LEGAL-4, SHIP-6); pre-launch keeps master\'s date', () => {
 		for (const k of KEYS) {
 			expect(textOf('launched', k)).toContain('Last updated ' + LAUNCHED_DATE[k]);
@@ -159,7 +161,7 @@ describe('legal documents · launched state', () => {
 		expect(stamps).toHaveLength(2);
 		for (const s of stamps) expect(s).toBe('Last updated ' + latest.date);
 	});	it('the privacy policy names Google as the sign-in provider', () => {
-		expect(textOf('launched', 'privacy')).toContain('Google | Sign-in provider for the Starhold Account.');
+		expect(textOf('launched', 'privacy')).toContain('Google | Sign-in provider for Starship.');
 		expect(textOf('prelaunch', 'privacy')).not.toContain('Sign-in provider');
 	});
 });

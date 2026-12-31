@@ -20,7 +20,7 @@
 	</ul>
 
 	<h3>Delete your account</h3>
-	<p>No sign-in is open today. Until Starhold Account exists, deletion is by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. These are the rules for when it opens.</p>
+	<p>No sign-in is open today. Until Starship exists, deletion is by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. These are the rules for when it opens.</p>
 	<p>You choose when it happens:</p>
 	<ul>
 		<li><strong>Delete now.</strong> After a short grace period, your account and data are removed, and we refund the unused time, pro rata.</li>

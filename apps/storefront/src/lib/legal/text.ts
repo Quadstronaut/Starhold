@@ -1,6 +1,6 @@
 // STAR-142: render a legal document to plain text, for the release gate.
 //
-// Starhold Account fetches /legal/<name>.txt hourly, normalises it (line endings,
+// Starship fetches /legal/<name>.txt hourly, normalises it (line endings,
 // trailing whitespace, outer blank lines) and compares a sha256 with the approved
 // text. So the output here is deterministic: no timestamps, no per-request data,
 // LF line endings, one trailing newline. It is made from the same component the

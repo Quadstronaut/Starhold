@@ -1,7 +1,7 @@
 <svelte:head><title>Refund Policy · Starhold</title></svelte:head>
 
 <section class="section legal">
-	<div class="label">Last updated 2026-11-21</div>
+	<div class="label">Last updated 2026-12-31</div>
 	<h1>Refund Policy</h1>
 
 	<p>Nothing here limits rights you have under the consumer law where you live.</p>
@@ -10,7 +10,7 @@
 	<p>If the report fails or isn't what we described, ask within 14 days and we refund it in full. EU/UK buyers keep their legal withdrawal rights.</p>
 
 	<h2>Subscriptions</h2>
-	<p>A monthly plan renews automatically each month, and a yearly plan once a year on the date you started it, until you cancel. A yearly plan is charged once, in advance, for the next 12 months, and about 30 days before it renews we email you the date and the amount. Moving up takes effect at once: when you upgrade to a higher plan (a higher tier, monthly to yearly, or the Starhold Suite in place of plans it covers), the new plan is charged in full and starts that day, and once that payment goes through we end your old plan and refund its unused part pro rata, with nothing held back. To move from yearly to monthly, cancel your plan, then start the monthly one once it has ended. You can cancel at any time on the Subscription Management page of your Starhold Account. You choose how to end a plan, and there are no cancellation fees. Cancelling and deleting your account are two separate actions. A plan bought inside Discord is refunded under Discord's rules, through Discord.</p>
+	<p>A monthly plan renews automatically each month, and a yearly plan once a year on the date you started it, until you cancel. A yearly plan is charged once, in advance, for the next 12 months, and about 30 days before it renews we email you the date and the amount. Moving up takes effect at once: when you upgrade to a higher plan (a higher tier, monthly to yearly, or the Starhold Suite in place of plans it covers), the new plan is charged in full and starts that day, and once that payment goes through we end your old plan and refund its unused part pro rata, with nothing held back. To move from yearly to monthly, cancel your plan, then start the monthly one once it has ended. You can cancel at any time on the Subscription Management page of your Starship account. You choose how to end a plan, and there are no cancellation fees. Cancelling and deleting your account are two separate actions. A plan bought inside Discord is refunded under Discord's rules, through Discord.</p>
 
 	<h3>Cancel</h3>
 	<p>Cancel stops renewal. Your account and your data stay. You choose:</p>
@@ -39,5 +39,5 @@
 	<h2>Billing problems</h2>
 	<p>If a charge looks wrong, write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a> first. We answer billing questions within 5 business days. You always keep your card network's chargeback rights.</p>
 
-	<p class="label">Last updated 2026-11-21.</p>
+	<p class="label">Last updated 2026-12-31.</p>
 </section>

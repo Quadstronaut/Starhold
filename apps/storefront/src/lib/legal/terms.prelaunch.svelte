@@ -4,7 +4,7 @@
 	<div class="label">Last updated 2026-10-24</div>
 	<h1>Terms of Service</h1>
 
-	<p>These are the shared rules for using Starhold: the Starhold Account and the services we run. Each product may add its own short terms on its own site. Where a product's terms and these differ for that product, the product's terms win. Our <a href="/legal/privacy">Privacy Policy</a> and <a href="/legal/refunds">Refund Policy</a> are part of this agreement.</p>
+	<p>These are the shared rules for using Starhold: Starship and the services we run. Each product may add its own short terms on its own site. Where a product's terms and these differ for that product, the product's terms win. Our <a href="/legal/privacy">Privacy Policy</a> and <a href="/legal/refunds">Refund Policy</a> are part of this agreement.</p>
 
 	<h2>1. Who you are agreeing with</h2>
 	<p>The services are provided by <strong>Copper Jerky LLC</strong>, an Arizona limited liability company doing business as Starhold ("Starhold", "we", "us"). Contact: <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>.</p>
@@ -17,7 +17,7 @@
 	<p>You must be at least 13 to use our services. To buy anything you must be 18 or older, or old enough to make a binding purchase where you live. If your local law requires a parent or guardian to consent, they must. Our Discord apps also require you to follow <a href="https://discord.com/terms" target="_blank" rel="noopener">Discord's Terms of Service</a>.</p>
 
 	<h2>4. Your account</h2>
-	<p>The Starhold Account is how you will sign in to Starhold services and manage plans, exports and deletion. No sign-in is open today; until it exists, export and delete are by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. Keep your sign-in details to yourself. You are responsible for what happens under your account. If you act for a server or organization, you confirm you are allowed to.</p>
+	<p>Starship is how you will sign in to Starhold services and manage plans, exports and deletion. No sign-in is open today; until it exists, export and delete are by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. Keep your sign-in details to yourself. You are responsible for what happens under your account. If you act for a server or organization, you confirm you are allowed to.</p>
 
 	<h2>5. What we ask of you</h2>
 	<ul>

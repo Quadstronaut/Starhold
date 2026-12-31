@@ -29,7 +29,7 @@ export const CHANGELOG: ChangelogEntry[] = [
 		date: '2026-12-31',
 		product: 'Starhold',
 		title: 'Starhold Account is now called Starship',
-		body: 'The sign-in for every Starhold product has one name now: Starship. Your account, your plans and the address stay the same, and there is nothing for you to do. The terms, the privacy policy and the refund policy still say Starhold Account; both names mean the same account.',
+		body: 'The sign-in for every Starhold product has one name now: Starship. Your account, your plans and the address stay the same, and there is nothing for you to do. The terms, the privacy policy and the refund policy use the new name too.',
 		link: { href: 'https://starship.starhold.app', label: 'Open Starship' }
 	},
 	{

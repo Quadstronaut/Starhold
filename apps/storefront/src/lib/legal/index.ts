@@ -7,7 +7,7 @@
 // pick() from ../launch chooses by the one launch switch. The HTML pages
 // (routes/legal/<name>/+page.svelte) and the plain-text endpoints
 // (routes/legal/<name>.txt/+server.ts) both read `documents` below, so the page
-// and the text served to Starhold Account's release gate cannot drift apart.
+// and the text served to Starship's release gate cannot drift apart.
 import type { Component } from 'svelte';
 import { pick } from '../launch';
 import termsPre from './terms.prelaunch.svelte';

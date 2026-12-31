@@ -4,7 +4,7 @@
 	<div class="label">Last updated 2026-10-24</div>
 	<h1>Privacy Policy</h1>
 
-	<p>This policy says what personal data Starhold collects, why, on what legal basis, who receives it, how long we keep it, and how to use your rights. It covers the Starhold Account, our websites (starhold.dev, starhold.fyi, starhold.app), the contact form and our Discord server. Each product has its own privacy notice for what it adds. Umbermark, in early access with paid plans through Polar, is one of them.</p>
+	<p>This policy says what personal data Starhold collects, why, on what legal basis, who receives it, how long we keep it, and how to use your rights. It covers Starship, our websites (starhold.dev, starhold.fyi, starhold.app), the contact form and our Discord server. Each product has its own privacy notice for what it adds. Umbermark, in early access with paid plans through Polar, is one of them.</p>
 
 	<h2>1. Who is responsible</h2>
 	<p>Starhold is the trade name of <strong>Copper Jerky LLC</strong>, an Arizona limited liability company ("Starhold", "we", "us"). We are the controller of the data described here.</p>
@@ -35,7 +35,7 @@
 			<tr><td>Contact messages: your name, email and message.</td><td>Answer you.</td><td>Legitimate interests (replying to you)</td></tr>
 			<tr><td>Invite requests.</td><td>Handle your request for an invitation.</td><td>Consent</td></tr>
 			<tr><td>Email for the QNix notice.</td><td>Send one email when QNix opens.</td><td>Consent</td></tr>
-			<tr><td>Starhold Account details (email, sign-in, plan), once the Account opens.</td><td>Run your account.</td><td>Contract</td></tr>
+			<tr><td>Starship details (email, sign-in, plan), once the Account opens.</td><td>Run your account.</td><td>Contract</td></tr>
 			<tr><td>Purchase record: amount, date, provider reference. No content.</td><td>Keep the books and meet tax law.</td><td>Legal obligation</td></tr>
 			<tr><td>Patreon membership status, if you back our work.</td><td>Know who has backed the work.</td><td>Consent</td></tr>
 			<tr><td>Backups of the above.</td><td>Recover from disk or host loss.</td><td>Legitimate interests</td></tr>
@@ -103,7 +103,7 @@
 		<li>Backups drop it within 30 days.</li>
 		<li>Only the bare purchase record (amount, date, provider reference, no content) is kept, as tax law requires, for up to 7 years.</li>
 	</ol>
-	<p>Until Starhold Account exists, export and delete are by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. Every destructive action asks you to confirm first.</p>
+	<p>Until Starship exists, export and delete are by request to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a>, done by hand within 30 days. Every destructive action asks you to confirm first.</p>
 
 	<h2>8. The contact form and QNix notice</h2>
 	<p>Your message is encrypted with a public key before it is stored; only an offline key held by the operator can read it. Discord receives only the ticket number and the service name, in a short notice reading "New invite request #id · product", with no message body and no email address. We delete the stored message 90 days after we close the conversation, and never later than 12 months after we received it. Our backups drop it within 30 days after that. Discord keeps its own copy of the short notice under its policy. Please do not send passwords or secrets in a message.</p>
@@ -122,7 +122,7 @@
 		<li>give you your data in a portable format;</li>
 		<li>stop relying on your consent.</li>
 	</ul>
-	<p>Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>, or to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> for export and delete, which we do by hand until Starhold Account exists. We answer within 30 days. We may need to confirm it is you, and we will not ask for more than we need. We make no decisions about you by automated means that have legal or similar effects.</p>
+	<p>Write to <a href="mailto:hello@starhold.dev">hello@starhold.dev</a>, or to <a href="mailto:privacy@starhold.dev">privacy@starhold.dev</a> for export and delete, which we do by hand until Starship exists. We answer within 30 days. We may need to confirm it is you, and we will not ask for more than we need. We make no decisions about you by automated means that have legal or similar effects.</p>
 	<p>If you are unhappy with our answer, you can complain to your local data protection authority, or in the United States to the Arizona Attorney General. We would like the chance to fix it first.</p>
 
 	<h2>11. Children</h2>

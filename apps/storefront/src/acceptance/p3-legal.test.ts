@@ -25,8 +25,8 @@ const POLAR_USES_STRIPE = 'uses Stripe to process card payments';
 describe('legal pages · all three', () => {
 	for (const k of Object.keys(PAGES) as (keyof typeof PAGES)[]) {
 		// All three amended 2026-11-17 and again 2026-11-19 (operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
-		// Draft: Terms and Refunds re-dated 2026-11-21 for yearly plans; Privacy unchanged.
-		const dated = k === 'privacy' ? '2026-12-11' : '2026-11-21';
+		// STAR-330: all three re-dated with the sign-in product's new name.
+		const dated = '2026-12-31';
 		it(`${k}: dated ${dated}, says Starhold not Starhold Software`, () => {
 			expect(text(k)).toContain(`Last updated ${dated}`);
 			expect(raw(k)).not.toMatch(/Starhold Software/);
@@ -132,7 +132,7 @@ describe('privacy', () => {
 			['Backups', 'within 30 days'],
 			['Free scan reports', '30 days'],
 			['Paid reports, unclaimed', '3 months'],
-				['Starhold Account details', 'Until you delete the account'],
+				['Starship details', 'Until you delete the account'],
 			['Contact messages', '90 days after we close the conversation'],
 			['DysonSphere notice list', '24 months'],
 			['Purchase record', 'up to 7 years']
@@ -171,14 +171,14 @@ describe('privacy', () => {
 		expect(t()).toContain(
 			'Our products send email through Postmark, from no-reply@starhold.app; replies go to hello@starhold.dev.'
 		);
-		// Starbot holds no address. The Starhold Account sends the plan-on-no-server notice (Starship df97479, Starbot 8731fe3).
-		expect(t()).toContain('Starbot itself keeps no email address. Your Starhold Account holds your email address only if you chose to share it at sign-in. If a paid plan is on no server, the dashboard says so, and if your Starhold Account has your email address it sends you a service message about it: once each time that happens and, where we know the renewal date, once shortly before each renewal. It is not marketing.');
+		// Starbot holds no address. Starship sends the plan-on-no-server notice (Starship df97479, Starbot 8731fe3).
+		expect(t()).toContain('Starbot itself keeps no email address. Your Starship account holds your email address only if you chose to share it at sign-in. If a paid plan is on no server, the dashboard says so, and if your Starship account has your email address it sends you a service message about it: once each time that happens and, where we know the renewal date, once shortly before each renewal. It is not marketing.');
 		expect(t()).not.toContain('Starbot sends no email');
 		// Operator, 2026-11-19: nobody may read the row as "Starhold does not have your email".
 		expect(t()).not.toContain('Starbot does not store your email address');
-		expect(t()).toContain('Without a Starhold Account, or without a shared email address, you get the dashboard notice only.');
+		expect(t()).toContain('Without a Starship account, or without a shared email address, you get the dashboard notice only.');
 		expect(t()).not.toMatch(/starbot@starhold\.app|Starbot's service messages/);
-		expect(t()).toContain('including the service messages your Starhold Account sends about a Starbot plan');
+		expect(t()).toContain('including the service messages your Starship account sends about a Starbot plan');
 		// Operator rulings 2026-11-19: two servers per paid subscription; Discord purchases.
 		expect(t()).toContain('up to two for each paid subscription. One account can hold several subscriptions.');
 		expect(t()).toContain('We receive no payment details from Discord.');
