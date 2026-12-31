@@ -1,5 +1,5 @@
-// The Peridot policy pages are Markdown copied word for word from the Peridot repo
-// (Quadstronaut/Period, docs/play/site). This renders the small subset those files use to HTML at
+// The Peridot policy pages are Markdown copied word for word from the app's own source repo
+// (docs/play/site). This renders the small subset those files use to HTML at
 // request time, so the page text cannot be retyped or "improved" on the way in:
 //   # / ## headings, paragraphs, "- " bullet lists, "1. " numbered lists, **bold**.
 // No dependency, no client JavaScript. Anything outside the subset throws, so a source change that

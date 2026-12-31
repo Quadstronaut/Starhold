@@ -1,4 +1,4 @@
-// STAR-331 (FR-SF-14, FR-SF-26): a page that names a place in Starship links that place.
+// FR-SF-14, FR-SF-26: a page that names a place in Starship links that place.
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
 import AccountPage from '../routes/account/+page.svelte';

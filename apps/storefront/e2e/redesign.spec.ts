@@ -41,7 +41,7 @@ const countTerms = (text: string, terms: string[]) =>
 	);
 
 const bodyText = (page: Page) => page.locator('body').innerText();
-/** Starship, with a capital, is the sign-in product's name (STAR-330), not a metaphor. */
+/** Starship, with a capital, is the sign-in product's name, not a metaphor. */
 const withoutNames = (s: string) => s.replace(/\bStarship\b/g, ' ');
 
 /** Page text with each service's availability line removed. Those lines are the one place a price

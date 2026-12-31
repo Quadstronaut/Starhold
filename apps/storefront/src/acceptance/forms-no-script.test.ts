@@ -1,4 +1,4 @@
-// STAR-331 (FR-CON-13): a form that needs the page script says so, and cannot be pressed before it.
+// FR-CON-13: a form that needs the page script says so, and cannot be pressed before it.
 import { describe, it, expect } from 'vitest';
 import { render } from 'svelte/server';
 import IntakeForm from '../lib/components/IntakeForm.svelte';

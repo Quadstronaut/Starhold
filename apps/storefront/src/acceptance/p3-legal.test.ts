@@ -25,7 +25,7 @@ const POLAR_USES_STRIPE = 'uses Stripe to process card payments';
 describe('legal pages · all three', () => {
 	for (const k of Object.keys(PAGES) as (keyof typeof PAGES)[]) {
 		// All three amended 2026-11-17 and again 2026-11-19 (operator approved): renewal, sanctions, copyright, Starbot data, Cloudflare delivery.
-		// STAR-330: all three re-dated with the sign-in product's new name. STAR-331 and STAR-334 changed them on the same day.
+		// All three re-dated with the sign-in product's new name, and changed again the same day.
 		const dated = '2026-12-31';
 		it(`${k}: dated ${dated}, says Starhold not Starhold Software`, () => {
 			expect(text(k)).toContain(`Last updated ${dated}`);
@@ -49,8 +49,8 @@ describe('legal pages · all three', () => {
 	}
 });
 
-// STAR-334: the sentences that were not so. Facts in this repository are tied in code; facts from the products name their row in specs/STAR-334-true-statements/bugfix.md, which gives the source file and line.
-describe('legal pages · statements match the code (STAR-334)', () => {
+// The sentences that were not so. Facts in this repository are tied in code; facts from the products name their row in the private true-statements spec, which gives the source file and line.
+describe('legal pages · statements match the code', () => {
 	// The words a reader sees: link tags add no space (templateText puts one before "." and ";").
 	const CANCEL =
 		'You can cancel at any time. A Starbot plan bought on the Starbot dashboard is cancelled from its Manage billing link, and one bought in Discord is cancelled in Discord; for a prorated refund of a dashboard plan, write to hello@starhold.dev. Other plans are cancelled on the Subscription Management page of your Starship account.';

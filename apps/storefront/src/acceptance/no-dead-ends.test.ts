@@ -1,4 +1,4 @@
-// STAR-331 (FR-SF-27): no dead link, no retired address, no bare answer to a browser.
+// FR-SF-27: no dead link, no retired address, no bare answer to a browser.
 // Every page is rendered in both launch states; every link and form action on it must lead to a page or file of
 // this site, or to an outside address written down here.
 import { describe, it, expect, vi, afterEach } from 'vitest';

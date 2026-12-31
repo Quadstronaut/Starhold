@@ -1,6 +1,6 @@
-// STAR-334 FR-TRUE-02, 04, 06, 07: the docs start page and the Starbot page say what the code does.
+// FR-TRUE-02, 04, 06, 07: the docs start page and the Starbot page say what the code does.
 // CI cannot read the products' code, so the values are pinned here. The rows named below are in
-// specs/STAR-334-true-statements/bugfix.md, which gives the source file and line.
+// the private true-statements spec, which gives the source file and line.
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';

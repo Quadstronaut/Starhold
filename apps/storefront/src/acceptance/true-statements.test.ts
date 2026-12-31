@@ -1,4 +1,4 @@
-// STAR-334 FR-TRUE-02 to 05 and FR-SF-05: the store says what the code does.
+// FR-TRUE-02 to 05 and FR-SF-05: the store says what the code does.
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -21,7 +21,7 @@ async function load(launched: boolean) {
 
 afterEach(() => vi.doUnmock('../lib/launch'));
 
-// CI cannot read the products' code. The rows named below are in specs/STAR-334-true-statements/bugfix.md, which gives the
+// CI cannot read the products' code. The rows named below are in the private true-statements spec, which gives the
 // source file and line. Row store-2: Starbot bills itself, has its own billing portal, and is refunded by hand.
 const STARBOT_REFUND = 'For a refund of a Starbot plan bought on its dashboard, write to hello@starhold.dev; a Discord purchase follows Discord’s rules.';
 const RETENTION = 'We keep only what each service needs. Most of it is deleted after a stated period; help-desk tickets are deleted when you ask.';

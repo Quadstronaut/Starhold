@@ -1,4 +1,4 @@
-// STAR-331 (FR-SF-27): no link or form action on a built docs page leads nowhere or to a removed or moved address.
+// FR-SF-27: no link or form action on a built docs page leads nowhere or to a removed or moved address.
 //   npm run build && npm run test:fleet
 import { test } from 'node:test';
 import assert from 'node:assert/strict';

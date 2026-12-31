@@ -1,5 +1,5 @@
 // Drift guard for the Peridot policy pages (Google Play privacy + deletion URLs).
-// privacy.md, delete.md and terms.md are word-for-word copies of Quadstronaut/Period docs/play/site/*.md.
+// privacy.md, delete.md and terms.md are word-for-word copies of docs/play/site/*.md in the app's own source repo.
 // The test parses each Markdown file on its own, renders the real route component, and fails if any
 // heading, paragraph or list item is missing, altered, extra, or out of order in the served HTML.
 import { describe, it, expect } from 'vitest';
@@ -80,7 +80,7 @@ describe.each(PAGES)('/peridot/$slug', ({ slug, Page, title, other, otherTitle }
 	});
 });
 
-// STAR-331 (FR-PER-04): the addresses the pages print are links, and the printed words do not change.
+// FR-PER-04: the addresses the pages print are links, and the printed words do not change.
 describe('addresses in the Peridot pages are links', () => {
 	const anchors = (html: string) => [...html.matchAll(/<a href="([^"]*)">([^<]*)<\/a>/g)].map((m) => [m[1], m[2]]);
 

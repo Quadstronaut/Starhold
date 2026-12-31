@@ -1,6 +1,6 @@
-// STAR-334 FR-TRUE-08: the Shush docs say what the game does.
+// FR-TRUE-08: the Shush docs say what the game does.
 // CI cannot read the game's code, so the values are pinned here. The rows named below are in
-// specs/STAR-334-true-statements/bugfix.md, which gives the source file and line.
+// the private true-statements spec, which gives the source file and line.
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';

@@ -95,7 +95,7 @@ describe('A2 · voice', () => {
 
 	it('A2.6 metaphor budget: <=8 on the home page, <=2 in the hero', () => {
 		// Addresses are not prose: the account host (starship.starhold.app) is not a metaphor.
-		// Starship, with a capital, is the sign-in product's name (STAR-330).
+		// Starship, with a capital, is the sign-in product's name.
 		const prose = (s: string) => s.replace(/(https?:\/\/)?[a-z.]*starhold\.(app|dev|fyi)\S*/gi, ' ').replace(/\bStarship\b/g, ' ');
 		expect(countTerms(prose(HOME_TEXT), METAPHORS)).toBeLessThanOrEqual(8);
 		expect(countTerms(prose(HERO_TEXT), METAPHORS)).toBeLessThanOrEqual(2);
