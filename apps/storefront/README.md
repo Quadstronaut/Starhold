@@ -1,42 +1,31 @@
-# sv
+# Starhold storefront
 
-Everything you need to build a Svelte project, powered by [`sv`](https://github.com/sveltejs/cli).
+The SvelteKit app behind [starhold.dev](https://starhold.dev): home and audience pages, pricing, the Products page,
+changelog, contact form and the legal pages.
 
-## Creating a project
+## Run it
 
-If you're seeing this, you've probably already done this step. Congrats!
-
-```sh
-# create a new project
-npx sv create my-app
-```
-
-To recreate this project with the same configuration:
+Needs Node 22.
 
 ```sh
-# recreate this project
-npx sv@0.15.4 create --template minimal --types ts --install npm storefront
+cd apps/storefront
+npm ci
+npm run dev      # http://localhost:5173
+npm test         # unit tests (vitest)
+npm run check    # type check
+npm run build && npm run preview
 ```
 
-## Developing
+The contact, invite and interest forms answer 503 unless `CONTACT_AGE_RECIPIENT` (an age **public** key) is set.
 
-Once you've created a project and installed dependencies with `npm install` (or `pnpm install` or `yarn`), start a development server:
+## Things to know before editing
 
-```sh
-npm run dev
+| What | Where |
+|---|---|
+| Launch wording switch | `src/lib/launch.ts` (`LAUNCHED`) |
+| Starbot open or closed | `src/lib/starbot.ts` (`STARBOT_AVAILABLE`) |
+| Product catalog, published at `/products.json` | `static/products.json` |
+| Changelog entries | `src/lib/content/changelog.ts` |
+| Legal text | `src/lib/legal/`. Hash-pinned: change it only with the owner's approval |
 
-# or start the server and open the app in a new browser tab
-npm run dev -- --open
-```
-
-## Building
-
-To create a production version of your app:
-
-```sh
-npm run build
-```
-
-You can preview the production build with `npm run preview`.
-
-> To deploy your app, you may need to install an [adapter](https://svelte.dev/docs/kit/adapters) for your target environment.
+This folder is published in a public mirror. Put no host names, addresses or account names in it.

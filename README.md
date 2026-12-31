@@ -6,7 +6,7 @@
 
 **Privacy-first services, hosted and run for you.**
 
-Four tools for builders, sysadmins and teams. Each one says what it does, what it costs, and whether you can use it today.
+Tools for builders, sysadmins and teams. Each one says what it does, what it costs, and whether you can use it today.
 
 [![Last commit](https://img.shields.io/github/last-commit/Quadstronaut/Starhold?style=flat-square&logo=git&logoColor=white)](https://github.com/Quadstronaut/Starhold/commits/master)
 [![Repo size](https://img.shields.io/github/repo-size/Quadstronaut/Starhold?style=flat-square&logo=github)](https://github.com/Quadstronaut/Starhold)
@@ -16,7 +16,7 @@ Four tools for builders, sysadmins and teams. Each one says what it does, what i
 [![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 [![Payments: Polar](https://img.shields.io/badge/payments-Polar-0062FF?style=flat-square)](https://polar.sh)
 
-[![Services](https://img.shields.io/badge/services-4_open-1F6FEB?style=for-the-badge)](#services)
+[![Services](https://img.shields.io/badge/services-open-1F6FEB?style=for-the-badge)](#services)
 [![Account](https://img.shields.io/badge/account-one_sign--in-6E40C9?style=for-the-badge)](#account)
 [![Billing](https://img.shields.io/badge/billing-cancel_any_time-22863A?style=for-the-badge)](#billing)
 [![Privacy](https://img.shields.io/badge/privacy-no_trackers-0D1117?style=for-the-badge)](#privacy)
@@ -30,7 +30,7 @@ Four tools for builders, sysadmins and teams. Each one says what it does, what i
 ---
 
 > [!NOTE]
-> **Open since 2026-11-14.** Sign-in and paid checkout are open on Solatype, Heliostat, Umbermark and Zenithmark. Free tiers cost nothing.
+> **Open since 2026-11-14.** Sign-in and paid checkout are open on Solatype, Heliostat, Umbermark, Zenithmark and Starbot. Free tiers cost nothing.
 
 <a id="glance"></a>
 
@@ -43,7 +43,7 @@ Four tools for builders, sysadmins and teams. Each one says what it does, what i
 | 🛡️ | [**Umbermark**](https://serverscanner.starhold.app) | A scored hardening report for a Linux server, with a link you can share | Scans | $5 report; $5, $19 or $49 a month |
 | ✉️ | [**Zenithmark**](https://domainscanner.starhold.app) | A mail and DNS scorecard for a domain, with daily monitoring as a paid plan | Scorecard | $5 or $19 a month |
 
-Prices are in US dollars. The pricing page of each service is the authority, and [starhold.dev/pricing](https://starhold.dev/pricing) lists every price on one page. The tables below were last checked against them on 2026-11-20.
+Prices are in US dollars, per month unless stated. Every paid plan is also sold yearly at 10 times the monthly price. The pricing page of each service is the authority, and [starhold.dev/pricing](https://starhold.dev/pricing) lists every price on one page. The tables below were last checked against them on 2026-11-20.
 
 The **Starhold Suite** is one plan at $49 a month. It includes the middle plan of every tool. You buy it from your [Starship account](https://starship.starhold.app/account/subscriptions); single plans stay available.
 
@@ -130,7 +130,10 @@ Enter a domain and get a report on SPF, DKIM, DMARC, MX, MTA-STS, TLS, DNSSEC, C
 |---|---|
 | [**Shush**](https://shushgame.com) | The quiet game on Discord: a new word is banned each day. Open, free, nothing to buy. |
 | [**Starbot**](https://dash.starhold.app) | One bot, run by Starhold. Add it to your Discord server in one click. Open, paid plans. |
+| [**Echo**](https://echo.starhold.app) | What the internet sees when you connect: your address, headers and TLS details. Open, free, no account. |
 | [**DysonSphere**](https://starhold.dev/dysonsphere) | Personal hosting. In development; interest form only. |
+
+Starbot is free to add; Plus is $5 and Pro $19 a month, two servers each.
 
 </details>
 
@@ -149,7 +152,7 @@ One sign-in for every service, at [starship.starhold.app](https://starship.starh
 ## 💳 Billing
 
 - Paid plans are sold through [Polar](https://polar.sh), the merchant of record. Polar handles the payment and the sales tax, and uses Stripe to process cards. Starhold never sees card numbers.
-- **Cancel any time.** Run out the period you paid for, or take a prorated refund now. There are no cancellation fees.
+- **Cancel any time.** Run out the period you paid for, or take a prorated refund now, less the payment processing cost. There are no cancellation fees.
 - **The $5 Umbermark report** is refunded in full if it fails or is not what we described and you ask within 14 days.
 - On Solatype and Heliostat, hitting a limit stops the action: nothing upgrades without your click, and nothing is billed beyond your plan.
 - Local consumer rights still apply. The full text: [refund policy](https://starhold.dev/legal/refunds) and [terms](https://starhold.dev/legal/terms).
@@ -195,14 +198,14 @@ The [privacy policy](https://starhold.dev/legal/privacy) has the details, and ea
 
 ## 📦 What is in this repo
 
-The source of the public Starhold websites. The four products live in their own repositories and are not here.
+The source of the public Starhold websites. The products live in their own repositories and are not here.
 
 | Path | Site | Built with | What it is |
 |---|---|---|---|
 | [`apps/storefront`](apps/storefront) | [starhold.dev](https://starhold.dev) | SvelteKit, TypeScript | The storefront: the home page with two product views (by audience, everything), pages for Home, Small business and Teams, pricing, the Products page, contact form, terms, privacy and refund pages |
 | [`apps/docs`](apps/docs) | [starhold.fyi](https://starhold.fyi) | Astro Starlight | The docs and the build log |
 | [`apps/hangar`](apps/hangar) | Retired | Static HTML and CSS | The old launcher page. Its content now lives at [starhold.dev/products](https://starhold.dev/products) |
-| [`apps/status`](apps/status) | [status.starhold.fyi](https://status.starhold.fyi) | Static HTML and CSS | The page shell of the fleet status site |
+| [`apps/status`](apps/status) | Retired | Static HTML and CSS | The old fleet status page. [status.starhold.fyi](https://status.starhold.fyi) now runs on Heliostat |
 
 ```sh
 # storefront
