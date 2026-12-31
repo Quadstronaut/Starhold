@@ -28,6 +28,17 @@ export const ERR_SIZES = '(min-width: 1100px) 960px, 100vw';
 
 export type ErrCopy = { code: string; title: string; explanation: string };
 
+/** The words in the shared copy that become the sign-in link (same rule as brand/errors/build.mjs). */
+const SIGN_IN_WORDS = 'Sign in with Starship';
+export type SignInLine = { before: string; words: string; href: string; after: string };
+
+/** The 401 text cut around those words, so the page can render them as a link; null when the text has none. */
+export function signInLine(explanation: string): SignInLine | null {
+	const at = explanation.indexOf(SIGN_IN_WORDS);
+	if (at < 0) return null;
+	return { before: explanation.slice(0, at), words: SIGN_IN_WORDS, href: 'https://starship.starhold.app/', after: explanation.slice(at + SIGN_IN_WORDS.length) };
+}
+
 export const errLinks = copyJson.links;
 export const errContact = copyJson.contact;
 /** The four "where to go next" links, same labels as the fleet pages, site-relative here. */

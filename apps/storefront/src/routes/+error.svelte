@@ -13,6 +13,7 @@
 		ERR_SIZES,
 		pickErr,
 		poolFor,
+		signInLine,
 		type ErrEntry
 	} from '#lib/errors.js';
 
@@ -22,6 +23,7 @@
 	// brand/errors/err-pool.js. No inline script, so the storefront CSP is untouched.
 	const status = $derived(page.status);
 	const copy = $derived(copyFor(status));
+	const signIn = $derived(signInLine(copy.explanation));
 	const pool = $derived(poolFor(status));
 	let chosen = $state<ErrEntry | null>(null);
 	const pick = $derived(chosen && pool.some((e) => e.id === chosen!.id) ? chosen : (pool[0] ?? null));
@@ -72,7 +74,7 @@
 		<a class="err-nav err-home" href="/">{errLinks.home}</a>
 	</div>
 	<h1 class="err-title"><span class="err-code">{copy.code}</span> · {copy.title}</h1>
-	<p class="err-text">{copy.explanation}</p>
+	<p class="err-text">{#if signIn}{signIn.before}<a href={signIn.href}>{signIn.words}</a>{signIn.after}{:else}{copy.explanation}{/if}</p>
 	<!-- Where to go next. Plain links, so they work without JavaScript. -->
 	<nav class="err-next" aria-label={errNext.label}>
 		{#each errNext.links as l (l.href)}
